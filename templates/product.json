@@ -3276,22 +3276,48 @@
         "section_bottom_border_style": "solid",
         "section_bottom_border_color": "#e5e5e5"
       }
+    },
+    "video_real_runs_UB01": {
+      "type": "video-testimonials",
+      "settings": {
+        "heading_regular": "Real customers,",
+        "heading_accent": "real results"
+      }
+    },
+    "scrolling_images_UB02": {
+      "type": "scrolling-images-carousel",
+      "settings": {
+        "heading": "From customers who love it",
+        "subheading": ""
+      }
+    },
+    "video_say_UB03": {
+      "type": "video-testimonials",
+      "settings": {
+        "heading_regular": "See what real customers",
+        "heading_accent": "are saying:"
+      }
+    },
+    "reviews_UB04": {
+      "type": "amazon-styled-reviews",
+      "settings": {
+        "heading": "Customer Reviews",
+        "subheading": ""
+      }
     }
   },
   "order": [
     "shop_product_details_YnRKdn",
     "sticky_add_to_cart_NJqgUd",
     "testimonials_44W6N3",
-    "as_seen_in_logos_byrbEG",
-    "product_comparison_pw7jpT",
-    "statistics_column_y9eLJy",
-    "store_features_QmUYDi",
-    "image_with_text_WPzJcE",
-    "rich_text_YkP6Md",
-    "roadmap_MP3fN8",
     "product_benefits_trbtD8",
-    "image_with_text_yU6dxk",
-    "store_faq_pV3P8w",
-    "store_faq_9hjxMb"
+    "video_real_runs_UB01",
+    "image_with_text_WPzJcE",
+    "scrolling_images_UB02",
+    "product_comparison_pw7jpT",
+    "video_say_UB03",
+    "store_faq_9hjxMb",
+    "as_seen_in_logos_byrbEG",
+    "reviews_UB04"
   ]
 }
