@@ -8,8 +8,8 @@
           "settings": {
             "step_image": "shopify://shop_images/Gemini_Generated_Image_itw8c4itw8c4itw8.png",
             "image_background_color": "rgba(0,0,0,0)",
-            "step_title": "Deep, Professional-Level Cleaning",
-            "step_description": "Powerful suction draws dust and debris up from deep within carpet fibers for a thorough, refreshing clean every time.",
+            "step_title": "Clasp it over your bra",
+            "step_description": "Hooks like a bra. Any bra, tank or tee.",
             "content_background_color": "rgba(0,0,0,0)",
             "card_background_color": ""
           }
@@ -19,8 +19,8 @@
           "settings": {
             "step_image": "shopify://shop_images/Gemini_Generated_Image_69ukvd69ukvd69uk.jpg",
             "image_background_color": "#f5f5f5",
-            "step_title": "Effortless Use in Every Room",
-            "step_description": "Designed for easy maneuverability: glide across thick carpets, stairs, upholstery, and hard floors with adjustable settings for every surface.",
+            "step_title": "Top band holds",
+            "step_description": "It sits across the top of your bust and stretches to your cup.",
             "content_background_color": "rgba(0,0,0,0)",
             "card_background_color": ""
           }
@@ -30,8 +30,8 @@
           "settings": {
             "step_image": "shopify://shop_images/Gemini_Generated_Image_7cse2j7cse2j7cse.jpg",
             "image_background_color": "#f5f5f5",
-            "step_title": "Built to Last, Covered by Warranty",
-            "step_description": "Durable construction and premium seals keep your carpet vacuum performing at peak power year after year — backed by a reliable warranty.",
+            "step_title": "Bottom band locks",
+            "step_description": "Anchored to your ribs, so nothing moves and nothing digs in.",
             "content_background_color": "rgba(0,0,0,0)",
             "card_background_color": ""
           }
@@ -66,8 +66,8 @@
         "bottom_border_style": "solid",
         "bottom_border_color": "rgba(0,0,0,0)",
         "title": "So what is it?",
-        "title_highlight": "One product.",
-        "subtitle": "",
+        "title_highlight": "One band.",
+        "subtitle": "The short version",
         "header_alignment": "center",
         "content_max_width": 1200,
         "title_color": "#111111",
@@ -1795,12 +1795,12 @@
         "text_color": "#ffffff",
         "padding_top": 20,
         "padding_bottom": 20,
-        "heading": "AirVacuum Reviews",
+        "heading": "The run is",
         "heading_size": 44,
         "heading_size_mobile": 28,
         "heading_tag": "h2",
         "heading_accent": "back.",
-        "subtitle": "",
+        "subtitle": "Their words, not ours",
         "subtitle_size": 18,
         "override_global_accent": true,
         "accent_color": "#111111",
@@ -1883,24 +1883,24 @@
         "statistic_MNz67N": {
           "type": "statistic",
           "settings": {
-            "number": "96%",
-            "title": "More dirt",
+            "number": "[X]%",
+            "title": "Add your own test result",
             "description": ""
           }
         },
         "statistic_Ap6MUe": {
           "type": "statistic",
           "settings": {
-            "number": "$250",
-            "title": "Savings that add up every clean",
+            "number": "[X]%",
+            "title": "Add your own test result",
             "description": ""
           }
         },
         "statistic_r78q4F": {
           "type": "statistic",
           "settings": {
-            "number": "+5",
-            "title": "Saved hours cleaning in one job",
+            "number": "[X]%",
+            "title": "Add your own test result",
             "description": ""
           }
         }
@@ -1914,8 +1914,8 @@
       "settings": {
         "use_theme_colors": false,
         "override_theme_section_background": false,
-        "heading": "of the problem, gone.",
-        "heading_accent": "95%",
+        "heading": "of the bounce, gone.",
+        "heading_accent": "[X]%",
         "subtitle": "",
         "heading_vertical_alignment": "center",
         "heading_color": "#ffffff",
@@ -2012,7 +2012,7 @@
       "type": "before-after-comparison",
       "settings": {
         "title": "Watch the bounce",
-        "description": "Same person. Same movement. One product on top.",
+        "description": "Same woman. Same jump. One band over her top.",
         "title_accent": "stop.",
         "section_background_color": "#111111",
         "title_color": "#ffffff",
@@ -2021,16 +2021,16 @@
         "accent_color": "#d4e655",
         "image_label_bg": "#111111",
         "image_label_text": "#ffffff",
-        "before_label": "Without",
-        "after_label": "With"
+        "before_label": "Without the band",
+        "after_label": "With NoBounce"
       }
     },
     "satisfaction_guarantee_HB02": {
       "type": "satisfaction-guarantee",
       "settings": {
         "heading_text": "Sixty days to decide.",
-        "description_text": "Add your guarantee and return policy here.",
-        "button_text": "Shop now",
+        "description_text": "Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.",
+        "button_text": "Shop NoBounce",
         "section_background": "#f1f2f0",
         "heading_text_color": "#444444",
         "button_color": "#444444",
@@ -2043,29 +2043,45 @@
         "faq_item_HB3": {
           "type": "faq_item",
           "settings": {
-            "question": "Question 1",
-            "answer": "<p>Answer 1.</p>"
+            "question": "Will this work with my bra?",
+            "answer": "<p>Yes. NoBounce is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control.</p>"
           }
         },
         "faq_item_HB4": {
           "type": "faq_item",
           "settings": {
-            "question": "Question 2",
-            "answer": "<p>Answer 2.</p>"
+            "question": "How do I know what size to get?",
+            "answer": "<p>Sizes are based on your <strong>underband</strong>, measured snugly right under the bust. That is the only number you need.</p><p>The top band runs stretchier than the bottom, so a single band size covers a wide span of cups — <strong>A through H</strong> across the size run. Check the chart for your underband, and if you are between sizes, size down.</p>"
           }
         },
         "faq_item_HB5": {
           "type": "faq_item",
           "settings": {
-            "question": "Question 3",
-            "answer": "<p>Answer 3.</p>"
+            "question": "How do you put it on?",
+            "answer": "<p><strong>Very Easy, Super Comfortable:</strong></p><p><strong>1. Wear any bra or top you already own.</strong> Your favorite sports bra, crop top, tank — whatever you're comfortable in.</p><p><strong>2. Wrap the band over it.</strong> The band crosses your chest diagonally, locking each side independently for multi-directional hold.</p><p><strong>3. Move without thinking about it.</strong> Run, jump, burpee, box — your body moves, your chest doesn't.</p>"
+          }
+        },
+        "faq_item_HB6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I exchange if it doesn't fit?",
+            "answer": "<p><strong>60 days.</strong> Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.</p><p>Wrong size is an easy exchange — tell us what you need instead and we'll swap it.</p>"
+          }
+        },
+        "faq_item_HB7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will it ride up mid-workout?",
+            "answer": "<p>No. The hook-and-eye closure locks tension into the band — once it's set, it stays. The bottom band sits flush under the bust line and the top anchors high on the chest.</p><p>Neither has anywhere to migrate.</p>"
           }
         }
       },
       "block_order": [
         "faq_item_HB3",
         "faq_item_HB4",
-        "faq_item_HB5"
+        "faq_item_HB5",
+        "faq_item_HB6",
+        "faq_item_HB7"
       ],
       "settings": {
         "heading": "Pre-Run Questions",
