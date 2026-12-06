@@ -2030,21 +2030,21 @@
           "type": "faq_item",
           "settings": {
             "question": "Question 1",
-            "answer": "Answer 1."
+            "answer": "<p>Answer 1.</p>"
           }
         },
         "faq_item_HB4": {
           "type": "faq_item",
           "settings": {
             "question": "Question 2",
-            "answer": "Answer 2."
+            "answer": "<p>Answer 2.</p>"
           }
         },
         "faq_item_HB5": {
           "type": "faq_item",
           "settings": {
             "question": "Question 3",
-            "answer": "Answer 3."
+            "answer": "<p>Answer 3.</p>"
           }
         }
       },
