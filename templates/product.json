@@ -1565,389 +1565,6 @@
         "delivery_text_prefix": "Get It By"
       }
     },
-    "testimonials_44W6N3": {
-      "type": "testimonials",
-      "blocks": {
-        "testimonial_kKCTg6": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "Impressed from the start",
-            "content": "<p>I’m really impressed with this brand. After searching for a reliable storage solution, this one stood out for its quality and design. It’s simple to use and feels very well made.</p>",
-            "author_name": "Maartje A.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_zyz8Qt": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "Exactly as promised",
-            "content": "<p>Everything arrived exactly as described and right on schedule. The product quality is excellent and feels durable. Overall, a very smooth experience.</p>",
-            "author_name": "Floris L.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_DBdJHQ": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "Perfect for frequent travel",
-            "content": "<p>I travel often for both work and personal trips, and this has made packing so much easier. It saves space and keeps everything organized. Definitely a travel essential for me now.</p>",
-            "author_name": "Jelle D.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_YgibKU": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "Exceeded my expectations",
-            "content": "<p>I had some initial doubts, but this completely exceeded my expectations. It works perfectly and keeps clothes compact and neat. I’m really happy with the results.</p>",
-            "author_name": "Marit K.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_LyddRC": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "The Ultimate Foundation for Men’s Vitality",
-            "content": "<p>This is my top choice for natural balance. It’s pure, effective for gym progress, and the single-serve design fits my busy lifestyle perfectly.</p>",
-            "author_name": "David D.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_AiVK49": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "Smart and easy to use",
-            "content": "<p>The website was easy to navigate and the product itself is incredibly clever. It’s one of those things you wonder how you traveled without before. Very happy with this purchase.</p>",
-            "author_name": "Brendon S.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_cztVcU": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "Very satisfied with my purchase",
-            "content": "<p>I liked it so much that I ordered more right away. It lets me pack significantly more without making my luggage bulky. Great quality and very practical.</p>",
-            "author_name": "Sandra S.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_9TTyBA": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "Did exactly what I needed",
-            "content": "<p>I purchased this to help fit more items in my suitcase, and it worked exactly as expected. Simple to use and very effective. Would buy again.</p>",
-            "author_name": "Alejandro K.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        },
-        "testimonial_XLtBUW": {
-          "type": "testimonial",
-          "settings": {
-            "show_stars": true,
-            "title": "A must-have for travelers",
-            "content": "<p>I usually travel with carry-on luggage only, and this makes a huge difference. It helps maximize space and keeps everything organized. Highly recommended for frequent travelers.</p>",
-            "author_name": "Hester K.",
-            "rating": 5,
-            "verified": true,
-            "show_purchase_date": false,
-            "purchase_date": "March 14th, 2024"
-          }
-        }
-      },
-      "block_order": [
-        "testimonial_kKCTg6",
-        "testimonial_zyz8Qt",
-        "testimonial_DBdJHQ",
-        "testimonial_YgibKU",
-        "testimonial_LyddRC",
-        "testimonial_AiVK49",
-        "testimonial_cztVcU",
-        "testimonial_9TTyBA",
-        "testimonial_XLtBUW"
-      ],
-      "name": "Testimonials",
-      "settings": {
-        "use_theme_colors": false,
-        "section_background": "linear-gradient(89deg, rgba(249, 249, 249, 1) 100%, rgba(148, 88, 255, 1) 100%)",
-        "heading_color": "#ffffff",
-        "subtitle_color": "#cccccc",
-        "text_color": "#ffffff",
-        "padding_top": 10,
-        "padding_bottom": 20,
-        "heading": "",
-        "heading_size": 24,
-        "heading_size_mobile": 28,
-        "heading_tag": "h2",
-        "heading_accent": "",
-        "subtitle": "",
-        "subtitle_size": 18,
-        "override_global_accent": true,
-        "accent_color": "#ef4a65",
-        "use_accent_gradient": false,
-        "accent_text_gradient": "linear-gradient(45deg, rgba(239, 74, 101, 1), rgba(255, 107, 157, 1) 100%)",
-        "accent_font_family": "inherit",
-        "accent_font_style": "normal",
-        "accent_font_weight": "inherit",
-        "accent_text_margin_left": 0,
-        "use_trustpilot_stars": true,
-        "trustpilot_star_color": "#00b67a",
-        "trustpilot_star_empty_color": "#dcdce6",
-        "testimonial_title_size": 14,
-        "testimonial_title_size_mobile": 14,
-        "testimonial_title_letter_spacing": "heading",
-        "testimonial_content_size": 12,
-        "testimonial_content_size_mobile": 12,
-        "author_name_size": 12,
-        "author_avatar_text_size": 12,
-        "verified_badge_size": 12,
-        "verified_badge_size_mobile": 12,
-        "verified_icon_size": 10,
-        "purchase_date_size": 12,
-        "purchase_date_size_mobile": 11,
-        "card_rating_size": 16,
-        "show_rating": false,
-        "enable_mask_fade": false,
-        "rating_summary_text": "",
-        "rating_value": 4.8,
-        "rating_max": 5,
-        "summary_star_color": "#ffd700",
-        "summary_star_empty_color": "#e5e5e5",
-        "rating_summary_text_color": "#333333",
-        "star_color": "#b6974c",
-        "star_empty_color": "#e5e5e5",
-        "rating_summary_bg_color": "#f8f8f8",
-        "rating_summary_background": "linear-gradient(45deg, rgba(248, 248, 248, 1), rgba(232, 232, 232, 1) 100%)",
-        "enable_rating_summary_border": true,
-        "rating_summary_border_width": 1,
-        "rating_summary_border_style": "solid",
-        "rating_summary_border_color": "#f9f9f9",
-        "rating_summary_border_radius": 24,
-        "card_background": "#f9f9f9",
-        "card_text_color": "#6b6b6b",
-        "testimonial_title_color": "#191919",
-        "card_border_radius": 5,
-        "card_gap": 10,
-        "card_width_mobile": 75,
-        "card_width_desktop": 340,
-        "enable_card_border": true,
-        "card_border_width": 1,
-        "card_border_style": "solid",
-        "card_border_color": "#f9f9f9",
-        "avatar_color": "#b1b1b1",
-        "avatar_text_color": "#000000",
-        "verified_color": "#191919",
-        "verified_text": "Verified customer",
-        "author_info_bg_color": "#f8f8f8",
-        "enable_author_info_border": false,
-        "author_info_border_width": 1,
-        "author_info_border_style": "solid",
-        "author_info_border_color": "#e5e5e5",
-        "author_info_border_radius": 50,
-        "purchase_date_prefix": "Purchased on",
-        "purchase_date_color": "#666666",
-        "purchase_date_icon_color": "#666666",
-        "show_navigation": true,
-        "show_dots": false,
-        "nav_button_bg": "#ffffff",
-        "nav_button_color": "#141720",
-        "nav_button_border": "#191919",
-        "nav_button_radius": 25,
-        "dot_color": "#b6974c",
-        "anchor_id": ""
-      }
-    },
-    "as_seen_in_logos_byrbEG": {
-      "type": "as-seen-in-logos",
-      "blocks": {
-        "logo_8jWkhx": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1a805de910f80591.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_DF3KR3": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1d17a750c1e74af7.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_rEcnh9": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-130175c4f5ae2ee2.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_FNyVxy": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1f7a603068439b67.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 140,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_jtpdUr": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1aaece3e5d6d02a4.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_ybgcPJ": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-16ac581088f491d8.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_dJrXzf": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1ca3c192a0396f4a.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_H6xw3M": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1e7d18eeb3a80b0e.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_FiCD8A": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1608617f07e11435.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        },
-        "logo_jDcENP": {
-          "type": "logo",
-          "settings": {
-            "logo_image": "shopify://shop_images/ezgif-1d26600af19053e8.webp",
-            "logo_alt": "",
-            "size_adjustment": 130,
-            "mobile_size_adjustment": 130,
-            "logo_link": "",
-            "open_in_new_tab": true
-          }
-        }
-      },
-      "block_order": [
-        "logo_8jWkhx",
-        "logo_DF3KR3",
-        "logo_rEcnh9",
-        "logo_FNyVxy",
-        "logo_jtpdUr",
-        "logo_ybgcPJ",
-        "logo_dJrXzf",
-        "logo_H6xw3M",
-        "logo_FiCD8A",
-        "logo_jDcENP"
-      ],
-      "name": "As Seen In Logos",
-      "settings": {
-        "use_theme_colors": false,
-        "section_title": "",
-        "background_type": "solid",
-        "background": "linear-gradient(90deg, rgba(255, 249, 236, 1), rgba(255, 207, 215, 1) 100%)",
-        "background_color": "#ffffff",
-        "text_color": "#000000",
-        "logo_max_width": 150,
-        "desktop_gap": 50,
-        "logo_height": 70,
-        "logo_padding": 0,
-        "desktop_padding_top": 15,
-        "desktop_padding_bottom": 15,
-        "enable_top_border": false,
-        "top_border_width": 1,
-        "top_border_color": "#000000",
-        "enable_bottom_border": false,
-        "bottom_border_width": 1,
-        "bottom_border_color": "#000000",
-        "mobile_background_type": "same",
-        "mobile_background": "linear-gradient(90deg, rgba(255, 249, 236, 1), rgba(255, 207, 215, 1) 100%)",
-        "mobile_background_color": "#ffffff",
-        "mobile_heading_size": 16,
-        "desktop_heading_size": 25,
-        "heading_tag": "h2",
-        "mobile_heading_margin": 15,
-        "mobile_padding_top": 10,
-        "mobile_padding_bottom": 10,
-        "mobile_logo_max_width": 140,
-        "mobile_logo_height": 30,
-        "mobile_gap": 20
-      }
-    },
     "product_comparison_pw7jpT": {
       "type": "product-comparison",
       "blocks": {
@@ -2329,126 +1946,6 @@
         "accent_text_margin_left": 0
       }
     },
-    "product_benefits_trbtD8": {
-      "type": "product-benefits",
-      "blocks": {
-        "benefit_jWYT7F": {
-          "type": "benefit",
-          "settings": {
-            "title": "Prep the Seal",
-            "description": "Unzip the heavy-duty, anti-leak closure on your AirVacuum Kit.",
-            "benefit_color": "",
-            "benefit_description_color": "",
-            "icon_size": 60,
-            "use_image": true,
-            "preset_icon": "check",
-            "use_custom_icon": false,
-            "custom_icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z\"></path></svg>"
-          }
-        },
-        "benefit_6Eyx9d": {
-          "type": "benefit",
-          "settings": {
-            "title": "Arrange Your Wardrobe",
-            "description": "Neatly place your folded garments inside the compression chamber.",
-            "benefit_color": "",
-            "benefit_description_color": "",
-            "icon_size": 60,
-            "use_image": true,
-            "preset_icon": "clock",
-            "use_custom_icon": false,
-            "custom_icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z\"></path></svg>"
-          }
-        },
-        "benefit_PC6YKt": {
-          "type": "benefit",
-          "settings": {
-            "title": "Secure & Shrink",
-            "description": "Seal the zipper and lock the Kit onto the integrated nozzle to begin extraction.",
-            "benefit_color": "",
-            "benefit_description_color": "",
-            "icon_size": 60,
-            "use_image": true,
-            "preset_icon": "sparkle",
-            "use_custom_icon": false,
-            "custom_icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z\"></path></svg>"
-          }
-        }
-      },
-      "block_order": [
-        "benefit_jWYT7F",
-        "benefit_6Eyx9d",
-        "benefit_PC6YKt"
-      ],
-      "disabled": true,
-      "name": "Product Benefits",
-      "settings": {
-        "padding_top": 35,
-        "padding_bottom": 0,
-        "padding_left": 25,
-        "padding_right": 25,
-        "image_position_desktop": "right",
-        "heading_size_mobile": 28,
-        "heading_size_desktop": 44,
-        "subtitle_size_mobile": 13,
-        "subtitle_size_desktop": 13,
-        "benefit_title_size_mobile": 14,
-        "benefit_title_size_desktop": 16,
-        "benefit_description_size_mobile": 14,
-        "benefit_description_size_desktop": 16,
-        "accent_color": "#444444",
-        "use_theme_colors": false,
-        "title_below_icon": false,
-        "override_global_accent": false,
-        "accent_font_family": "inherit",
-        "accent_font_style": "normal",
-        "accent_font_weight": "inherit",
-        "use_accent_gradient": false,
-        "accent_text_gradient": "linear-gradient(45deg, rgba(239, 74, 101, 1), rgba(255, 107, 157, 1) 100%)",
-        "accent_text_margin_left": 0,
-        "list_background": "linear-gradient(57deg, rgba(245, 245, 245, 1) 100%, rgba(43, 252, 135, 1) 100%, rgba(251, 251, 251, 1) 100%)",
-        "list_border_radius": 20,
-        "benefits_list_max_width": 450,
-        "border_color": "rgba(0,0,0,0)",
-        "heading_accent": "",
-        "heading_regular": "How To Travel Smarter",
-        "subtitle": "",
-        "show_image": true,
-        "media_type": "image",
-        "image_alt": "",
-        "video_autoplay": true,
-        "video_muted": true,
-        "video_loop": true,
-        "video_controls": false,
-        "mobile_image_full_width": false,
-        "hide_media_on_desktop": false,
-        "image_column_full_height": false,
-        "image_margin_top": 0,
-        "image_margin_bottom": 0,
-        "heading_color": "#444444",
-        "subtitle_color": "#000000",
-        "description_color": "#000000",
-        "section_background": "linear-gradient(90deg, rgba(245, 245, 245, 1) 100%, rgba(248, 248, 248, 1) 100%)",
-        "use_background_image": false,
-        "background_image_size": "cover",
-        "background_image_position_mode": "preset",
-        "background_image_position": "center center",
-        "background_focal_point_x": 50,
-        "background_focal_point_y": 50,
-        "background_image_attachment": "scroll",
-        "background_overlay_enable": false,
-        "background_overlay_color": "#0000004d",
-        "background_overlay_opacity": 30,
-        "enable_top_border": true,
-        "top_border_width": 10,
-        "top_border_style": "solid",
-        "top_border_color": "#ffffff",
-        "enable_bottom_border": false,
-        "bottom_border_width": 1,
-        "bottom_border_style": "solid",
-        "bottom_border_color": "#e5e5e5"
-      }
-    },
     "store_faq_9hjxMb": {
       "type": "store-faq",
       "blocks": {
@@ -2559,25 +2056,11 @@
         "section_bottom_border_color": "#e5e5e5"
       }
     },
-    "video_real_runs_UB01": {
-      "type": "video-testimonials",
-      "settings": {
-        "heading_regular": "Real customers,",
-        "heading_accent": "real results"
-      }
-    },
     "scrolling_images_UB02": {
       "type": "scrolling-images-carousel",
       "settings": {
         "heading": "From customers who love it",
         "subheading": ""
-      }
-    },
-    "video_say_UB03": {
-      "type": "video-testimonials",
-      "settings": {
-        "heading_regular": "See what real customers",
-        "heading_accent": "are saying:"
       }
     },
     "reviews_UB04": {
@@ -2586,20 +2069,181 @@
         "heading": "Customer Reviews",
         "subheading": ""
       }
+    },
+    "hb_proof_01": {
+      "type": "hb-proof-cards",
+      "settings": {
+        "title": "Quit Cardio? Here's What",
+        "title_accent": "Brought Them Back."
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "quote": "Citation provisoire 1.",
+            "name": "Prénom N.",
+            "detail": "détail"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "quote": "Citation provisoire 2.",
+            "name": "Prénom N.",
+            "detail": "détail"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "quote": "Citation provisoire 3.",
+            "name": "Prénom N.",
+            "detail": "détail"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "quote": "Citation provisoire 4.",
+            "name": "Prénom N.",
+            "detail": "détail"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "quote": "Citation provisoire 5.",
+            "name": "Prénom N.",
+            "detail": "détail"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ]
+    },
+    "hb_pain_01": {
+      "type": "hb-pain",
+      "settings": {
+        "title": "The pain stops. You don't.",
+        "lede": "Texte d'introduction provisoire.",
+        "button_label": "Get started"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "wave",
+            "title": "Bénéfice 1 (provisoire)",
+            "text": "Description provisoire."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "band",
+            "title": "Bénéfice 2 (provisoire)",
+            "text": "Description provisoire."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "clock",
+            "title": "Bénéfice 3 (provisoire)",
+            "text": "Description provisoire."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "hb_videos_01": {
+      "type": "hb-video-cards",
+      "settings": {
+        "title": "Real women,",
+        "title_accent": "real runs"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
+    },
+    "hb_videos_02": {
+      "type": "hb-video-cards",
+      "settings": {
+        "title": "See what",
+        "title_accent": "they say"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4"
+      ]
+    },
+    "hb_score_01": {
+      "type": "hb-score-line",
+      "settings": {}
     }
   },
   "order": [
     "shop_product_details_YnRKdn",
     "sticky_add_to_cart_NJqgUd",
-    "testimonials_44W6N3",
-    "product_benefits_trbtD8",
-    "video_real_runs_UB01",
+    "hb_proof_01",
+    "hb_pain_01",
+    "hb_videos_01",
     "image_with_text_WPzJcE",
     "scrolling_images_UB02",
     "product_comparison_pw7jpT",
-    "video_say_UB03",
+    "hb_videos_02",
     "store_faq_9hjxMb",
-    "as_seen_in_logos_byrbEG",
+    "hb_score_01",
     "reviews_UB04"
   ]
 }
