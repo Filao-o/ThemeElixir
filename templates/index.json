@@ -2089,10 +2089,41 @@
         "question_bg_color": "#fafafa",
         "answer_bg_color": "#fafafa"
       }
+    },
+    "quote_RT01": {
+      "type": "rich-text",
+      "blocks": {
+        "title_q1": {
+          "type": "title",
+          "settings": {
+            "title": "“Citation client provisoire — ",
+            "accent_text": "phrase mise en avant.”"
+          }
+        },
+        "sub_q1": {
+          "type": "subtitle",
+          "settings": {
+            "subtitle": "<p>Prénom N. · détail</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title_q1",
+        "sub_q1"
+      ],
+      "settings": {
+        "section_bg_color": "#f5f4f1",
+        "title_color": "#111111",
+        "accent_color": "#9aab1c",
+        "use_accent_gradient": false,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
     "before_after_comparison_HB01",
+    "quote_RT01",
     "testimonials_RBHK7J",
     "steps_WQ7Xib",
     "statistics_column_McWggL",
