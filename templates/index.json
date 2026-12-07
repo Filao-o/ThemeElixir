@@ -8,8 +8,8 @@
           "settings": {
             "step_image": "shopify://shop_images/Gemini_Generated_Image_itw8c4itw8c4itw8.png",
             "image_background_color": "rgba(0,0,0,0)",
-            "step_title": "Deep, Professional-Level Cleaning",
-            "step_description": "Powerful suction draws dust and debris up from deep within carpet fibers for a thorough, refreshing clean every time.",
+            "step_title": "Titre étape 1 (provisoire)",
+            "step_description": "Description étape 1 (provisoire).",
             "content_background_color": "rgba(0,0,0,0)",
             "card_background_color": ""
           }
@@ -19,8 +19,8 @@
           "settings": {
             "step_image": "shopify://shop_images/Gemini_Generated_Image_69ukvd69ukvd69uk.jpg",
             "image_background_color": "#f5f5f5",
-            "step_title": "Effortless Use in Every Room",
-            "step_description": "Designed for easy maneuverability: glide across thick carpets, stairs, upholstery, and hard floors with adjustable settings for every surface.",
+            "step_title": "Titre étape 2 (provisoire)",
+            "step_description": "Description étape 2 (provisoire).",
             "content_background_color": "rgba(0,0,0,0)",
             "card_background_color": ""
           }
@@ -30,8 +30,8 @@
           "settings": {
             "step_image": "shopify://shop_images/Gemini_Generated_Image_7cse2j7cse2j7cse.jpg",
             "image_background_color": "#f5f5f5",
-            "step_title": "Built to Last, Covered by Warranty",
-            "step_description": "Durable construction and premium seals keep your carpet vacuum performing at peak power year after year — backed by a reliable warranty.",
+            "step_title": "Titre étape 3 (provisoire)",
+            "step_description": "Description étape 3 (provisoire).",
             "content_background_color": "rgba(0,0,0,0)",
             "card_background_color": ""
           }
@@ -66,8 +66,8 @@
         "bottom_border_style": "solid",
         "bottom_border_color": "rgba(0,0,0,0)",
         "title": "So what is it?",
-        "title_highlight": "One product.",
-        "subtitle": "",
+        "title_highlight": "One band.",
+        "subtitle": "The short version",
         "header_alignment": "center",
         "content_max_width": 1200,
         "title_color": "#111111",
@@ -1795,12 +1795,12 @@
         "text_color": "#ffffff",
         "padding_top": 20,
         "padding_bottom": 20,
-        "heading": "AirVacuum Reviews",
+        "heading": "The run is",
         "heading_size": 44,
         "heading_size_mobile": 28,
         "heading_tag": "h2",
         "heading_accent": "back.",
-        "subtitle": "",
+        "subtitle": "Their words, not ours",
         "subtitle_size": 18,
         "override_global_accent": true,
         "accent_color": "#111111",
@@ -1914,9 +1914,9 @@
       "settings": {
         "use_theme_colors": false,
         "override_theme_section_background": false,
-        "heading": "of the problem, gone.",
+        "heading": "of the bounce, gone.",
         "heading_accent": "95%",
-        "subtitle": "",
+        "subtitle": "The test",
         "heading_vertical_alignment": "center",
         "heading_color": "#ffffff",
         "heading_size_mobile": 28,
@@ -2040,29 +2040,45 @@
     "store_faq_HB06": {
       "type": "store-faq",
       "blocks": {
+        "faq_item_HB1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Question 1 (provisoire)",
+            "answer": "<p>Réponse 1 (provisoire).</p>"
+          }
+        },
+        "faq_item_HB2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Question 2 (provisoire)",
+            "answer": "<p>Réponse 2 (provisoire).</p>"
+          }
+        },
         "faq_item_HB3": {
           "type": "faq_item",
           "settings": {
-            "question": "Question 1",
-            "answer": "<p>Answer 1.</p>"
+            "question": "Question 3 (provisoire)",
+            "answer": "<p>Réponse 3 (provisoire).</p>"
           }
         },
         "faq_item_HB4": {
           "type": "faq_item",
           "settings": {
-            "question": "Question 2",
-            "answer": "<p>Answer 2.</p>"
+            "question": "Question 4 (provisoire)",
+            "answer": "<p>Réponse 4 (provisoire).</p>"
           }
         },
         "faq_item_HB5": {
           "type": "faq_item",
           "settings": {
-            "question": "Question 3",
-            "answer": "<p>Answer 3.</p>"
+            "question": "Question 5 (provisoire)",
+            "answer": "<p>Réponse 5 (provisoire).</p>"
           }
         }
       },
       "block_order": [
+        "faq_item_HB1",
+        "faq_item_HB2",
         "faq_item_HB3",
         "faq_item_HB4",
         "faq_item_HB5"
@@ -2073,10 +2089,41 @@
         "question_bg_color": "#fafafa",
         "answer_bg_color": "#fafafa"
       }
+    },
+    "quote_RT01": {
+      "type": "rich-text",
+      "blocks": {
+        "title_q1": {
+          "type": "title",
+          "settings": {
+            "title": "“Citation client provisoire — ",
+            "accent_text": "phrase mise en avant.”"
+          }
+        },
+        "sub_q1": {
+          "type": "subtitle",
+          "settings": {
+            "subtitle": "<p>Prénom N. · détail</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title_q1",
+        "sub_q1"
+      ],
+      "settings": {
+        "section_bg_color": "#f5f4f1",
+        "title_color": "#111111",
+        "accent_color": "#9aab1c",
+        "use_accent_gradient": false,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
     "before_after_comparison_HB01",
+    "quote_RT01",
     "testimonials_RBHK7J",
     "steps_WQ7Xib",
     "statistics_column_McWggL",
