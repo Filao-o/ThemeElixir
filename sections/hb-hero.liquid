@@ -1,58 +1,90 @@
 {%- liquid
   assign s = section.settings
   assign sid = section.id
+  assign btn_link = s.button_link
+  if btn_link == blank
+    assign btn_link = routes.all_products_collection_url
+  endif
 -%}
 <style>
   .hb-hero-{{ sid }} {
     --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --muted: {{ s.muted_color }};
-    --accent: {{ s.accent_color }}; --accent-fg: {{ s.accent_text_color }};
-    --btn-bg: {{ s.button_bg }}; --btn-fg: {{ s.button_text_color }};
+    --accent: {{ s.accent_color }}; --ink: {{ s.accent_text_color }};
+    --btn-bg: {{ s.button_bg }}; --btn-fg: {{ s.button_text_color }}; --star: {{ s.star_color }};
     background: var(--bg); color: var(--fg);
-    padding: {{ s.padding_top_mobile }}px 20px {{ s.padding_bottom_mobile }}px;
+    padding: {{ s.padding_top_mobile }}px 16px {{ s.padding_bottom_mobile }}px;
+    font-size: 15px; line-height: 1.45; letter-spacing: .1px;
   }
-  .hb-hero-{{ sid }} .hb-in { max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; grid-template-areas: "head" "media" "cta"; }
-  .hb-hero-{{ sid }} .hb-head { grid-area: head; }
-  .hb-hero-{{ sid }} .hb-media { grid-area: media; position: relative; border-radius: {{ s.media_radius }}px; overflow: hidden; background: #222; aspect-ratio: {{ s.media_ratio }}; }
-  .hb-hero-{{ sid }} .hb-media video, .hb-hero-{{ sid }} .hb-media img, .hb-hero-{{ sid }} .hb-media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hb-hero-{{ sid }} .hb-cta { grid-area: cta; }
-  .hb-hero-{{ sid }} h1 { margin: 0; font-size: clamp(38px, 6vw, 72px); line-height: 1.02; letter-spacing: -.02em; color: var(--fg); }
-  .hb-hero-{{ sid }} h1 em { font-style: italic; background: var(--accent); color: var(--accent-fg); padding: 0 .18em; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .hb-hero-{{ sid }} .hb-sub { margin: 16px 0 0; font-size: 18px; color: var(--muted); max-width: 32em; }
-  .hb-hero-{{ sid }} .hb-btn { display: block; text-align: center; background: var(--btn-bg); color: var(--btn-fg); font-weight: 700; font-size: 18px; padding: 20px 24px; border-radius: {{ s.button_radius }}px; text-decoration: none; }
-  .hb-hero-{{ sid }} .hb-rate { margin-top: 14px; font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; justify-content: center; }
-  .hb-hero-{{ sid }} .hb-stars { color: var(--accent); letter-spacing: 2px; }
-  .hb-hero-{{ sid }} .hb-tag { position: absolute; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(17,17,17,.72); color: #fff; font-size: 13px; font-weight: 600; }
-  .hb-hero-{{ sid }} .hb-tag--l { left: 14px; } .hb-hero-{{ sid }} .hb-tag--r { right: 14px; background: var(--accent); color: var(--accent-fg); }
-  @media (min-width: 900px) {
-    .hb-hero-{{ sid }} { padding: {{ s.padding_top }}px 40px {{ s.padding_bottom }}px; }
-    .hb-hero-{{ sid }} .hb-in { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-template-areas: "head media" "cta media"; gap: 24px 64px; align-items: center; }
-    .hb-hero-{{ sid }} .hb-head { align-self: end; } .hb-hero-{{ sid }} .hb-cta { align-self: start; }
+  .hb-hero-{{ sid }} .hb-in { max-width: 1100px; margin: 0 auto; }
+  .hb-hero-{{ sid }} .hb-grid { display: block; }
+  .hb-hero-{{ sid }} .hb-h1 { margin: 0; font-family: var(--font-heading-family, Poppins, sans-serif); font-weight: 700; font-size: {{ s.title_size_mobile }}px; line-height: 1.14; letter-spacing: -.6px; color: var(--fg); }
+  .hb-hero-{{ sid }} .hb-h1 em { font-style: italic; font-weight: 700; background: var(--accent); color: var(--ink); padding: 0 6px; border-radius: 4px; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hb-hero-{{ sid }} .hb-sub { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  .hb-hero-{{ sid }} .hb-media { position: relative; margin-top: 16px; border-radius: {{ s.media_radius }}px; overflow: hidden; background: #000; aspect-ratio: {{ s.media_ratio }}; }
+  .hb-hero-{{ sid }} .hb-media video, .hb-hero-{{ sid }} .hb-media img, .hb-hero-{{ sid }} .hb-media svg, .hb-hero-{{ sid }} .hb-media .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hb-hero-{{ sid }} .hb-tag { position: absolute; top: 8px; z-index: 2; font-family: var(--font-heading-family, Poppins, sans-serif); font-weight: 700; font-size: 11px; line-height: 1; letter-spacing: .6px; text-transform: uppercase; border-radius: 12px; padding: 5px 9px; }
+  .hb-hero-{{ sid }} .hb-tag--l { left: 8px; background: rgba(0,0,0,.7); color: #fff; }
+  .hb-hero-{{ sid }} .hb-tag--r { left: calc(50% + 8px); background: var(--accent); color: var(--ink); }
+  .hb-hero-{{ sid }} .hb-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border-radius: 50%; border: 0; padding: 0; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 30px rgba(0,0,0,.5); cursor: pointer; z-index: 3; }
+  .hb-hero-{{ sid }} .hb-play[hidden] { display: none; }
+  .hb-hero-{{ sid }} .hb-play::after { content: ""; border-left: 20px solid var(--ink); border-top: 13px solid transparent; border-bottom: 13px solid transparent; margin-left: 5px; }
+  .hb-hero-{{ sid }} .hb-cta { margin-top: 14px; }
+  .hb-hero-{{ sid }} .hb-btn { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 18px; border-radius: {{ s.button_radius }}px; font-family: var(--font-heading-family, Poppins, sans-serif); font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: .3px; text-align: center; background: var(--btn-bg); color: var(--btn-fg); text-decoration: none; transition: transform .15s ease; }
+  .hb-hero-{{ sid }} .hb-btn:hover { transform: translateY(-1px); }
+  .hb-hero-{{ sid }} .hb-rate { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-weight: 600; font-size: 13px; color: var(--muted); }
+  .hb-hero-{{ sid }} .hb-stars { color: var(--star); letter-spacing: 2px; font-size: 11px; line-height: 1; }
+  @media (min-width: 750px) {
+    .hb-hero-{{ sid }} { padding: {{ s.padding_top }}px 32px {{ s.padding_bottom }}px; }
+    .hb-hero-{{ sid }} .hb-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-areas: "head media" "cta media"; column-gap: 64px; row-gap: 26px; align-items: center; }
+    .hb-hero-{{ sid }} .hb-head { grid-area: head; align-self: end; }
+    .hb-hero-{{ sid }} .hb-media { grid-area: media; margin-top: 0; }
+    .hb-hero-{{ sid }} .hb-cta { grid-area: cta; align-self: start; margin-top: 0; max-width: 420px; }
+    .hb-hero-{{ sid }} .hb-h1 { font-size: {{ s.title_size }}px; }
+    .hb-hero-{{ sid }} .hb-sub { font-size: 18px; margin-top: 14px; }
+    .hb-hero-{{ sid }} .hb-rate { justify-content: flex-start; }
   }
 </style>
 
-<section class="hb-hero-{{ sid }}">
+<section class="hb-hero-{{ sid }}" data-section-id="{{ sid }}">
   <div class="hb-in">
-    <div class="hb-head">
-      <h1>{{ s.title | escape }}{% if s.title_accent != blank %} <em>{{ s.title_accent | escape }}</em>{% endif %}</h1>
-      {%- if s.subtitle != blank -%}<p class="hb-sub">{{ s.subtitle | escape }}</p>{%- endif -%}
-    </div>
-    <div class="hb-media">
-      {%- if s.video != blank -%}
-        {{ s.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '1100x' }}
-      {%- elsif s.image != blank -%}
-        {{ s.image | image_url: width: 1100 | image_tag: loading: 'eager', widths: '550, 800, 1100' }}
-      {%- else -%}
-        {{ 'image' | placeholder_svg_tag }}
-      {%- endif -%}
-      {%- if s.tag_left != blank -%}<span class="hb-tag hb-tag--l">{{ s.tag_left | escape }}</span>{%- endif -%}
-      {%- if s.tag_right != blank -%}<span class="hb-tag hb-tag--r">{{ s.tag_right | escape }}</span>{%- endif -%}
-    </div>
-    <div class="hb-cta">
-      {%- if s.button_label != blank -%}<a class="hb-btn" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
-      {%- if s.rating_text != blank -%}<div class="hb-rate"><span class="hb-stars" aria-hidden="true">★★★★★</span>{{ s.rating_text | escape }}</div>{%- endif -%}
+    <div class="hb-grid">
+      <div class="hb-head">
+        <h1 class="hb-h1">{{ s.title | escape }}{% if s.title_accent != blank %} <em>{{ s.title_accent | escape }}</em>{% endif %}</h1>
+        {%- if s.subtitle != blank -%}<p class="hb-sub">{{ s.subtitle | escape }}</p>{%- endif -%}
+      </div>
+      <div class="hb-media">
+        {%- if s.video != blank -%}
+          {{ s.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '1040x' }}
+        {%- elsif s.image != blank -%}
+          {{ s.image | image_url: width: 1040 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '520, 780, 1040', sizes: '(min-width: 750px) 520px, 100vw' }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag }}
+        {%- endif -%}
+        {%- if s.tag_left != blank -%}<span class="hb-tag hb-tag--l">{{ s.tag_left | escape }}</span>{%- endif -%}
+        {%- if s.tag_right != blank -%}<span class="hb-tag hb-tag--r">{{ s.tag_right | escape }}</span>{%- endif -%}
+        {%- if s.video != blank -%}<button type="button" class="hb-play" aria-label="Play" hidden></button>{%- endif -%}
+      </div>
+      <div class="hb-cta">
+        {%- if s.button_label != blank -%}<a class="hb-btn" href="{{ btn_link }}">{{ s.button_label | escape }}</a>{%- endif -%}
+        {%- if s.rating_text != blank -%}<div class="hb-rate"><span class="hb-stars" aria-hidden="true">★★★★★</span>{{ s.rating_text | escape }}</div>{%- endif -%}
+      </div>
     </div>
   </div>
 </section>
+
+{%- if s.video != blank -%}
+<script>
+  (function () {
+    var root = document.querySelector('.hb-hero-{{ sid }}');
+    if (!root) return;
+    var v = root.querySelector('video'), b = root.querySelector('.hb-play');
+    if (!v || !b) return;
+    var p = v.play && v.play();
+    if (p && p.catch) p.catch(function () { b.hidden = false; });
+    b.addEventListener('click', function () { v.play(); b.hidden = true; });
+  })();
+</script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -62,31 +94,34 @@
     { "type": "text", "id": "title", "label": "Title", "default": "Watch the bounce" },
     { "type": "text", "id": "title_accent", "label": "Highlighted word (green background)", "default": "stop." },
     { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Same woman. Same jump. One band over her top." },
+    { "type": "range", "id": "title_size", "label": "Title size (desktop)", "min": 32, "max": 90, "step": 1, "default": 60, "unit": "px" },
+    { "type": "range", "id": "title_size_mobile", "label": "Title size (mobile)", "min": 24, "max": 60, "step": 1, "default": 37, "unit": "px" },
     { "type": "header", "content": "Media" },
     { "type": "video", "id": "video", "label": "Video (Shopify-hosted)" },
     { "type": "image_picker", "id": "image", "label": "Image (used if no video)" },
     { "type": "text", "id": "tag_left", "label": "Left label", "default": "Without the band" },
     { "type": "text", "id": "tag_right", "label": "Right label", "default": "With the band" },
     { "type": "text", "id": "media_ratio", "label": "Media aspect ratio (e.g. 87/72)", "default": "87/72" },
-    { "type": "range", "id": "media_radius", "label": "Media corner radius", "min": 0, "max": 40, "step": 2, "default": 20, "unit": "px" },
+    { "type": "range", "id": "media_radius", "label": "Media corner radius", "min": 0, "max": 40, "step": 2, "default": 18, "unit": "px" },
     { "type": "header", "content": "Button and rating" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     { "type": "text", "id": "rating_text", "label": "Rating line", "default": "4.7/5 · 60-day fit guarantee" },
-    { "type": "range", "id": "button_radius", "label": "Button corner radius", "min": 0, "max": 40, "step": 2, "default": 14, "unit": "px" },
+    { "type": "range", "id": "button_radius", "label": "Button corner radius", "min": 0, "max": 40, "step": 2, "default": 10, "unit": "px" },
     { "type": "header", "content": "Colors" },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#111111" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#111112" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
     { "type": "color", "id": "muted_color", "label": "Secondary text", "default": "#a9a9a6" },
-    { "type": "color", "id": "accent_color", "label": "Accent (highlight + stars)", "default": "#d4e655" },
-    { "type": "color", "id": "accent_text_color", "label": "Text on accent", "default": "#111111" },
-    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#d4e655" },
-    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#111111" },
+    { "type": "color", "id": "accent_color", "label": "Accent (highlight, right label, play)", "default": "#d1e357" },
+    { "type": "color", "id": "accent_text_color", "label": "Text on accent", "default": "#17161a" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#d1e357" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#17161a" },
+    { "type": "color", "id": "star_color", "label": "Stars", "default": "#f5b301" },
     { "type": "header", "content": "Spacing" },
-    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 160, "step": 4, "default": 72, "unit": "px" },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 160, "step": 4, "default": 72, "unit": "px" },
-    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 120, "step": 4, "default": 40, "unit": "px" },
-    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 120, "step": 4, "default": 40, "unit": "px" }
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 160, "step": 4, "default": 56, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 160, "step": 4, "default": 56, "unit": "px" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 120, "step": 2, "default": 22, "unit": "px" },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 120, "step": 2, "default": 26, "unit": "px" }
   ],
   "presets": [{ "name": "HB Hero (video)", "category": "Custom" }]
 }
