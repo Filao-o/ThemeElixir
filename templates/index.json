@@ -9,210 +9,6 @@
  */
 {
   "sections": {
-    "steps_WQ7Xib": {
-      "type": "steps",
-      "blocks": {
-        "step_nxd8UW": {
-          "type": "step",
-          "settings": {
-            "step_image": "shopify://shop_images/Gemini_Generated_Image_itw8c4itw8c4itw8.png",
-            "image_background_color": "rgba(0,0,0,0)",
-            "step_title": "Clasp it over your bra",
-            "step_description": "Hooks like a bra. Any bra, tank or tee.",
-            "content_background_color": "rgba(0,0,0,0)",
-            "card_background_color": ""
-          }
-        },
-        "step_BT6aTx": {
-          "type": "step",
-          "settings": {
-            "step_image": "shopify://shop_images/Gemini_Generated_Image_69ukvd69ukvd69uk.jpg",
-            "image_background_color": "#f5f5f5",
-            "step_title": "Top band holds",
-            "step_description": "It sits across the top of your bust and stretches to your cup.",
-            "content_background_color": "rgba(0,0,0,0)",
-            "card_background_color": ""
-          }
-        },
-        "step_jX9yrR": {
-          "type": "step",
-          "settings": {
-            "step_image": "shopify://shop_images/Gemini_Generated_Image_7cse2j7cse2j7cse.jpg",
-            "image_background_color": "#f5f5f5",
-            "step_title": "Bottom band locks",
-            "step_description": "Anchored to your ribs, so nothing moves and nothing digs in.",
-            "content_background_color": "rgba(0,0,0,0)",
-            "card_background_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "step_nxd8UW",
-        "step_BT6aTx",
-        "step_jX9yrR"
-      ],
-      "name": "Steps Results Section",
-      "settings": {
-        "use_theme_colors": false,
-        "background_type": "gradient",
-        "section_background_color": "#ffffff",
-        "section_background_gradient": "linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 248, 248, 1) 100%)",
-        "background_image_size": "cover",
-        "background_image_position": "center center",
-        "background_image_repeat": "no-repeat",
-        "background_overlay_enable": false,
-        "background_overlay_color": "#000000",
-        "background_overlay_opacity": 0.5,
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "padding_horizontal": 20,
-        "enable_top_border": false,
-        "top_border_width": 1,
-        "top_border_style": "dashed",
-        "top_border_color": "rgba(0,0,0,0)",
-        "enable_bottom_border": false,
-        "bottom_border_width": 1,
-        "bottom_border_style": "solid",
-        "bottom_border_color": "rgba(0,0,0,0)",
-        "title": "So what is it?",
-        "title_highlight": "One band.",
-        "subtitle": "The short version",
-        "header_alignment": "center",
-        "content_max_width": 1200,
-        "title_color": "#111111",
-        "highlight_color": "#d4e655",
-        "subtitle_color": "#4a4a4a",
-        "title_size_desktop": 44,
-        "title_size_mobile": 28,
-        "subtitle_size_desktop": 18,
-        "subtitle_size_mobile": 14,
-        "step_title_size_desktop": 16,
-        "step_title_size_mobile": 14,
-        "step_description_size_desktop": 14,
-        "step_description_size_mobile": 13,
-        "number_size_desktop": 16,
-        "number_size_mobile": 19,
-        "number_circle_size_desktop": 25,
-        "number_circle_size_mobile": 25,
-        "title_margin_bottom": 20,
-        "title_margin_bottom_tablet": 12,
-        "title_margin_bottom_mobile": 10,
-        "subtitle_margin_top": 0,
-        "subtitle_margin_bottom": 30,
-        "step_content_padding_vertical_desktop": 14,
-        "step_content_padding_horizontal_desktop": 6,
-        "step_content_padding_vertical_mobile": 4,
-        "step_content_padding_horizontal_mobile": 6,
-        "step_item_margin_bottom": 10,
-        "steps_layout_gap": 20,
-        "step_item_max_width_750px": 350,
-        "show_step_numbers": true,
-        "custom_icon_size": 32,
-        "show_step_images": true,
-        "enable_mobile_carousel": false,
-        "mobile_image_layout": "wide",
-        "mobile_card_layout": "vertical",
-        "full_height_image_mobile": true,
-        "mobile_image_width": 35,
-        "mobile_carousel_padding": 8,
-        "use_global_nav_buttons": false,
-        "prev_button_bg": "#ffffff",
-        "prev_button_color": "#000000",
-        "prev_button_border": "#e0e0e0",
-        "next_button_bg": "#ef4a65",
-        "next_button_color": "#ffffff",
-        "next_button_border": "#ef4a65",
-        "label_color": "#e8575a",
-        "number_border_color": "#000000",
-        "number_border_width": 0,
-        "number_border_style": "solid",
-        "number_background_color": "#ff5801",
-        "number_border_radius": 50,
-        "number_font_weight": "600",
-        "step_title_color": "#000000",
-        "description_color": "#000000",
-        "default_card_background": "#f5f4f1",
-        "default_image_background": "#f5f5f5",
-        "default_card_container_background": "",
-        "card_border_radius": 12,
-        "disable_image_border_radius": false,
-        "card_border_color": "rgba(0,0,0,0)",
-        "card_border_style": "none",
-        "card_border_width": 1,
-        "override_global_accent": true,
-        "use_accent_gradient": true,
-        "accent_text_gradient": "linear-gradient(45deg, rgba(255, 88, 1, 1) 100%, rgba(255, 107, 157, 1) 100%)",
-        "accent_font_family": "inherit",
-        "accent_font_style": "normal",
-        "accent_font_weight": "600",
-        "accent_text_margin_left": 0
-      }
-    },
-    "satisfaction_guarantee_HB02": {
-      "type": "satisfaction-guarantee",
-      "settings": {
-        "heading_text": "Sixty days to decide.",
-        "description_text": "Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.",
-        "button_text": "Shop NoBounce",
-        "section_background": "#f1f2f0",
-        "heading_text_color": "#444444",
-        "button_color": "#444444",
-        "button_text_color": "#ffffff"
-      }
-    },
-    "store_faq_HB06": {
-      "type": "store-faq",
-      "blocks": {
-        "faq_item_HB3": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Will this work with my bra?",
-            "answer": "<p>Yes. NoBounce is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control.</p>"
-          }
-        },
-        "faq_item_HB4": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How do I know what size to get?",
-            "answer": "<p>Sizes are based on your <strong>underband</strong>, measured snugly right under the bust. That is the only number you need.</p><p>The top band runs stretchier than the bottom, so a single band size covers a wide span of cups — <strong>A through H</strong> across the size run. Check the chart for your underband, and if you are between sizes, size down.</p>"
-          }
-        },
-        "faq_item_HB5": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How do you put it on?",
-            "answer": "<p><strong>Very Easy, Super Comfortable:</strong></p><p><strong>1. Wear any bra or top you already own.</strong> Your favorite sports bra, crop top, tank — whatever you're comfortable in.</p><p><strong>2. Wrap the band over it.</strong> The band crosses your chest diagonally, locking each side independently for multi-directional hold.</p><p><strong>3. Move without thinking about it.</strong> Run, jump, burpee, box — your body moves, your chest doesn't.</p>"
-          }
-        },
-        "faq_item_HB6": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Can I exchange if it doesn't fit?",
-            "answer": "<p><strong>60 days.</strong> Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.</p><p>Wrong size is an easy exchange — tell us what you need instead and we'll swap it.</p>"
-          }
-        },
-        "faq_item_HB7": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Will it ride up mid-workout?",
-            "answer": "<p>No. The hook-and-eye closure locks tension into the band — once it's set, it stays. The bottom band sits flush under the bust line and the top anchors high on the chest.</p><p>Neither has anywhere to migrate.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_item_HB3",
-        "faq_item_HB4",
-        "faq_item_HB5",
-        "faq_item_HB6",
-        "faq_item_HB7"
-      ],
-      "settings": {
-        "heading": "Pre-Run Questions",
-        "section_bg_color": "#f5f4f1",
-        "question_bg_color": "#fafafa",
-        "answer_bg_color": "#fafafa"
-      }
-    },
     "hb_hero_01": {
       "type": "hb-hero",
       "settings": {
@@ -412,15 +208,113 @@
         "tier_2",
         "tier_3"
       ]
+    },
+    "hb_steps_01": {
+      "type": "hb-steps",
+      "settings": {
+        "eyebrow": "The short version",
+        "title": "So what is it?",
+        "title_accent": "One band.",
+        "step_label": "Step"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_itw8c4itw8c4itw8.png",
+            "title": "Titre étape 1 (provisoire)",
+            "text": "Description étape 1 (provisoire)."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_69ukvd69ukvd69uk.jpg",
+            "title": "Titre étape 2 (provisoire)",
+            "text": "Description étape 2 (provisoire)."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_7cse2j7cse2j7cse.jpg",
+            "title": "Titre étape 3 (provisoire)",
+            "text": "Description étape 3 (provisoire)."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "hb_guarantee_01": {
+      "type": "hb-guarantee",
+      "settings": {
+        "title": "Sixty days to decide.",
+        "text": "Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.",
+        "button_label": "Shop NoBounce"
+      }
+    },
+    "hb_faq_01": {
+      "type": "hb-faq",
+      "settings": {
+        "title": "Pre-Run Questions"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question 1 (provisoire)",
+            "answer": "Réponse 1 (provisoire)."
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question 2 (provisoire)",
+            "answer": "Réponse 2 (provisoire)."
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question 3 (provisoire)",
+            "answer": "Réponse 3 (provisoire)."
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question 4 (provisoire)",
+            "answer": "Réponse 4 (provisoire)."
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question 5 (provisoire)",
+            "answer": "Réponse 5 (provisoire)."
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ]
     }
   },
   "order": [
     "hb_hero_01",
     "hb_wall_01",
-    "steps_WQ7Xib",
+    "hb_steps_01",
     "hb_chart_01",
     "hb_offer_01",
-    "satisfaction_guarantee_HB02",
-    "store_faq_HB06"
+    "hb_guarantee_01",
+    "hb_faq_01"
   ]
 }
