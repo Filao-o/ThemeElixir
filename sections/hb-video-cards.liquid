@@ -1,0 +1,115 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hb-vc-{{ sid }} {
+    --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --accent: {{ s.accent_color }};
+    background: var(--bg); padding: 34px 16px; font-family: "DM Sans", sans-serif;
+  }
+  .hb-vc-{{ sid }} *, .hb-vc-{{ sid }} *::before, .hb-vc-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-vc-{{ sid }} .hb-in { max-width: 1200px; margin: 0 auto; }
+  .hb-vc-{{ sid }} h2 { margin: 0 0 18px; font: 800 27px/1.14 Poppins, sans-serif; letter-spacing: -.03em; color: var(--fg); text-align: center; text-wrap: balance; text-transform: none; }
+  .hb-vc-{{ sid }} h2 strong { background-image: linear-gradient(to bottom, transparent 24%, var(--accent) 24%); color: #17161a; padding: 0 .16em; font-weight: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hb-vc-{{ sid }} .hb-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.3 * 10px) / 2.3); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .hb-vc-{{ sid }} .hb-grid::-webkit-scrollbar { display: none; }
+  .hb-vc-{{ sid }} .hb-card { position: relative; scroll-snap-align: start; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #eff1f0; cursor: pointer; }
+  .hb-vc-{{ sid }} .hb-card > img, .hb-vc-{{ sid }} .hb-card > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hb-vc-{{ sid }} .hb-card > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; }
+  .hb-vc-{{ sid }} .hb-card.is-live > video { opacity: 1; }
+  .hb-vc-{{ sid }} .hb-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border: 0; border-radius: 50%; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+  .hb-vc-{{ sid }} .hb-play svg { width: 45%; height: 45%; margin-left: 6%; fill: #17161a; }
+  .hb-vc-{{ sid }} .hb-card.is-live .hb-play { display: none; }
+  .hb-vc-{{ sid }} .hb-snd { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.45); pointer-events: none; }
+  .hb-vc-{{ sid }} .hb-snd svg { width: 16px; height: 16px; fill: #fff; }
+  .hb-vc-{{ sid }} .hb-bar { display: block; position: relative; width: 45%; max-width: 200px; height: 4px; margin: 12px auto 0; border-radius: 999px; background: #e3e3e0; }
+  .hb-vc-{{ sid }} .hb-thumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 999px; background: #323031; transform-origin: left center; transform: scaleX(.3); }
+  @media (min-width: 750px) {
+    .hb-vc-{{ sid }} { padding: 56px 32px; }
+    .hb-vc-{{ sid }} h2 { font-size: 38px; }
+    .hb-vc-{{ sid }} .hb-grid { grid-auto-columns: calc((100% - 3 * 10px) / 4); }
+  }
+</style>
+
+<section class="hb-vc-{{ sid }}">
+  <div class="hb-in">
+    <h2>{{ s.title | escape }}{% if s.title_accent != blank %} <strong>{{ s.title_accent | escape }}</strong>{% endif %}</h2>
+    <div class="hb-grid" data-hb-grid>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <div class="hb-card" data-hb-card {{ block.shopify_attributes }}>
+          {%- if b.poster != blank -%}
+            {{ b.poster | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 375, 500', alt: '' }}
+          {%- elsif b.video == blank -%}
+            {{ 'image' | placeholder_svg_tag }}
+          {%- endif -%}
+          {%- if b.video != blank -%}
+            {{ b.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'none', image_size: '500x' }}
+            <button type="button" class="hb-play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+            <span class="hb-snd" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.500 3A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4z"/></svg></span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="hb-bar" data-hb-bar><span class="hb-thumb"></span></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('.hb-vc-{{ sid }}');
+    if (!root) return;
+    var grid = root.querySelector('[data-hb-grid]'), bar = root.querySelector('[data-hb-bar]'), thumb = root.querySelector('.hb-thumb');
+    var cards = root.querySelectorAll('[data-hb-card]');
+    function upd() {
+      var max = grid.scrollWidth - grid.clientWidth;
+      if (max <= 2) { bar.style.display = 'none'; return; }
+      bar.style.display = 'block';
+      var ratio = grid.clientWidth / grid.scrollWidth;
+      thumb.style.transform = 'scaleX(' + ratio + ')';
+      thumb.style.left = ((grid.scrollLeft / max) * (1 - ratio) * 100) + '%';
+    }
+    grid.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    cards.forEach(function (c) {
+      var v = c.querySelector('video');
+      if (!v) return;
+      c.addEventListener('click', function () {
+        if (c.classList.contains('is-live')) { if (v.paused) v.play(); else v.pause(); return; }
+        cards.forEach(function (o) { var ov = o.querySelector('video'); if (ov && o !== c) { ov.pause(); o.classList.remove('is-live'); } });
+        v.muted = false; v.play(); c.classList.add('is-live');
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "HB Video Cards",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Real women," },
+    { "type": "text", "id": "title_accent", "label": "Highlighted part (green background)", "default": "real runs" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Title", "default": "#323031" },
+    { "type": "color", "id": "accent_color", "label": "Highlight and play button", "default": "#d1e357" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video card",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video (Shopify-hosted, 9:16)" },
+        { "type": "image_picker", "id": "poster", "label": "Cover image (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Video Cards",
+      "category": "Custom",
+      "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" }]
+    }
+  ]
+}
+{% endschema %}

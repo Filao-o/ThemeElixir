@@ -1,0 +1,45 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hb-sl-{{ sid }} { display: flex; justify-content: center; padding: 18px 16px 6px; background: {{ s.bg_color }}; }
+  .hb-sl-{{ sid }} a, .hb-sl-{{ sid }} .hb-line { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 8px; color: {{ s.text_color }}; text-decoration: none; font: 500 14px/1.2 "DM Sans", sans-serif; letter-spacing: 0; }
+  .hb-sl-{{ sid }} b { font-weight: 700; }
+  .hb-sl-{{ sid }} .hb-st { position: relative; display: inline-flex; flex: none; }
+  .hb-sl-{{ sid }} .hb-row { display: flex; gap: 2px; }
+  .hb-sl-{{ sid }} .hb-on { position: absolute; left: 0; top: 0; width: {{ s.fill_percent }}%; overflow: hidden; }
+  .hb-sl-{{ sid }} i { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; background: #dcdce6; }
+  .hb-sl-{{ sid }} .hb-on i { background: {{ s.star_color }}; }
+  .hb-sl-{{ sid }} i svg { display: block; width: 13px; height: 13px; fill: #fff; }
+  .hb-sl-{{ sid }} .hb-mk { display: inline-flex; align-items: center; gap: 3px; font: 700 15px/1 Helvetica, Arial, sans-serif; letter-spacing: -.01em; color: {{ s.text_color }}; }
+</style>
+
+{%- capture hb_stars -%}{%- for i in (1..5) -%}<i><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></i>{%- endfor -%}{%- endcapture -%}
+<div class="hb-sl-{{ sid }}">
+  <a class="hb-line" href="{{ s.link | default: '#' }}" target="_blank" rel="noopener noreferrer">
+    <b>{{ s.label | escape }}</b>
+    <span class="hb-st" role="img" aria-label="{{ s.score | escape }} / 5"><span class="hb-row">{{ hb_stars }}</span><span class="hb-row hb-on">{{ hb_stars }}</span></span>
+    <span><b>{{ s.score | escape }}</b> {{ s.on_text | escape }}</span>
+    <span class="hb-mk">{{ s.brand | escape }}</span>
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "HB Score Line",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Left word", "default": "Excellent" },
+    { "type": "text", "id": "score", "label": "Score", "default": "4.5" },
+    { "type": "range", "id": "fill_percent", "label": "Stars filled", "min": 0, "max": 100, "step": 5, "default": 90, "unit": "%" },
+    { "type": "text", "id": "on_text", "label": "Word before brand", "default": "on" },
+    { "type": "text", "id": "brand", "label": "Brand name", "default": "Trustpilot" },
+    { "type": "url", "id": "link", "label": "Link (optional)" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#191919" },
+    { "type": "color", "id": "star_color", "label": "Filled stars", "default": "#00b67a" }
+  ],
+  "presets": [{ "name": "HB Score Line", "category": "Custom" }]
+}
+{% endschema %}

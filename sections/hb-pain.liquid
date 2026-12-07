@@ -1,0 +1,131 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+  assign cta_link = s.button_link
+  if cta_link == blank
+    assign cta_link = '#'
+  endif
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hb-pain-{{ sid }} {
+    --bg: {{ s.bg_color }}; --fg: #fff; --accent: {{ s.accent_color }}; --ink: {{ s.accent_text_color }};
+    background: var(--bg); color: rgba(255,255,255,.72); padding: 34px 16px; font-family: "DM Sans", sans-serif;
+  }
+  .hb-pain-{{ sid }} *, .hb-pain-{{ sid }} *::before, .hb-pain-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-pain-{{ sid }} .hb-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .hb-pain-{{ sid }} .hb-wrap > * { min-width: 0; }
+  .hb-pain-{{ sid }} .hb-media { position: relative; display: grid; place-items: center; width: 100%; margin: 0; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.16); aspect-ratio: 3 / 4; max-height: 60vh; }
+  .hb-pain-{{ sid }} .hb-media > img, .hb-pain-{{ sid }} .hb-media > video, .hb-pain-{{ sid }} .hb-media > svg { grid-area: 1 / 1; width: 100%; height: 100%; display: block; z-index: 0; object-fit: cover; object-position: 50% 65%; }
+  .hb-pain-{{ sid }} .hb-media::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 60%; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0)); pointer-events: none; }
+  .hb-pain-{{ sid }} .hb-over { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: 20px; }
+  .hb-pain-{{ sid }} .hb-h { margin: 0; color: #fff; font: 800 36px/1.14 Poppins, sans-serif; letter-spacing: -.03em; text-wrap: balance; text-transform: none; }
+  .hb-pain-{{ sid }} .hb-play { position: absolute; z-index: 3; width: 68px; height: 68px; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 6px 26px rgba(0,0,0,.34); transition: transform .15s ease; }
+  .hb-pain-{{ sid }} .hb-play:hover { transform: scale(1.06); }
+  .hb-pain-{{ sid }} .hb-play svg { width: 42%; height: 42%; margin-left: 8%; display: block; fill: currentColor; }
+  .hb-pain-{{ sid }} .hb-media.is-playing .hb-play { display: none; }
+  .hb-pain-{{ sid }} .hb-lede { margin: 0; font-size: 16px; line-height: 1.5; }
+  .hb-pain-{{ sid }} .hb-items { margin: 22px 0 0; }
+  .hb-pain-{{ sid }} .hb-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.16); }
+  .hb-pain-{{ sid }} .hb-item:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
+  .hb-pain-{{ sid }} .hb-ico { width: 26px; height: 26px; color: var(--accent); margin-top: 1px; }
+  .hb-pain-{{ sid }} .hb-ico svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hb-pain-{{ sid }} .hb-it { margin: 0; color: #fff; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .hb-pain-{{ sid }} .hb-ix { margin: 3px 0 0; font-size: 14px; line-height: 1.5; }
+  .hb-pain-{{ sid }} .hb-cta { display: block; width: 100%; text-align: center; margin-top: 20px; padding: 14px 26px; border-radius: 10px; background: var(--accent); color: var(--ink); font: 700 15px/1.2 "DM Sans", sans-serif; letter-spacing: .01em; text-decoration: none; text-transform: none; }
+  .hb-pain-{{ sid }} .hb-cta:hover { filter: brightness(1.07); }
+  @media (min-width: 750px) {
+    .hb-pain-{{ sid }} { padding: 56px 24px; }
+    .hb-pain-{{ sid }} .hb-wrap { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: 44px; align-items: center; }
+    .hb-pain-{{ sid }} .hb-h { font-size: 34px; line-height: 1.05; }
+    .hb-pain-{{ sid }} .hb-media { max-height: none; }
+    .hb-pain-{{ sid }} .hb-cta { display: inline-block; width: auto; }
+  }
+</style>
+
+<section class="hb-pain-{{ sid }}">
+  <div class="hb-wrap">
+    <div class="hb-media" data-hb-media>
+      {%- if s.video != blank -%}
+        {{ s.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '800x' }}
+      {%- elsif s.image != blank -%}
+        {{ s.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 600, 800' }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag }}
+      {%- endif -%}
+      <div class="hb-over"><h2 class="hb-h">{{ s.title | escape }}</h2></div>
+      {%- if s.video != blank -%}<button type="button" class="hb-play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>{%- endif -%}
+    </div>
+    <div>
+      {%- if s.lede != blank -%}<p class="hb-lede">{{ s.lede | escape }}</p>{%- endif -%}
+      <div class="hb-items">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <div class="hb-item" {{ block.shopify_attributes }}>
+            <span class="hb-ico" aria-hidden="true">
+              {%- case b.icon -%}
+                {%- when 'band' -%}<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                {%- when 'clock' -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                {%- when 'check' -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+                {%- when 'heart' -%}<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>
+                {%- else -%}<svg viewBox="0 0 24 24"><path d="M3 8c3 0 3 5 6 5s3-5 6-5 3 3 6 3"/><path d="M3 18h18"/></svg>
+              {%- endcase -%}
+            </span>
+            <div><p class="hb-it">{{ b.title | escape }}</p>{% if b.text != blank %}<p class="hb-ix">{{ b.text | escape }}</p>{% endif %}</div>
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if s.button_label != blank -%}<a class="hb-cta" href="{{ cta_link }}">{{ s.button_label | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if s.video != blank -%}
+<script>
+  (function () {
+    var m = document.querySelector('.hb-pain-{{ sid }} [data-hb-media]');
+    if (!m) return;
+    var v = m.querySelector('video'), b = m.querySelector('.hb-play');
+    if (!v || !b) return;
+    b.addEventListener('click', function () { v.muted = false; v.controls = true; v.play(); m.classList.add('is-playing'); });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "HB Pain Section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title (over the video)", "default": "The pain stops. You don't." },
+    { "type": "textarea", "id": "lede", "label": "Intro text", "default": "Placeholder intro sentence." },
+    { "type": "video", "id": "video", "label": "Video (Shopify-hosted)" },
+    { "type": "image_picker", "id": "image", "label": "Image (used if no video)" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get started" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#323031" },
+    { "type": "color", "id": "accent_color", "label": "Accent (icons, button, play)", "default": "#d1e357" },
+    { "type": "color", "id": "accent_text_color", "label": "Text on accent", "default": "#17161a" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "wave", "options": [
+          { "value": "wave", "label": "Wave" }, { "value": "band", "label": "Band" }, { "value": "clock", "label": "Clock" }, { "value": "check", "label": "Check" }, { "value": "heart", "label": "Heart" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Benefit title" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Benefit description." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Pain Section",
+      "category": "Custom",
+      "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }]
+    }
+  ]
+}
+{% endschema %}

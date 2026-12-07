@@ -1,0 +1,141 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hb-proof-{{ sid }} {
+    --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --accent: {{ s.accent_color }}; --line: {{ s.border_color }}; --muted: #6b6c69;
+    background: var(--bg); color: var(--fg); padding: 20px 0 28px; overflow: hidden; letter-spacing: 0;
+    font-family: "DM Sans", sans-serif;
+  }
+  .hb-proof-{{ sid }} *, .hb-proof-{{ sid }} *::before, .hb-proof-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-proof-{{ sid }} .hb-in { max-width: 1180px; margin: 0 auto; }
+  .hb-proof-{{ sid }} h2 { margin: 0 16px 24px; text-align: center; font: 800 25px/1.12 Poppins, sans-serif; letter-spacing: -.02em; color: var(--fg); text-wrap: balance; text-transform: none; }
+  .hb-proof-{{ sid }} h2 strong { font-weight: inherit; padding: 0 .14em; background-image: linear-gradient(to bottom, transparent 30%, var(--accent) 30%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hb-proof-{{ sid }} .hb-sub { margin: 0 20px 16px; text-align: center; font: 400 15px/1.45 "DM Sans", sans-serif; color: #50514f; text-wrap: balance; }
+  .hb-proof-{{ sid }} .hb-row { display: grid; grid-auto-flow: column; grid-auto-columns: 66vw; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 16px 6px; scroll-padding: 0 16px; }
+  .hb-proof-{{ sid }} .hb-row::-webkit-scrollbar { display: none; }
+  .hb-proof-{{ sid }} .hb-card { scroll-snap-align: start; display: flex; flex-direction: column; margin: 0; padding: 10px 10px 14px; border: 1.5px solid var(--line); border-radius: 20px; background: #fff; }
+  .hb-proof-{{ sid }} .hb-ph { position: relative; display: flex; gap: 2px; aspect-ratio: 10 / 11; border-radius: 14px; overflow: hidden; background: #eff1f0; }
+  .hb-proof-{{ sid }} .hb-ph img, .hb-proof-{{ sid }} .hb-ph svg { display: block; flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+  .hb-proof-{{ sid }} .hb-tag { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 5px 9px; border-radius: 999px; background: #17161a; color: #fff; font: 700 10.5px/1 Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  .hb-proof-{{ sid }} .hb-st { display: flex; justify-content: center; gap: 3px; margin: 11px 0 0; }
+  .hb-proof-{{ sid }} .hb-st svg { display: block; width: 18px; height: 18px; fill: #f5b301; }
+  .hb-proof-{{ sid }} .hb-q { margin: 9px 2px 0; padding: 0; border: 0; text-align: center; font: 400 14.5px/1.42 "DM Sans", sans-serif; color: var(--fg); }
+  .hb-proof-{{ sid }} .hb-who { margin: auto 0 0; padding-top: 10px; text-align: center; font: 700 14.5px/1.3 Poppins, sans-serif; color: var(--fg); }
+  .hb-proof-{{ sid }} .hb-who span { display: block; margin-top: 2px; font: 500 12.5px/1.3 "DM Sans", sans-serif; color: var(--muted); }
+  .hb-proof-{{ sid }} .hb-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 0; }
+  .hb-proof-{{ sid }} .hb-dots { display: flex; gap: 10px; }
+  .hb-proof-{{ sid }} .hb-dot { display: block; width: 13px; height: 13px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+  .hb-proof-{{ sid }} .hb-dot[aria-current="true"] { background: var(--line); }
+  .hb-proof-{{ sid }} .hb-arr { display: none; width: 40px; height: 40px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; color: var(--fg); cursor: pointer; align-items: center; justify-content: center; }
+  .hb-proof-{{ sid }} .hb-arr svg { width: 16px; height: 16px; }
+  @media (min-width: 750px) {
+    .hb-proof-{{ sid }} { padding: 48px 24px; }
+    .hb-proof-{{ sid }} h2 { font-size: 38px; margin-bottom: 12px; }
+    .hb-proof-{{ sid }} .hb-sub { font-size: 18px; margin-bottom: 28px; }
+    .hb-proof-{{ sid }} .hb-row { grid-auto-columns: calc((100% - 2 * 18px) / 3); gap: 18px; padding: 2px 0 6px; scroll-padding: 0; }
+    .hb-proof-{{ sid }} .hb-arr { display: inline-flex; }
+    .hb-proof-{{ sid }} .hb-q { font-size: 15.5px; line-height: 1.5; margin-top: 12px; }
+    .hb-proof-{{ sid }} .hb-ph { aspect-ratio: 4 / 5; border-radius: 16px; }
+    .hb-proof-{{ sid }} .hb-card { padding: 12px 12px 18px; border-radius: 22px; }
+    .hb-proof-{{ sid }} .hb-st { margin-top: 14px; }
+    .hb-proof-{{ sid }} .hb-st svg { width: 20px; height: 20px; }
+  }
+  @media (min-width: 990px) {
+    .hb-proof-{{ sid }} h2 { font-size: 34px; margin-bottom: 30px; }
+    .hb-proof-{{ sid }} .hb-row { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-columns: auto; gap: 14px; overflow: visible; }
+    .hb-proof-{{ sid }} .hb-card { padding: 9px 9px 14px; border-radius: 18px; }
+    .hb-proof-{{ sid }} .hb-ph { aspect-ratio: 1 / 1; border-radius: 12px; }
+    .hb-proof-{{ sid }} .hb-st { margin-top: 10px; gap: 2px; }
+    .hb-proof-{{ sid }} .hb-st svg { width: 16px; height: 16px; }
+    .hb-proof-{{ sid }} .hb-q { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+    .hb-proof-{{ sid }} .hb-who { padding-top: 10px; font-size: 13.5px; }
+    .hb-proof-{{ sid }} .hb-who span { font-size: 12px; }
+    .hb-proof-{{ sid }} .hb-nav { display: none; }
+  }
+</style>
+
+<section class="hb-proof-{{ sid }}">
+  <div class="hb-in">
+    <h2>{{ s.title | escape }}{% if s.title_accent != blank %} <strong>{{ s.title_accent | escape }}</strong>{% endif %}</h2>
+    {%- if s.subtitle != blank -%}<p class="hb-sub">{{ s.subtitle | escape }}</p>{%- endif -%}
+    <div class="hb-row" data-hb-row>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <figure class="hb-card" {{ block.shopify_attributes }}>
+          <div class="hb-ph">
+            {%- if b.tag != blank -%}<span class="hb-tag">{{ b.tag | escape }}</span>{%- endif -%}
+            {%- if b.image_1 != blank -%}{{ b.image_1 | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', alt: b.name }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
+            {%- if b.image_2 != blank -%}{{ b.image_2 | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', alt: b.name }}{%- endif -%}
+          </div>
+          <div class="hb-st" aria-hidden="true">
+            {%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>{%- endfor -%}
+          </div>
+          <blockquote class="hb-q">“{{ b.quote | escape }}”</blockquote>
+          <figcaption class="hb-who">{{ b.name | escape }}{% if b.detail != blank %}<span>{{ b.detail | escape }}</span>{% endif %}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+    <div class="hb-nav">
+      <button type="button" class="hb-arr" data-hb-prev aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg></button>
+      <div class="hb-dots" data-hb-dots>
+        {%- for block in section.blocks -%}<button type="button" class="hb-dot" aria-label="Card {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>{%- endfor -%}
+      </div>
+      <button type="button" class="hb-arr" data-hb-next aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('.hb-proof-{{ sid }}');
+    if (!root) return;
+    var row = root.querySelector('[data-hb-row]'), dots = root.querySelectorAll('.hb-dot');
+    function cards() { return row.children; }
+    function go(i) { var c = cards()[Math.max(0, Math.min(i, cards().length - 1))]; if (c) row.scrollTo({ left: c.offsetLeft - row.offsetLeft - (parseInt(getComputedStyle(row).paddingLeft, 10) || 0), behavior: 'smooth' }); }
+    function cur() { var x = row.scrollLeft, best = 0, d = 1e9; for (var i = 0; i < cards().length; i++) { var dd = Math.abs(cards()[i].offsetLeft - row.offsetLeft - x); if (dd < d) { d = dd; best = i; } } return best; }
+    row.addEventListener('scroll', function () { var c = cur(); dots.forEach(function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); }); }, { passive: true });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); }); });
+    root.querySelector('[data-hb-prev]').addEventListener('click', function () { go(cur() - 1); });
+    root.querySelector('[data-hb-next]').addEventListener('click', function () { go(cur() + 1); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "HB Proof Cards",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Quit Cardio? Here's What" },
+    { "type": "text", "id": "title_accent", "label": "Highlighted part (green background)", "default": "Brought Them Back." },
+    { "type": "text", "id": "subtitle", "label": "Sub-heading (optional)" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#17161a" },
+    { "type": "color", "id": "accent_color", "label": "Highlight color", "default": "#d1e357" },
+    { "type": "color", "id": "border_color", "label": "Card border", "default": "#17161a" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Proof card",
+      "settings": [
+        { "type": "image_picker", "id": "image_1", "label": "Photo (or 'before' photo)" },
+        { "type": "image_picker", "id": "image_2", "label": "'After' photo (optional, shown side by side)" },
+        { "type": "text", "id": "tag", "label": "Label on the photo (optional)" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Placeholder quote." },
+        { "type": "text", "id": "name", "label": "Name", "default": "First name L." },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "detail" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Proof Cards",
+      "category": "Custom",
+      "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" }]
+    }
+  ]
+}
+{% endschema %}
