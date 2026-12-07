@@ -1,0 +1,192 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+  assign nl_id = 'hb-nl-' | append: sid
+  assign loc_id = 'hb-loc-' | append: sid
+  assign contact_link = s.contact_link_url
+  if contact_link == blank
+    assign contact_link = '/pages/contact'
+  endif
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hb-foot-{{ sid }} {
+    --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --link: {{ s.link_color }}; --line: {{ s.border_color }};
+    background: var(--bg); color: var(--fg); padding: 32px 15px 20px;
+    font-family: "DM Sans", sans-serif; font-size: 16px; line-height: 1.75; letter-spacing: .96px;
+  }
+  .hb-foot-{{ sid }} *, .hb-foot-{{ sid }} *::before, .hb-foot-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-foot-{{ sid }} p { margin: 0; }
+  .hb-foot-{{ sid }} .hb-in { max-width: 1400px; margin: 0 auto; }
+  .hb-foot-{{ sid }} h2 { margin: 0; font-family: Poppins, sans-serif; font-weight: 400; font-size: 21px; line-height: 1.3; letter-spacing: .52px; color: #fff; text-transform: none; }
+  .hb-foot-{{ sid }} .hb-top { display: grid; gap: 28px; }
+  .hb-foot-{{ sid }} .hb-top p { margin-top: 16px; }
+  .hb-foot-{{ sid }} .hb-top a { color: var(--fg); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .hb-foot-{{ sid }} .hb-field { position: relative; margin-top: 24px; max-width: 420px; }
+  .hb-foot-{{ sid }} .hb-field input { width: 100%; height: 46px; padding: 0 52px 0 20px; background: transparent; color: #fff; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 16px; letter-spacing: .4px; outline: 0; }
+  .hb-foot-{{ sid }} .hb-field input::placeholder { color: var(--fg); opacity: .9; }
+  .hb-foot-{{ sid }} .hb-field input:focus { border-color: #fff; }
+  .hb-foot-{{ sid }} .hb-field button { position: absolute; right: 4px; top: 0; height: 46px; width: 46px; border: 0; background: transparent; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .hb-foot-{{ sid }} .hb-msg { margin-top: 10px; font-size: 14px; }
+  .hb-foot-{{ sid }} .hb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 44px; }
+  .hb-foot-{{ sid }} .hb-col ul { list-style: none; margin: 18px 0 0; padding: 0; }
+  .hb-foot-{{ sid }} .hb-col a { display: block; padding: 9.5px 0; line-height: 21px; font-size: 14px; letter-spacing: .84px; color: var(--link); text-decoration: none; }
+  .hb-foot-{{ sid }} .hb-col a:hover { color: #fff; }
+  .hb-foot-{{ sid }} .hb-social { display: flex; justify-content: center; gap: 24px; margin-top: 44px; }
+  .hb-foot-{{ sid }} .hb-social a { color: #fff; display: flex; }
+  .hb-foot-{{ sid }} .hb-social svg { width: 20px; height: 20px; fill: currentColor; }
+  .hb-foot-{{ sid }} .hb-bottom { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 30px; }
+  .hb-foot-{{ sid }} .hb-loc select { background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; height: 40px; padding: 0 12px; font: inherit; font-size: 14px; letter-spacing: .4px; }
+  .hb-foot-{{ sid }} .hb-loc select option { color: #000; }
+  .hb-foot-{{ sid }} .hb-pay { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .hb-foot-{{ sid }} .hb-pay svg { height: 24px; width: auto; display: block; }
+  .hb-foot-{{ sid }} .hb-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (min-width: 750px) {
+    .hb-foot-{{ sid }} { padding: 32px 50px 20px; }
+    .hb-foot-{{ sid }} h2 { font-size: 23.4px; }
+    .hb-foot-{{ sid }} .hb-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+    .hb-foot-{{ sid }} .hb-top .hb-nl { max-width: 365px; }
+    .hb-foot-{{ sid }} .hb-top .hb-contact { max-width: 420px; }
+    .hb-foot-{{ sid }} .hb-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 56px; }
+    .hb-foot-{{ sid }} .hb-col ul { margin-top: 19px; }
+    .hb-foot-{{ sid }} .hb-col a { padding: 7px 0; }
+    .hb-foot-{{ sid }} .hb-bottom { flex-direction: row; justify-content: center; gap: 28px; }
+  }
+</style>
+
+<footer class="hb-foot-{{ sid }}">
+  <div class="hb-in">
+    <div class="hb-top">
+      <div class="hb-nl">
+        <h2>{{ s.newsletter_title | escape }}</h2>
+        {%- if s.newsletter_text != blank -%}<p>{{ s.newsletter_text | escape }}</p>{%- endif -%}
+        {%- form 'customer', id: nl_id -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="hb-field">
+            <label class="hb-vh" for="{{ nl_id }}-email">{{ s.newsletter_placeholder | escape }}</label>
+            <input id="{{ nl_id }}-email" type="email" name="contact[email]" placeholder="{{ s.newsletter_placeholder | escape }}" autocomplete="email" required value="{{ form.email }}">
+            <button type="submit" aria-label="{{ s.newsletter_button_label | escape }}">
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5"/></svg>
+            </button>
+          </div>
+          {%- if form.posted_successfully? -%}<p class="hb-msg">{{ s.newsletter_success | escape }}</p>{%- endif -%}
+          {%- if form.errors -%}<p class="hb-msg">{{ form.errors.messages['email'] | default: 'Error' | escape }}</p>{%- endif -%}
+        {%- endform -%}
+      </div>
+      <div class="hb-contact">
+        <h2>{{ s.contact_title | escape }}</h2>
+        {%- if s.contact_text != blank -%}<p>{{ s.contact_text | escape }}{% if s.contact_link_label != blank %} <a href="{{ contact_link }}">{{ s.contact_link_label | escape }}</a>{% endif %}</p>{%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="hb-cols">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          <nav class="hb-col" {{ block.shopify_attributes }}>
+            <h2>{{ b.heading | escape }}</h2>
+            <ul>
+              {%- if b.link_1_text != blank -%}<li><a href="{{ b.link_1_url | default: '#' }}">{{ b.link_1_text | escape }}</a></li>{%- endif -%}
+              {%- if b.link_2_text != blank -%}<li><a href="{{ b.link_2_url | default: '#' }}">{{ b.link_2_text | escape }}</a></li>{%- endif -%}
+              {%- if b.link_3_text != blank -%}<li><a href="{{ b.link_3_url | default: '#' }}">{{ b.link_3_text | escape }}</a></li>{%- endif -%}
+              {%- if b.link_4_text != blank -%}<li><a href="{{ b.link_4_url | default: '#' }}">{{ b.link_4_text | escape }}</a></li>{%- endif -%}
+              {%- if b.link_5_text != blank -%}<li><a href="{{ b.link_5_url | default: '#' }}">{{ b.link_5_text | escape }}</a></li>{%- endif -%}
+              {%- if b.link_6_text != blank -%}<li><a href="{{ b.link_6_url | default: '#' }}">{{ b.link_6_text | escape }}</a></li>{%- endif -%}
+            </ul>
+          </nav>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.facebook_url != blank or s.instagram_url != blank or s.tiktok_url != blank or s.youtube_url != blank -%}
+      <div class="hb-social">
+        {%- if s.facebook_url != blank -%}<a href="{{ s.facebook_url }}" target="_blank" rel="noopener"><span class="hb-vh">Facebook</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.5H7.5v3.3h2.8V22h3.2z"/></svg></a>{%- endif -%}
+        {%- if s.instagram_url != blank -%}<a href="{{ s.instagram_url }}" target="_blank" rel="noopener"><span class="hb-vh">Instagram</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17.2 5.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 3c-2.4 0-2.7 0-3.7.1-2.9.1-4.2 1.5-4.3 4.3C4 8.3 4 8.6 4 12s0 3.700.1 4.700c.1 2.800 1.500 4.200 4.300 4.300 1 .1 1.300.1 3.700.1s2.700 0 3.700-.1c2.800-.1 4.200-1.500 4.300-4.300.1-1 .1-1.300.1-3.700s0-2.700-.1-3.700c-.1-2.800-1.500-4.200-4.300-4.300C14.700 3 14.400 3 12 3zm0 1.600c2.400 0 2.600 0 3.600.1 2.100.1 3.100 1.100 3.200 3.200.1 1 .1 1.200.1 3.600s0 2.600-.1 3.600c-.1 2.100-1.100 3.100-3.200 3.200-1 .1-1.200.1-3.600.1s-2.600 0-3.600-.1c-2.100-.1-3.100-1.100-3.200-3.200-.1-1-.1-1.200-.1-3.600s0-2.600.1-3.600C5.300 5.800 6.300 4.800 8.400 4.700c1-.1 1.200-.1 3.600-.1z"/></svg></a>{%- endif -%}
+        {%- if s.tiktok_url != blank -%}<a href="{{ s.tiktok_url }}" target="_blank" rel="noopener"><span class="hb-vh">TikTok</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.300 1.600 3.700 3.900 3.800v2.800c-1.300.1-2.500-.3-3.800-1.100v5.500c0 7-7.600 9.200-10.700 4.200-2-3.300-.8-8.400 4.300-8.600v3c-.4.100-.8.200-1.100.3-1 .3-1.500 1-1.400 2 .2 2 3.900 2.600 3.600-1.300V3h3.200z"/></svg></a>{%- endif -%}
+        {%- if s.youtube_url != blank -%}<a href="{{ s.youtube_url }}" target="_blank" rel="noopener"><span class="hb-vh">YouTube</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.600 7.200c-.2-.9-.9-1.500-1.800-1.700C18.200 5.100 12 5.100 12 5.100s-6.200 0-7.800.4c-.9.200-1.600.8-1.800 1.700C2 8.800 2 12 2 12s0 3.200.4 4.800c.2.900.9 1.500 1.800 1.700 1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4c.9-.2 1.600-.8 1.800-1.700.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3L10 15z"/></svg></a>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_localization or s.show_payment -%}
+      <div class="hb-bottom">
+        {%- if s.show_localization and localization.available_countries.size > 1 -%}
+          {%- form 'localization', id: loc_id, class: 'hb-loc' -%}
+            <label class="hb-vh" for="{{ loc_id }}-sel">{{ 'localization.country_label' | t | default: 'Country/region' }}</label>
+            <select id="{{ loc_id }}-sel" name="country_code" onchange="this.form.submit()">
+              {%- for country in localization.available_countries -%}
+                <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name | escape }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+              {%- endfor -%}
+            </select>
+          {%- endform -%}
+        {%- endif -%}
+        {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+          <ul class="hb-pay" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "HB Footer",
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "newsletter_title", "label": "Title", "default": "Stay In Touch" },
+    { "type": "textarea", "id": "newsletter_text", "label": "Text", "default": "Be the first one to get exclusive access to our new products, special discounts and more." },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Email field label", "default": "Email" },
+    { "type": "text", "id": "newsletter_button_label", "label": "Button accessibility label", "default": "Subscribe" },
+    { "type": "text", "id": "newsletter_success", "label": "Success message", "default": "Thanks for subscribing!" },
+    { "type": "header", "content": "Contact" },
+    { "type": "text", "id": "contact_title", "label": "Title", "default": "Contact Us" },
+    { "type": "textarea", "id": "contact_text", "label": "Text", "default": "If you have any questions, please don't hesitate to reach out to us" },
+    { "type": "text", "id": "contact_link_label", "label": "Link label", "default": "here." },
+    { "type": "url", "id": "contact_link_url", "label": "Link" },
+    { "type": "header", "content": "Social links" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok" },
+    { "type": "url", "id": "youtube_url", "label": "YouTube" },
+    { "type": "header", "content": "Bottom row" },
+    { "type": "checkbox", "id": "show_localization", "label": "Show country selector", "default": true },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#323031" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#e6e6e6" },
+    { "type": "color", "id": "link_color", "label": "Links", "default": "#b3b3b3" },
+    { "type": "color", "id": "border_color", "label": "Field border", "default": "#8b8a8a" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Links" },
+        { "type": "text", "id": "link_1_text", "label": "Link 1", "default": "Link 1" },
+        { "type": "url", "id": "link_1_url", "label": "Link 1 URL" },
+        { "type": "text", "id": "link_2_text", "label": "Link 2" },
+        { "type": "url", "id": "link_2_url", "label": "Link 2 URL" },
+        { "type": "text", "id": "link_3_text", "label": "Link 3" },
+        { "type": "url", "id": "link_3_url", "label": "Link 3 URL" },
+        { "type": "text", "id": "link_4_text", "label": "Link 4" },
+        { "type": "url", "id": "link_4_url", "label": "Link 4 URL" },
+        { "type": "text", "id": "link_5_text", "label": "Link 5" },
+        { "type": "url", "id": "link_5_url", "label": "Link 5 URL" },
+        { "type": "text", "id": "link_6_text", "label": "Link 6" },
+        { "type": "url", "id": "link_6_url", "label": "Link 6 URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Footer",
+      "category": "Custom",
+      "blocks": [{ "type": "column" }, { "type": "column" }, { "type": "column" }]
+    }
+  ]
+}
+{% endschema %}

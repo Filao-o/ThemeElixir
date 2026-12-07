@@ -6,18 +6,19 @@
     assign more_link = '#'
   endif
 -%}
+{% render 'hb-fonts' %}
 <style>
   .hb-wall-{{ sid }} {
     --bg: {{ s.bg_color }}; --cream: {{ s.quote_bg_color }}; --fg: {{ s.text_color }};
     --accent: {{ s.accent_color }}; --ink: {{ s.accent_text_color }}; --eyebrow: {{ s.eyebrow_color }};
     --card: {{ s.card_bg_color }}; --star: {{ s.star_color }}; --line: #e6e6e2;
     background: var(--bg); color: var(--fg); padding: 34px 16px 28px;
-    font-size: 15px; line-height: 1.45; letter-spacing: .1px;
+    font-family: "DM Sans", sans-serif; font-size: 15px; line-height: 1.45; letter-spacing: .1px;
   }
   .hb-wall-{{ sid }} *, .hb-wall-{{ sid }} *::before, .hb-wall-{{ sid }} *::after { box-sizing: border-box; }
   .hb-wall-{{ sid }} p { margin: 0; }
   .hb-wall-{{ sid }} .hb-in { max-width: 1100px; margin: 0 auto; }
-  .hb-wall-{{ sid }} .hb-hf { font-family: var(--font-heading-family, Poppins, sans-serif); }
+  .hb-wall-{{ sid }} .hb-hf { font-family: Poppins, sans-serif; }
   .hb-wall-{{ sid }} .hb-mark { font-style: italic; font-weight: 700; background: var(--accent); color: var(--ink); padding: 0 6px; border-radius: 4px; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .hb-wall-{{ sid }} .hb-stars { color: var(--star); letter-spacing: 2px; font-size: 14px; line-height: 1; }
   .hb-wall-{{ sid }} .hb-lead { background: var(--cream); border-radius: 16px; padding: 20px 16px 18px; text-align: center; margin-bottom: 26px; }
