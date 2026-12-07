@@ -1,0 +1,100 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+  assign chart_max = s.chart_max | at_least: 1
+  assign chart_h = s.chart_height
+  assign count = section.blocks.size | at_least: 1
+-%}
+<style>
+  .hb-chart-{{ sid }} {
+    --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --muted: {{ s.muted_color }};
+    --accent: {{ s.accent_color }}; --accent-fg: {{ s.accent_text_color }}; --bar: {{ s.bar_color }}; --eyebrow: {{ s.eyebrow_color }};
+    background: var(--bg); color: var(--fg); padding: {{ s.padding_top }}px 20px {{ s.padding_bottom }}px;
+  }
+  .hb-chart-{{ sid }} .hb-in { max-width: 1000px; margin: 0 auto; }
+  .hb-chart-{{ sid }} .hb-eyebrow { margin: 0; text-align: center; color: var(--eyebrow); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; }
+  .hb-chart-{{ sid }} h2 { margin: 10px 0 0; text-align: center; font-size: clamp(34px, 6vw, 64px); line-height: 1.05; letter-spacing: -.02em; color: var(--fg); }
+  .hb-chart-{{ sid }} h2 em { font-style: italic; background: var(--accent); color: var(--accent-fg); padding: 0 .15em; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hb-chart-{{ sid }} .hb-lead { text-align: center; color: var(--muted); font-size: 18px; margin: 16px auto 40px; max-width: 34em; }
+  .hb-chart-{{ sid }} .hb-bars { display: grid; grid-template-columns: repeat({{ count }}, 1fr); gap: clamp(8px, 2vw, 24px); align-items: end; height: {{ chart_h }}px; }
+  .hb-chart-{{ sid }} .hb-bar { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .hb-chart-{{ sid }} .hb-bar b { font-size: clamp(14px, 2.2vw, 22px); margin-bottom: 8px; color: var(--muted); }
+  .hb-chart-{{ sid }} .hb-bar u { display: block; width: 100%; background: var(--bar); border-radius: 10px 10px 0 0; text-decoration: none; }
+  .hb-chart-{{ sid }} .hb-bar.is-me b { color: var(--accent); }
+  .hb-chart-{{ sid }} .hb-bar.is-me u { background: var(--accent); }
+  .hb-chart-{{ sid }} .hb-labels { display: grid; grid-template-columns: repeat({{ count }}, 1fr); gap: clamp(8px, 2vw, 24px); margin-top: 12px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 12px; }
+  .hb-chart-{{ sid }} .hb-labels div { text-align: center; font-size: clamp(11px, 1.6vw, 15px); color: var(--muted); overflow-wrap: anywhere; }
+  .hb-chart-{{ sid }} .hb-labels .is-me { color: var(--fg); font-weight: 700; }
+  .hb-chart-{{ sid }} .hb-fine { text-align: center; color: var(--muted); font-size: 13px; margin: 28px 0 0; }
+</style>
+
+<section class="hb-chart-{{ sid }}">
+  <div class="hb-in">
+    {%- if s.eyebrow != blank -%}<p class="hb-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    <h2>{% if s.title_accent != blank %}<em>{{ s.title_accent | escape }}</em> {% endif %}{{ s.title | escape }}</h2>
+    {%- if s.lead != blank -%}<p class="hb-lead">{{ s.lead | escape }}</p>{%- endif -%}
+    <div class="hb-bars" role="img" aria-label="{{ s.lead | escape }}">
+      {%- for block in section.blocks -%}
+        {%- assign pct = block.settings.value | times: 100.0 | divided_by: chart_max | at_most: 100 -%}
+        <div class="hb-bar{% if block.settings.highlight %} is-me{% endif %}" {{ block.shopify_attributes }}>
+          <b>{{ block.settings.value }}{{ s.unit | escape }}</b>
+          <u style="height: {{ pct | round: 1 }}%"></u>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="hb-labels">
+      {%- for block in section.blocks -%}
+        <div{% if block.settings.highlight %} class="is-me"{% endif %}>{{ block.settings.label | escape }}</div>
+      {%- endfor -%}
+    </div>
+    {%- if s.fine_print != blank -%}<p class="hb-fine">{{ s.fine_print | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HB Bar Chart",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The test" },
+    { "type": "text", "id": "title_accent", "label": "Highlighted part (green background)", "default": "95%" },
+    { "type": "text", "id": "title", "label": "Title", "default": "of the bounce, gone." },
+    { "type": "textarea", "id": "lead", "label": "Sub-heading", "default": "Placeholder: what the bars compare." },
+    { "type": "text", "id": "fine_print", "label": "Footnote", "default": "Placeholder: how the test was done." },
+    { "type": "text", "id": "unit", "label": "Value suffix", "default": "%" },
+    { "type": "range", "id": "chart_max", "label": "Value of a full-height bar", "min": 10, "max": 100, "step": 10, "default": 100 },
+    { "type": "range", "id": "chart_height", "label": "Chart height", "min": 160, "max": 520, "step": 10, "default": 320, "unit": "px" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
+    { "type": "color", "id": "muted_color", "label": "Secondary text", "default": "#a9a9a6" },
+    { "type": "color", "id": "accent_color", "label": "Accent (highlighted bar + highlight)", "default": "#d4e655" },
+    { "type": "color", "id": "accent_text_color", "label": "Text on accent", "default": "#111111" },
+    { "type": "color", "id": "bar_color", "label": "Other bars", "default": "#3a3a3c" },
+    { "type": "color", "id": "eyebrow_color", "label": "Small label color", "default": "#d4e655" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "default": 80, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "default": 80, "unit": "px" }
+  ],
+  "blocks": [
+    {
+      "type": "bar",
+      "name": "Bar",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Brand" },
+        { "type": "range", "id": "value", "label": "Value", "min": 0, "max": 100, "step": 1, "default": 60 },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight this bar", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Bar Chart",
+      "category": "Custom",
+      "blocks": [
+        { "type": "bar", "settings": { "label": "Brand A", "value": 60 } },
+        { "type": "bar", "settings": { "label": "Brand B", "value": 70 } },
+        { "type": "bar", "settings": { "label": "Ours", "value": 95, "highlight": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

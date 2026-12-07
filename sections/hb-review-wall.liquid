@@ -1,0 +1,121 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+-%}
+<style>
+  .hb-wall-{{ sid }} {
+    --bg: {{ s.bg_color }}; --cream: {{ s.quote_bg_color }}; --fg: {{ s.text_color }};
+    --accent: {{ s.accent_color }}; --accent-fg: {{ s.accent_text_color }}; --eyebrow: {{ s.eyebrow_color }};
+    --card: {{ s.card_bg_color }};
+    background: var(--bg); color: var(--fg);
+  }
+  .hb-wall-{{ sid }} .hb-lead { background: var(--cream); padding: 64px 20px; text-align: center; }
+  .hb-wall-{{ sid }} .hb-lead blockquote { margin: 12px auto 0; max-width: 20em; font-size: clamp(26px, 4.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+  .hb-wall-{{ sid }} .hb-lead cite { display: block; margin-top: 18px; font-style: normal; font-size: 15px; opacity: .7; }
+  .hb-wall-{{ sid }} .hb-body { max-width: 1200px; margin: 0 auto; padding: 64px 20px; }
+  .hb-wall-{{ sid }} mark, .hb-wall-{{ sid }} h2 em { background: var(--accent); color: var(--accent-fg); font-style: italic; padding: 0 .15em; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hb-wall-{{ sid }} .hb-eyebrow { margin: 0; text-align: center; color: var(--eyebrow); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; }
+  .hb-wall-{{ sid }} h2 { margin: 10px 0 0; text-align: center; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.02em; }
+  .hb-wall-{{ sid }} .hb-rate { text-align: center; margin: 14px 0 36px; font-size: 14px; opacity: .8; }
+  .hb-wall-{{ sid }} .hb-stars { color: #e6a700; letter-spacing: 2px; }
+  .hb-wall-{{ sid }} .hb-cols { columns: 3; column-gap: 18px; }
+  .hb-wall-{{ sid }} .hb-card { break-inside: avoid; margin: 0 0 18px; background: var(--card); border-radius: 16px; overflow: hidden; }
+  .hb-wall-{{ sid }} .hb-ph { position: relative; background: #e5e3df; }
+  .hb-wall-{{ sid }} .hb-ph img, .hb-wall-{{ sid }} .hb-ph video, .hb-wall-{{ sid }} .hb-ph svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hb-wall-{{ sid }} .hb-t { padding: 16px 18px 20px; }
+  .hb-wall-{{ sid }} .hb-t p { margin: 8px 0 10px; font-size: 16px; line-height: 1.45; }
+  .hb-wall-{{ sid }} .hb-t b { font-size: 14px; }
+  .hb-wall-{{ sid }} .hb-more { text-align: center; margin-top: 28px; }
+  .hb-wall-{{ sid }} .hb-more a { display: inline-block; padding: 14px 32px; border: 2px solid var(--fg); border-radius: 999px; color: var(--fg); font-weight: 700; text-decoration: none; }
+  @media (max-width: 899px) { .hb-wall-{{ sid }} .hb-cols { columns: 2; column-gap: 12px; } .hb-wall-{{ sid }} .hb-card { margin-bottom: 12px; } }
+  @media (max-width: 499px) { .hb-wall-{{ sid }} .hb-cols { columns: 1; } }
+</style>
+
+<section class="hb-wall-{{ sid }}">
+  {%- if s.quote != blank -%}
+    <div class="hb-lead">
+      <div class="hb-stars" aria-hidden="true">★★★★★</div>
+      <blockquote>“{{ s.quote | escape }}{% if s.quote_highlight != blank %} <mark>{{ s.quote_highlight | escape }}</mark>{% endif %}”</blockquote>
+      {%- if s.quote_author != blank -%}<cite>{{ s.quote_author | escape }}</cite>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="hb-body">
+    {%- if s.eyebrow != blank -%}<p class="hb-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    <h2>{{ s.title | escape }}{% if s.title_accent != blank %} <em>{{ s.title_accent | escape }}</em>{% endif %}</h2>
+    {%- if s.rating_text != blank -%}<div class="hb-rate"><span class="hb-stars" aria-hidden="true">★★★★★</span> {{ s.rating_text | escape }}</div>{%- endif -%}
+    <div class="hb-cols">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign ratio = b.ratio | default: '4/5' -%}
+        <article class="hb-card" {{ block.shopify_attributes }}>
+          {%- if b.video != blank or b.image != blank -%}
+            <div class="hb-ph" style="aspect-ratio: {{ ratio }};">
+              {%- if b.video != blank -%}
+                {{ b.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '600x' }}
+              {%- else -%}
+                {{ b.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', alt: b.name }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          <div class="hb-t">
+            <div class="hb-stars" aria-hidden="true">★★★★★</div>
+            <p>{{ b.text | escape }}</p>
+            <b>{{ b.name | escape }}{% if b.detail != blank %} · {{ b.detail | escape }}{% endif %}</b>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.button_label != blank -%}<div class="hb-more"><a href="{{ s.button_link | default: '#' }}">{{ s.button_label | escape }}</a></div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HB Review Wall",
+  "settings": [
+    { "type": "header", "content": "Lead quote" },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "Placeholder quote — replace with your own customer quote." },
+    { "type": "text", "id": "quote_highlight", "label": "Highlighted part (green background)", "default": "highlighted part." },
+    { "type": "text", "id": "quote_author", "label": "Author", "default": "First name L. · detail" },
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Their words, not ours" },
+    { "type": "text", "id": "title", "label": "Title", "default": "The run is" },
+    { "type": "text", "id": "title_accent", "label": "Highlighted word", "default": "back." },
+    { "type": "text", "id": "rating_text", "label": "Rating line", "default": "4.7/5 from 2,615 customers" },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read all reviews" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "quote_bg_color", "label": "Lead quote background", "default": "#f1f2f0" },
+    { "type": "color", "id": "card_bg_color", "label": "Card background", "default": "#f5f4f1" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#111111" },
+    { "type": "color", "id": "accent_color", "label": "Highlight color", "default": "#d4e655" },
+    { "type": "color", "id": "accent_text_color", "label": "Text on highlight", "default": "#111111" },
+    { "type": "color", "id": "eyebrow_color", "label": "Small label color", "default": "#e8575a" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "video", "id": "video", "label": "Video (replaces photo)" },
+        { "type": "select", "id": "ratio", "label": "Media ratio", "default": "4/5", "options": [
+          { "value": "1/1", "label": "Square" }, { "value": "3/4", "label": "3:4" }, { "value": "4/5", "label": "4:5" }, { "value": "9/16", "label": "9:16" }
+        ] },
+        { "type": "textarea", "id": "text", "label": "Quote", "default": "Placeholder review text." },
+        { "type": "text", "id": "name", "label": "Name", "default": "First name L." },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "detail" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Review Wall",
+      "category": "Custom",
+      "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }]
+    }
+  ]
+}
+{% endschema %}
