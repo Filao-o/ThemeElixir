@@ -1565,504 +1565,6 @@
         "delivery_text_prefix": "Get It By"
       }
     },
-    "product_comparison_pw7jpT": {
-      "type": "product-comparison",
-      "blocks": {
-        "product_column_8bXFrG": {
-          "type": "product_column",
-          "settings": {
-            "product_name": "AirVacuum Kit",
-            "product_subtitle": "",
-            "product_image": "shopify://shop_images/ezgif-1f68c3b36da9c834.webp",
-            "product_image_size": 150,
-            "product_image_size_mobile": 50,
-            "subtitle_custom_icon": "",
-            "show_subtitle_icon": false,
-            "use_subtitle_background": false,
-            "subtitle_border_color": "#ffffff",
-            "highlight_column": true,
-            "highlight_color": "#f7f7f7",
-            "use_highlight_gradient": false,
-            "highlight_gradient_start_color": "#ef4a65",
-            "highlight_gradient_end_color": "#ff6b9d",
-            "highlight_gradient_angle": 45,
-            "subtitle_glass_color": "#ffffff",
-            "subtitle_icon_color": "#000000"
-          }
-        },
-        "product_column_Xtnt3D": {
-          "type": "product_column",
-          "settings": {
-            "product_name": "Packing Bags",
-            "product_subtitle": "",
-            "product_image": "shopify://shop_images/ChatGPT_Image_Jan_29_2026_01_27_40_PM.png",
-            "product_image_size": 150,
-            "product_image_size_mobile": 50,
-            "subtitle_custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\" viewbox=\"0 0 400 400\" fill=\"currentColor\"><path d=\"M285.08,230.397L456.218,59.27c6.076-6.077,6.076-15.911,0-21.986L423.511,4.565c-2.913-2.911-6.866-4.55-10.992-4.55c-4.127,0-8.08,1.639-10.993,4.55l-171.138,171.14L59.25,4.565c-2.913-2.911-6.866-4.55-10.993-4.55c-4.126,0-8.08,1.639-10.992,4.55L4.558,37.284c-6.077,6.075-6.077,15.909,0,21.986l171.138,171.128L4.575,401.505c-6.074,6.077-6.074,15.911,0,21.986l32.709,32.719c2.911,2.911,6.865,4.55,10.992,4.55c4.127,0,8.08-1.639,10.994-4.55l171.117-171.12l171.118,171.12c2.913,2.911,6.866,4.55,10.993,4.55c4.128,0,8.081-1.639,10.992-4.55l32.709-32.719c6.074-6.075,6.074-15.909,0-21.986L285.08,230.397z\"></path></svg>",
-            "show_subtitle_icon": true,
-            "use_subtitle_background": true,
-            "subtitle_border_color": "#ffffff",
-            "highlight_column": false,
-            "highlight_color": "#ef4a65",
-            "use_highlight_gradient": false,
-            "highlight_gradient_start_color": "#ef4a65",
-            "highlight_gradient_end_color": "#ff6b9d",
-            "highlight_gradient_angle": 45,
-            "subtitle_glass_color": "#ffffff",
-            "subtitle_icon_color": "#000000"
-          }
-        },
-        "feature_row_6EhdRW": {
-          "type": "feature_row",
-          "settings": {
-            "feature_name": "Space-Saving Design",
-            "show_icon": false,
-            "feature_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 8v8\"></path><path d=\"M8 12h8\"></path></svg>",
-            "value_type": "checkmark",
-            "value_1": "yes",
-            "text_value_1": "Yes",
-            "value_2": "yes",
-            "text_value_2": "No",
-            "value_3": "no",
-            "text_value_3": "No"
-          }
-        },
-        "feature_row_iTTVym": {
-          "type": "feature_row",
-          "settings": {
-            "feature_name": "Pack 15+ Items",
-            "show_icon": false,
-            "feature_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"></polygon></svg>",
-            "value_type": "checkmark",
-            "value_1": "yes",
-            "text_value_1": "Yes",
-            "value_2": "no",
-            "text_value_2": "No",
-            "value_3": "no",
-            "text_value_3": "No"
-          }
-        },
-        "feature_row_zAPxLG": {
-          "type": "feature_row",
-          "settings": {
-            "feature_name": "Wireless Pump",
-            "show_icon": false,
-            "feature_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\"></path></svg>",
-            "value_type": "checkmark",
-            "value_1": "yes",
-            "text_value_1": "Yes",
-            "value_2": "no",
-            "text_value_2": "No",
-            "value_3": "no",
-            "text_value_3": "No"
-          }
-        },
-        "feature_row_cJNayb": {
-          "type": "feature_row",
-          "settings": {
-            "feature_name": "Scent-Proof",
-            "show_icon": false,
-            "feature_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 8v8\"></path><path d=\"M8 12h8\"></path></svg>",
-            "value_type": "checkmark",
-            "value_1": "yes",
-            "text_value_1": "Yes",
-            "value_2": "no",
-            "text_value_2": "No",
-            "value_3": "no",
-            "text_value_3": "No"
-          }
-        },
-        "feature_row_rMpcLn": {
-          "type": "feature_row",
-          "settings": {
-            "feature_name": "Tough & Waterproof",
-            "show_icon": false,
-            "feature_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 8v8\"></path><path d=\"M8 12h8\"></path></svg>",
-            "value_type": "checkmark",
-            "value_1": "yes",
-            "text_value_1": "Yes",
-            "value_2": "no",
-            "text_value_2": "No",
-            "value_3": "no",
-            "text_value_3": "No"
-          }
-        },
-        "feature_row_NB4A9y": {
-          "type": "feature_row",
-          "settings": {
-            "feature_name": "100-Day Trial",
-            "show_icon": false,
-            "feature_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 8v8\"></path><path d=\"M8 12h8\"></path></svg>",
-            "value_type": "checkmark",
-            "value_1": "yes",
-            "text_value_1": "Yes",
-            "value_2": "no",
-            "text_value_2": "No",
-            "value_3": "no",
-            "text_value_3": "No"
-          }
-        }
-      },
-      "block_order": [
-        "product_column_8bXFrG",
-        "product_column_Xtnt3D",
-        "feature_row_6EhdRW",
-        "feature_row_iTTVym",
-        "feature_row_zAPxLG",
-        "feature_row_cJNayb",
-        "feature_row_rMpcLn",
-        "feature_row_NB4A9y"
-      ],
-      "name": "Product Comparison",
-      "settings": {
-        "use_theme_colors": false,
-        "column_count": "2",
-        "show_heading": true,
-        "title_part_1": "Why Smart Travelers Choose AirVacuum",
-        "title_part_2": "",
-        "title_part_1_color": "#444444",
-        "title_part_2_color": "#ef4a65",
-        "subheading": "<p>Discover how our advanced vacuum technology sets the gold standard for travel compression.</p>",
-        "desktop_description": "",
-        "show_description_on_mobile": false,
-        "heading_size_mobile": 28,
-        "heading_size_desktop": 44,
-        "subheading_size": 14,
-        "heading_line_height": 1.2,
-        "subheading_color": "#444444",
-        "desktop_description_size_mobile": 14,
-        "desktop_description_size_desktop": 16,
-        "override_global_accent": false,
-        "accent_text_margin_left": 0,
-        "use_accent_gradient": false,
-        "accent_text_gradient": "linear-gradient(45deg, rgba(239, 74, 101, 1), rgba(255, 107, 157, 1) 100%)",
-        "accent_font_family": "inherit",
-        "accent_font_style": "normal",
-        "accent_font_weight": "inherit",
-        "table_column_width": 50,
-        "center_text_column_desktop": true,
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "padding_horizontal": 20,
-        "mobile_padding_top": 32,
-        "mobile_padding_bottom": 32,
-        "mobile_padding_horizontal": 16,
-        "container_padding_vertical_desktop": 0,
-        "container_padding_horizontal_desktop": 0,
-        "container_padding_vertical_mobile": 0,
-        "container_padding_horizontal_mobile": 16,
-        "table_width": 1200,
-        "text_column_padding_mobile": 20,
-        "text_column_padding_desktop": 20,
-        "product_title_size": 20,
-        "subtitle_size": 11,
-        "feature_name_size": 15,
-        "text_value_size": 13,
-        "product_title_size_mobile": 15,
-        "subtitle_size_mobile": 10,
-        "feature_name_size_mobile": 13,
-        "text_value_size_mobile": 11,
-        "icon_size_desktop": 24,
-        "icon_size_mobile": 20,
-        "use_custom_check_icons": false,
-        "use_gradient_background": false,
-        "background_color": "#ffffff",
-        "background_gradient": "linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(245, 245, 245, 1) 100%)",
-        "use_background_image": false,
-        "background_image_size": "cover",
-        "background_image_position": "center center",
-        "background_image_repeat": "no-repeat",
-        "background_overlay_enable": false,
-        "background_overlay_color": "#000000",
-        "background_overlay_opacity": 30,
-        "text_color": "#000000",
-        "subtitle_color": "#000000",
-        "highlighted_text_color": "#000000",
-        "highlighted_subtitle_color": "#000000",
-        "highlighted_check_color": "#ff5801",
-        "highlighted_x_color": "#ff0000",
-        "border_color": "#eeeeee",
-        "icon_color": "#ffffff",
-        "check_color": "#ff5801",
-        "x_color": "#141720",
-        "highlight_border_radius": 8,
-        "use_highlight_border": false,
-        "highlight_border_color": "#71e293",
-        "enable_highlight_shadow": false,
-        "highlight_border_width": 1,
-        "unhighlighted_text_color": "#141720",
-        "unhighlighted_subtitle_color": "#ffffff",
-        "unhighlighted_icon_color": "#ff5801",
-        "unhighlighted_check_color": "#ff5801",
-        "unhighlighted_x_color": "#141720",
-        "enable_section_top_border": false,
-        "section_top_border_width": 1,
-        "section_top_border_style": "solid",
-        "section_top_border_color": "#e5e5e5",
-        "enable_section_bottom_border": false,
-        "section_bottom_border_width": 1,
-        "section_bottom_border_style": "solid",
-        "section_bottom_border_color": "#e5e5e5"
-      }
-    },
-    "image_with_text_WPzJcE": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_LtRw9A": {
-          "type": "heading",
-          "settings": {
-            "heading_text": "Experience the Freedom of Carry-On Only",
-            "heading_accent": "",
-            "override_global_accent": false,
-            "font_size_mobile": 2.7,
-            "font_size_desktop": 3.8,
-            "line_height_mobile": 1.2,
-            "line_height_desktop": 1.1,
-            "override_global_letter_spacing": false,
-            "custom_letter_spacing": 0,
-            "margin_top": 0,
-            "margin_bottom": 20
-          }
-        },
-        "paragraph_J7Rzi7": {
-          "type": "paragraph",
-          "settings": {
-            "paragraph_text": "<p>With the <strong>AirVacuum Kit</strong>, you can condense 15+ garments into a single carry-on—eliminating the need for checked bags without leaving a single outfit behind. Keep your wardrobe fresh, dry, and scent-free while you bypass the airport crowds and skip those expensive baggage fees. Pack more, spend less, and travel with total confidence.</p>",
-            "font_size_mobile": 1.3,
-            "font_size_desktop": 1.4,
-            "margin_top": 0,
-            "margin_bottom": -20,
-            "paragraph_color": "#333333"
-          }
-        }
-      },
-      "block_order": [
-        "heading_LtRw9A",
-        "paragraph_J7Rzi7"
-      ],
-      "name": "Image with Text",
-      "settings": {
-        "use_theme_colors": false,
-        "inverse_theme_colors": false,
-        "image_position": "left",
-        "image_position_mobile": "top",
-        "heading_above_image_mobile": false,
-        "text_align": "left",
-        "center_align_with_media": true,
-        "text_column_width": 50,
-        "margin_top_mobile": 0,
-        "margin_bottom_mobile": 0,
-        "margin_top_desktop": 0,
-        "margin_bottom_desktop": 0,
-        "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0,
-        "container_padding_mobile": 20,
-        "padding_top_desktop": 50,
-        "padding_bottom_desktop": 50,
-        "container_padding_desktop": 30,
-        "content_spacing": 40,
-        "mobile_full_width_gap": 0,
-        "desktop_content_spacing": 0,
-        "section_border_radius": 0,
-        "section_max_width": 1200,
-        "contain_section": true,
-        "container_max_width": 1200,
-        "container_bg_color": "#f2f2f2",
-        "enable_container_gradient": false,
-        "container_gradient_background": "linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(248, 248, 248, 1) 100%)",
-        "container_padding_vertical": 65,
-        "container_padding_horizontal": 40,
-        "container_padding_vertical_mobile": 30,
-        "container_padding_horizontal_mobile": 20,
-        "container_margin_top": 0,
-        "container_margin_bottom": 0,
-        "container_margin_left": 0,
-        "container_margin_right": 0,
-        "container_margin_top_mobile": 0,
-        "container_margin_bottom_mobile": 20,
-        "container_margin_left_mobile": 0,
-        "container_margin_right_mobile": 0,
-        "enable_border": false,
-        "border_width": 1,
-        "border_style": "solid",
-        "border_color": "#e5e7eb",
-        "border_radius": 8,
-        "enable_shadow": false,
-        "heading": "",
-        "heading_accent": "",
-        "image": "shopify://shop_images/Gemini_Generated_Image_7cse2j7cse2j7cse.jpg",
-        "enable_image_fade_mask": false,
-        "video_autoplay": true,
-        "video_loop": true,
-        "video_muted": true,
-        "video_controls": false,
-        "text_font_size_mobile": 1.1,
-        "text_font_size_desktop": 1.2,
-        "content_elements_spacing": 15,
-        "desktop_content_elements_spacing": 35,
-        "mobile_heading_bottom_margin": 20,
-        "desktop_heading_bottom_margin": 25,
-        "text_bottom_margin": 25,
-        "desktop_text_bottom_margin": 25,
-        "text_padding_vertical": 0,
-        "text_padding_left": 40,
-        "text_padding_right": 40,
-        "mobile_text_padding_vertical": 0,
-        "mobile_text_padding_horizontal": 0,
-        "button_padding_vertical": 12,
-        "button_padding_horizontal": 24,
-        "button_border_radius": 4,
-        "background_color": "#ffffff",
-        "background_gradient": "",
-        "heading_color": "#444444",
-        "accent_color": "#ef4a65",
-        "text_color": "#444444",
-        "button_bg_color": "#ef4a65",
-        "button_text_color": "#ffffff",
-        "image_max_width": 700,
-        "image_max_height": 0,
-        "image_border_radius": 8,
-        "image_padding": 0,
-        "mobile_image_full_width": true,
-        "desktop_image_full_height": false,
-        "full_height_section_height": 0,
-        "use_background_image": false,
-        "background_image_position": "center center",
-        "background_image_size": "cover",
-        "enable_top_border": false,
-        "top_border_width": 1,
-        "top_border_color": "#000000",
-        "enable_bottom_border": false,
-        "bottom_border_width": 1,
-        "bottom_border_color": "#000000",
-        "heading_size_desktop": 48,
-        "subtitle_size_mobile": 18,
-        "override_global_accent": false,
-        "accent_font_family": "inherit",
-        "accent_font_style": "inherit",
-        "accent_font_weight": "inherit",
-        "use_accent_gradient": false,
-        "accent_text_gradient": "linear-gradient(45deg, rgba(239, 74, 101, 1), rgba(255, 107, 157, 1) 100%)",
-        "accent_text_margin_left": 0
-      }
-    },
-    "store_faq_9hjxMb": {
-      "type": "store-faq",
-      "blocks": {
-        "faq_item_WdmGLK": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Initial Unzipping Instructions",
-            "answer": "<p>If the zipper feels resistant during your first use, don't be alarmed—this is expected! Because our bags feature specialized airtight, leak-proof seals, they are tightly locked upon arrival.</p><p><strong>Pro-tips for opening:</strong></p><ul><li>Use steady, firm pressure to break the initial seal.</li><li>Lift the zipper pull vertically (rather than pulling it flat) to maximize your grip.</li><li>After this first opening, the mechanism will glide much more smoothly.</li></ul>"
-          }
-        },
-        "faq_item_Grx8Be": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Travel Safety & The Orange Label",
-            "answer": "<p>Absolutely! Your pump is completely flight-safe.</p><p>We engineered the Aerless™ Vacuum Kit to meet all TSA standards for a hassle-free travel experience. While you may see an \"Orange Cargo Aircraft\" sticker on the box, this is purely a logistical labeling requirement for shipping. It does not affect your ability to carry the pump on a commercial flight.</p>"
-          }
-        },
-        "faq_item_EH7W3X": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Packing Capacity",
-            "answer": "<p>Typically, a single bag can shrink down roughly 15 pieces of apparel. While the specific number varies based on the thickness of your fabrics, the vacuum technology ensures you maximize every inch of your luggage by removing excess air.</p>"
-          }
-        },
-        "faq_item_7pFqHL": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How to Seal Your Bag Correctly",
-            "answer": "<p>To ensure a permanent airtight hold, follow these steps:</p><ol><li>Arrange your garments flat and centered within the bag.</li><li>Ensure the zipper grooves are perfectly aligned.</li><li>Slide the sealing clip firmly from end to end. Listen for a \"click\" or feel for a smooth transition to confirm a total seal.</li><li>Press down on the bag briefly to verify that no air is escaping.</li></ol>"
-          }
-        },
-        "faq_item_NMREDE": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Bag Measurements",
-            "answer": "<p>All bags in the kit are uniform in size, measuring 12 x 19 x 4 inches (equivalent to 30cm x 48cm x 10cm).</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_item_WdmGLK",
-        "faq_item_Grx8Be",
-        "faq_item_EH7W3X",
-        "faq_item_7pFqHL",
-        "faq_item_NMREDE"
-      ],
-      "name": "Store FAQ",
-      "settings": {
-        "use_theme_colors": false,
-        "heading": "Aero Vacuum Questions",
-        "subtitle": "",
-        "heading_color": "#444444",
-        "subtitle_color": "#111111",
-        "section_padding": 20,
-        "container_padding_mobile": 15,
-        "container_padding_desktop": 15,
-        "section_bg_color": "#ffffff",
-        "border_radius": 8,
-        "border_color": "#ffffff",
-        "divider_color": "#e5e5e5",
-        "border_style": "bottom_only",
-        "question_color": "#444444",
-        "question_bg_color": "#f5f5f5",
-        "answer_color": "#444444",
-        "answer_bg_color": "#ffffff",
-        "accordion_mode": true,
-        "image_border_radius": 8,
-        "image_full_height": false,
-        "full_height_min_height": 600,
-        "use_background_image": false,
-        "background_image_size": "cover",
-        "background_image_position": "center center",
-        "background_image_attachment": "scroll",
-        "background_overlay_enable": false,
-        "background_overlay_color": "#0000004d",
-        "background_overlay_opacity": 30,
-        "center_when_no_image": true,
-        "center_max_width": 600,
-        "two_column_desktop": false,
-        "column_gap": 20,
-        "faq_item_spacing": 8,
-        "individual_item_borders": true,
-        "question_padding_top": 25,
-        "question_padding_bottom": 20,
-        "question_padding_left": 20,
-        "question_padding_right": 20,
-        "answer_padding_top": 15,
-        "answer_padding_bottom": 15,
-        "answer_padding_left": 20,
-        "answer_padding_right": 20,
-        "heading_font_size": 44,
-        "heading_font_size_mobile": 28,
-        "heading_line_height": 1.2,
-        "subtitle_font_size": 16,
-        "subtitle_font_size_mobile": 14,
-        "subtitle_line_height": 1.5,
-        "question_font_size": 16,
-        "question_font_size_mobile": 14,
-        "answer_font_size": 14,
-        "answer_font_size_mobile": 13,
-        "enable_section_top_border": false,
-        "section_top_border_width": 1,
-        "section_top_border_style": "solid",
-        "section_top_border_color": "#e5e5e5",
-        "enable_section_bottom_border": false,
-        "section_bottom_border_width": 1,
-        "section_bottom_border_style": "solid",
-        "section_bottom_border_color": "#e5e5e5"
-      }
-    },
-    "scrolling_images_UB02": {
-      "type": "scrolling-images-carousel",
-      "settings": {
-        "heading": "From customers who love it",
-        "subheading": ""
-      }
-    },
     "reviews_UB04": {
       "type": "amazon-styled-reviews",
       "settings": {
@@ -2230,6 +1732,275 @@
     "hb_score_01": {
       "type": "hb-score-line",
       "settings": {}
+    },
+    "hb_hotspots_01": {
+      "type": "hb-hotspots",
+      "settings": {
+        "title_before": "Why this holds when a",
+        "title_accent": "$120 bra",
+        "title_after": "didn't",
+        "text": "Texte provisoire.",
+        "text_bold": "Texte en gras provisoire."
+      },
+      "blocks": {
+        "hs_1": {
+          "type": "hotspot",
+          "settings": {
+            "x": 37,
+            "y": 34,
+            "title": "Point 1 (provisoire)",
+            "text": "Description provisoire."
+          }
+        },
+        "hs_2": {
+          "type": "hotspot",
+          "settings": {
+            "x": 24,
+            "y": 51,
+            "title": "Point 2 (provisoire)",
+            "text": "Description provisoire."
+          }
+        },
+        "hs_3": {
+          "type": "hotspot",
+          "settings": {
+            "x": 38,
+            "y": 68,
+            "title": "Point 3 (provisoire)",
+            "text": "Description provisoire."
+          }
+        }
+      },
+      "block_order": [
+        "hs_1",
+        "hs_2",
+        "hs_3"
+      ]
+    },
+    "hb_slider_01": {
+      "type": "hb-image-slider",
+      "settings": {
+        "title": "From Women Who Are Running",
+        "title_accent": "Again"
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {}
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {}
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ]
+    },
+    "hb_compare_01": {
+      "type": "hb-compare",
+      "settings": {
+        "review_text": "4.7 from [X] customers",
+        "title": "Don't spend $400 finding this out.",
+        "button_label": "Refuse the tradeoff"
+      },
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "name": "Ours",
+            "active": true
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "name": "Concurrent A",
+            "active": false
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "name": "Concurrent B",
+            "active": false
+          }
+        },
+        "col_4": {
+          "type": "column",
+          "settings": {
+            "name": "Concurrent C",
+            "active": false
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Critère 1",
+            "values": "yes, no, no, no"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Critère 2",
+            "values": "yes, no, no, no"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Critère 3",
+            "values": "yes, no, yes, no"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Critère 4",
+            "values": "yes, yes, no, yes"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Critère 5",
+            "values": "yes, yes, yes, no"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Critère 6",
+            "values": "yes, no, yes, yes"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "label": "Critère 7",
+            "values": "yes, yes, no, no"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "label": "Prix",
+            "values": "$00, $00, $00, $00"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8"
+      ]
+    },
+    "hb_faq_grid_01": {
+      "type": "hb-faq-grid",
+      "settings": {
+        "title": "Pre-Run",
+        "title_accent": "Questions"
+      },
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Question 1 (provisoire)",
+            "answer": "Réponse 1 (provisoire)."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Question 2 (provisoire)",
+            "answer": "Réponse 2 (provisoire)."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "Question 3 (provisoire)",
+            "answer": "Réponse 3 (provisoire)."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Question 4 (provisoire)",
+            "answer": "Réponse 4 (provisoire)."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Question 5 (provisoire)",
+            "answer": "Réponse 5 (provisoire)."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Question 6 (provisoire)",
+            "answer": "Réponse 6 (provisoire)."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "Question 7 (provisoire)",
+            "answer": "Réponse 7 (provisoire)."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "Question 8 (provisoire)",
+            "answer": "Réponse 8 (provisoire)."
+          }
+        },
+        "q_9": {
+          "type": "question",
+          "settings": {
+            "question": "Question 9 (provisoire)",
+            "answer": "Réponse 9 (provisoire)."
+          }
+        },
+        "q_10": {
+          "type": "question",
+          "settings": {
+            "question": "Question 10 (provisoire)",
+            "answer": "Réponse 10 (provisoire)."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8",
+        "q_9",
+        "q_10"
+      ]
     }
   },
   "order": [
@@ -2238,11 +2009,11 @@
     "hb_proof_01",
     "hb_pain_01",
     "hb_videos_01",
-    "image_with_text_WPzJcE",
-    "scrolling_images_UB02",
-    "product_comparison_pw7jpT",
+    "hb_hotspots_01",
+    "hb_slider_01",
+    "hb_compare_01",
     "hb_videos_02",
-    "store_faq_9hjxMb",
+    "hb_faq_grid_01",
     "hb_score_01",
     "reviews_UB04"
   ]
