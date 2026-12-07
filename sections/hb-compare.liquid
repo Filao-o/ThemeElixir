@@ -1,0 +1,170 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+  assign cta_link = s.button_link
+  if cta_link == blank
+    assign cta_link = '#'
+  endif
+  assign col_blocks = section.blocks | where: 'type', 'column'
+  assign row_blocks = section.blocks | where: 'type', 'row'
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hb-ct-{{ sid }} {
+    --ink: {{ s.text_color }}; --bg: {{ s.bg_color }}; --accent: {{ s.accent_color }}; --dark: {{ s.highlight_color }};
+    background: var(--bg); padding: 28px 0 36px; font-family: "DM Sans", sans-serif; color: var(--ink);
+  }
+  .hb-ct-{{ sid }} *, .hb-ct-{{ sid }} *::before, .hb-ct-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-ct-{{ sid }} .hb-body { max-width: 1400px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .hb-ct-{{ sid }} .hb-content { min-width: 0; text-align: center; }
+  .hb-ct-{{ sid }} .hb-review { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .hb-ct-{{ sid }} .hb-stars { display: flex; gap: 2px; }
+  .hb-ct-{{ sid }} .hb-stars svg { width: 16px; height: 16px; fill: #f4845f; }
+  .hb-ct-{{ sid }} h2 { margin: 0; font: 500 24px/1.1 Poppins, sans-serif; letter-spacing: -.02em; color: var(--ink); text-transform: none; }
+  .hb-ct-{{ sid }} .hb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; padding: 16px 32px; border: 1px solid var(--ink); border-radius: 4px; background: var(--accent); color: #000; font: 700 15px/1.2 "DM Sans", sans-serif; text-decoration: none; transition: background-color .2s ease, color .2s ease; text-transform: none; }
+  .hb-ct-{{ sid }} .hb-cta:hover { background: #fff; color: var(--ink); }
+  .hb-ct-{{ sid }} .hb-cta svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hb-ct-{{ sid }} .hb-scroll { min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 25px 0 25px 16px; margin: 0 -16px; }
+  .hb-ct-{{ sid }} .hb-scroll::-webkit-scrollbar { display: none; }
+  .hb-ct-{{ sid }} .hb-table { display: flex; flex-wrap: nowrap; max-width: fit-content; margin: 0 auto; }
+  .hb-ct-{{ sid }} .hb-table::after { content: ""; flex: none; width: 16px; }
+  .hb-ct-{{ sid }} .hb-col { position: relative; flex-shrink: 0; width: 110px; }
+  .hb-ct-{{ sid }} .hb-col--labels { width: 125px; }
+  .hb-ct-{{ sid }} .hb-cell { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; height: 60px; padding: 8px; border-top: 1px solid var(--ink); }
+  .hb-ct-{{ sid }} .hb-cell--head { height: 84px; }
+  .hb-ct-{{ sid }} .hb-col:not(.hb-col--labels) .hb-cell { border-left: 1px solid var(--ink); }
+  .hb-ct-{{ sid }} .hb-col--labels .hb-cell:not(:first-child) { border-left: 1px solid var(--ink); background: var(--bg); }
+  .hb-ct-{{ sid }} .hb-cell:last-child { border-bottom: 1px solid var(--ink); }
+  .hb-ct-{{ sid }} .hb-col--labels .hb-cell:first-child { border: 0; }
+  .hb-ct-{{ sid }} .hb-col--labels .hb-cell:nth-child(2) { border-top-left-radius: 16px; }
+  .hb-ct-{{ sid }} .hb-col--labels .hb-cell:last-child { border-bottom-left-radius: 16px; }
+  .hb-ct-{{ sid }} .hb-col:not(.is-active):nth-child(2) .hb-cell:first-child { border-top-left-radius: 16px; }
+  .hb-ct-{{ sid }} .hb-col:last-of-type:not(.is-active) .hb-cell { border-right: 1px solid var(--ink); }
+  .hb-ct-{{ sid }} .hb-col:last-of-type:not(.is-active) .hb-cell:first-child { border-top-right-radius: 16px; }
+  .hb-ct-{{ sid }} .hb-col:last-of-type:not(.is-active) .hb-cell:last-child { border-bottom-right-radius: 16px; }
+  .hb-ct-{{ sid }} .hb-col.is-active { margin-top: -20px; margin-bottom: -20px; padding-top: 19px; padding-bottom: 19px; border: 1px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--dark); }
+  .hb-ct-{{ sid }} .hb-col.is-active .hb-cell { border: 0; }
+  .hb-ct-{{ sid }} .hb-col.is-active + .hb-col .hb-cell { border-left: 0; }
+  .hb-ct-{{ sid }} .hb-bg { position: absolute; z-index: 1; inset: 0; display: block; }
+  .hb-ct-{{ sid }} .hb-bg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hb-ct-{{ sid }} .hb-colhead { margin: 0; width: 100%; font-size: 16px; font-weight: 700; line-height: 1.3; text-align: center; word-break: break-word; }
+  .hb-ct-{{ sid }} .hb-rowhead { margin: 0; width: 100%; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: left; }
+  .hb-ct-{{ sid }} .hb-value { margin: 0; width: 100%; font-size: 14px; font-weight: 700; line-height: 1.3; text-align: center; }
+  .hb-ct-{{ sid }} .is-active .hb-colhead, .hb-ct-{{ sid }} .is-active .hb-value { color: #fff; }
+  .hb-ct-{{ sid }} .hb-icon { display: block; flex: none; width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hb-ct-{{ sid }} .is-active .hb-icon { stroke: #fff; }
+  @media (min-width: 750px) {
+    .hb-ct-{{ sid }} { padding: 40px 0 56px; }
+    .hb-ct-{{ sid }} .hb-body { padding: 0 40px; grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); column-gap: 36px; align-items: center; }
+    .hb-ct-{{ sid }} .hb-content { order: 2; text-align: left; }
+    .hb-ct-{{ sid }} .hb-table-wrap { order: 1; }
+    .hb-ct-{{ sid }} .hb-review { justify-content: flex-start; font-size: 14px; }
+    .hb-ct-{{ sid }} .hb-stars svg { width: 18px; height: 18px; }
+    .hb-ct-{{ sid }} h2 { font-size: 60px; }
+    .hb-ct-{{ sid }} .hb-cta { font-size: 16px; }
+    .hb-ct-{{ sid }} .hb-scroll { padding: 25px 0; margin: 0; overflow-x: visible; }
+    .hb-ct-{{ sid }} .hb-table { max-width: none; width: 100%; }
+    .hb-ct-{{ sid }} .hb-table::after { display: none; }
+    .hb-ct-{{ sid }} .hb-col { flex: 1 1 0; width: auto; min-width: 0; }
+    .hb-ct-{{ sid }} .hb-col--labels { flex: 1.1 1 0; }
+    .hb-ct-{{ sid }} .hb-cell { height: 80px; padding: 10px; }
+    .hb-ct-{{ sid }} .hb-cell--head { height: 96px; }
+    .hb-ct-{{ sid }} .hb-colhead { font-size: 20px; }
+    .hb-ct-{{ sid }} .hb-rowhead { font-size: 15px; }
+    .hb-ct-{{ sid }} .hb-value { font-size: 16px; }
+    .hb-ct-{{ sid }} .hb-icon { width: 28px; height: 28px; }
+  }
+</style>
+
+<section class="hb-ct-{{ sid }}">
+  <div class="hb-body">
+    <div class="hb-content">
+      {%- if s.review_text != blank -%}
+        <div class="hb-review"><span class="hb-stars" aria-hidden="true">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>{%- endfor -%}</span><span>{{ s.review_text | escape }}</span></div>
+      {%- endif -%}
+      <h2>{{ s.title | escape }}</h2>
+      {%- if s.button_label != blank -%}<a class="hb-cta" href="{{ cta_link }}">{{ s.button_label | escape }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{%- endif -%}
+    </div>
+    <div class="hb-table-wrap">
+      <div class="hb-scroll">
+        <div class="hb-table">
+          <div class="hb-col hb-col--labels">
+            <div class="hb-cell hb-cell--head"></div>
+            {%- for r in row_blocks -%}<div class="hb-cell" {{ r.shopify_attributes }}><p class="hb-rowhead">{{ r.settings.label | escape }}</p></div>{%- endfor -%}
+          </div>
+          {%- for c in col_blocks -%}
+            {%- assign ci = forloop.index0 -%}
+            <div class="hb-col{% if c.settings.active %} is-active{% endif %}" {{ c.shopify_attributes }}>
+              {%- if c.settings.active and c.settings.image != blank -%}<span class="hb-bg">{{ c.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '' }}</span>{%- endif -%}
+              <div class="hb-cell hb-cell--head"><p class="hb-colhead">{{ c.settings.name | escape }}</p></div>
+              {%- for r in row_blocks -%}
+                {%- assign vals = r.settings.values | split: ',' -%}
+                {%- assign v = vals[ci] | strip | default: '' -%}
+                <div class="hb-cell">
+                  {%- assign vl = v | downcase -%}
+                  {%- if vl == 'yes' or vl == 'y' or vl == 'oui' -%}
+                    <svg class="hb-icon" viewBox="0 0 24 24" aria-label="Yes"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+                  {%- elsif vl == 'no' or vl == 'n' or vl == 'non' -%}
+                    <svg class="hb-icon" viewBox="0 0 24 24" aria-label="No"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  {%- else -%}
+                    <p class="hb-value">{{ v | escape }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HB Comparison Table",
+  "settings": [
+    { "type": "text", "id": "review_text", "label": "Rating line", "default": "4.7 from 2,615 customers" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Don't spend $400 finding this out." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose your size" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text and lines", "default": "#082a1e" },
+    { "type": "color", "id": "accent_color", "label": "Button", "default": "#d1e357" },
+    { "type": "color", "id": "highlight_color", "label": "Highlighted column background", "default": "#323031" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Product" },
+        { "type": "checkbox", "id": "active", "label": "Highlight this column (yours)", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Background image (highlighted column)" }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Feature", "default": "Feature" },
+        { "type": "text", "id": "values", "label": "Values by column, comma-separated (yes / no / text)", "default": "yes, no, no, no" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Comparison Table",
+      "category": "Custom",
+      "blocks": [
+        { "type": "column", "settings": { "name": "Ours", "active": true } },
+        { "type": "column", "settings": { "name": "Other A" } },
+        { "type": "column", "settings": { "name": "Other B" } },
+        { "type": "row", "settings": { "label": "Feature 1", "values": "yes, no, no" } },
+        { "type": "row", "settings": { "label": "Feature 2", "values": "yes, yes, no" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
