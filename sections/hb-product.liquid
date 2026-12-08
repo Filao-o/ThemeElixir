@@ -1,0 +1,720 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+  assign sidx = s.size_option_index | minus: 1
+  assign size_opt = product.options_with_values[sidx]
+  assign offers = section.blocks | where: 'type', 'offer'
+  assign benefits = section.blocks | where: 'type', 'benefit'
+  assign videos = section.blocks | where: 'type', 'video'
+  assign accordions = section.blocks | where: 'type', 'accordion'
+  assign gift_variant = s.gift_product.selected_or_first_available_variant
+  assign bands_us = s.bands_us | split: ','
+  assign cups_us = s.cups_us | split: ','
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hb-p-{{ sid }} {
+    --ink: #17161a; --lime: {{ s.accent_color }}; --coral: #f25f5c; --mute: #50514f; --line: #e4e8e6; --soft: #f4f6f5;
+    color: var(--ink); background: {{ s.bg_color }}; font-family: "DM Sans", sans-serif; font-size: 15px; line-height: 1.45; padding: 0 15px 24px;
+  }
+  .hb-p-{{ sid }} *, .hb-p-{{ sid }} *::before, .hb-p-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-p-{{ sid }} p { margin: 0; }
+  .hb-p-{{ sid }} button { font-family: inherit; }
+  .hb-p-{{ sid }} .hb-hf { font-family: Poppins, sans-serif; }
+  .hb-p-{{ sid }} .hb-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+  /* ---------- gallery ---------- */
+  .hb-p-{{ sid }} .hb-gal { margin: 0 -15px; }
+  .hb-p-{{ sid }} .hb-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0; padding: 0; list-style: none; }
+  .hb-p-{{ sid }} .hb-slides::-webkit-scrollbar { display: none; }
+  .hb-p-{{ sid }} .hb-slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; background: #eee; }
+  .hb-p-{{ sid }} .hb-slide img, .hb-p-{{ sid }} .hb-slide video, .hb-p-{{ sid }} .hb-slide svg { display: block; width: 100%; height: auto; }
+  .hb-p-{{ sid }} .hb-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; height: 50px; background: {{ s.promo_bg }}; color: #fff; font: 700 15px/1 Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  .hb-p-{{ sid }} .hb-promo span:first-child { display: flex; align-items: center; gap: 8px; }
+  .hb-p-{{ sid }} .hb-promo svg { width: 16px; height: 16px; fill: {{ s.accent_color }}; }
+  .hb-p-{{ sid }} .hb-promo b { background: #fff; color: {{ s.promo_bg }}; padding: 7px 14px; border-radius: 999px; font-size: 15px; letter-spacing: 0; text-transform: none; }
+  .hb-p-{{ sid }} .hb-thumbs { display: none; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 10px 15px 0; }
+  .hb-p-{{ sid }} .hb-thumbs::-webkit-scrollbar { display: none; }
+  .hb-p-{{ sid }} .hb-thumb { flex: none; width: 66px; height: 66px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #eee; cursor: pointer; }
+  .hb-p-{{ sid }} .hb-thumb[aria-current="true"] { border-color: var(--ink); }
+  .hb-p-{{ sid }} .hb-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- info column ---------- */
+  .hb-p-{{ sid }} .hb-info { padding-top: 14px; }
+  .hb-p-{{ sid }} .hb-rating { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mute); letter-spacing: .3px; }
+  .hb-p-{{ sid }} .hb-sq { display: flex; gap: 2px; }
+  .hb-p-{{ sid }} .hb-sq i { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; background: #00b67a; }
+  .hb-p-{{ sid }} .hb-sq svg { width: 12px; height: 12px; fill: #fff; }
+  .hb-p-{{ sid }} .hb-faces { display: flex; }
+  .hb-p-{{ sid }} .hb-faces img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -7px; background: #ddd; }
+  .hb-p-{{ sid }} .hb-faces img:first-child { margin-left: 0; }
+  .hb-p-{{ sid }} h1 { margin: 10px 0 0; font: 400 30px/1.25 Poppins, sans-serif; letter-spacing: .5px; color: var(--mute); text-transform: none; }
+  .hb-p-{{ sid }} .hb-rot { display: inline-grid; overflow: hidden; vertical-align: bottom; transition: width .42s cubic-bezier(.2,.8,.2,1); color: var(--ink); }
+  .hb-p-{{ sid }} .hb-rot__w { grid-area: 1 / 1; justify-self: start; white-space: nowrap; font-weight: 800; opacity: 0; transform: translateY(115%); background-image: linear-gradient(to top, var(--lime) 32%, transparent 32%); padding: 0 4px; margin: 0 -4px; transition: transform .5s cubic-bezier(.3,.9,.2,1), opacity .38s ease; }
+  .hb-p-{{ sid }} .hb-rot__w.is-on { transform: translateY(0); opacity: 1; }
+  .hb-p-{{ sid }} .hb-rot__w.is-out { transform: translateY(-115%); opacity: 0; }
+  .hb-p-{{ sid }} .hb-ben { display: grid; gap: 12px; margin-top: 16px; }
+  .hb-p-{{ sid }} .hb-card { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 12px; padding: 12px; }
+  .hb-p-{{ sid }} .hb-ico { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--coral); background: #fff; }
+  .hb-p-{{ sid }} .hb-ico svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hb-p-{{ sid }} .hb-bt { margin: 0; color: #323031; font: 700 14px/1.25 Poppins, sans-serif; letter-spacing: -.01em; }
+  .hb-p-{{ sid }} .hb-bt em { font-weight: 500; }
+
+  .hb-p-{{ sid }} .hb-pk { margin-top: 20px; }
+  .hb-p-{{ sid }} .hb-pk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .hb-p-{{ sid }} .hb-pk-label { font: 800 15px/1.2 Poppins, sans-serif; }
+  .hb-p-{{ sid }} .hb-sys { display: inline-grid; grid-template-columns: auto auto auto; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(23,22,26,.07); }
+  .hb-p-{{ sid }} .hb-sys button { min-height: 24px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; font-size: 11.5px; font-weight: 800; color: var(--ink); cursor: pointer; }
+  .hb-p-{{ sid }} .hb-sys button[aria-pressed="true"] { background: var(--lime); }
+  .hb-p-{{ sid }} .hb-row { display: grid; grid-template-columns: 84px 92px 14px 1fr; gap: 8px; align-items: center; }
+  .hb-p-{{ sid }} .hb-eq { text-align: center; font-size: 18px; font-weight: 800; }
+  .hb-p-{{ sid }} .hb-pk select { width: 100%; height: 46px; padding: 0 30px 0 14px; margin: 0; border: 1.5px solid rgba(23,22,26,.2); border-radius: 10px; font: 500 15px "DM Sans", sans-serif; color: var(--ink); appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2317161a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  .hb-p-{{ sid }} .hb-pk select.is-empty { color: rgba(23,22,26,.45); }
+  .hb-p-{{ sid }} .hb-fit { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #f3f7d6; font-size: 13.5px; line-height: 1.35; }
+  .hb-p-{{ sid }} .hb-fit[hidden] { display: none; }
+  .hb-p-{{ sid }} .hb-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 10px; font-size: 12.5px; color: var(--mute); }
+  .hb-p-{{ sid }} .hb-links button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+  .hb-p-{{ sid }} .hb-ticks { list-style: none; display: grid; gap: 6px; margin: 8px 0 0; padding: 0; font-size: 12.5px; line-height: 1.4; color: var(--mute); }
+  .hb-p-{{ sid }} .hb-ticks li { display: flex; align-items: center; gap: 7px; margin: 0; }
+  .hb-p-{{ sid }} .hb-ticks li::before { content: ""; flex: none; width: 15px; height: 15px; border-radius: 50%; background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317161a' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center / 9px no-repeat; }
+  .hb-p-{{ sid }} .hb-or { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; font-size: 14px; color: var(--mute); letter-spacing: .5px; }
+  .hb-p-{{ sid }} .hb-or::before, .hb-p-{{ sid }} .hb-or::after { content: ""; flex: 1; height: 1.5px; background: var(--ink); }
+  .hb-p-{{ sid }} .hb-or a { color: inherit; text-decoration: none; }
+
+  .hb-p-{{ sid }} .hb-offers { display: grid; row-gap: 10px; margin-top: 14px; }
+  .hb-p-{{ sid }} .hb-offer { position: relative; display: block; border: 1.5px solid #e2e5e1; border-radius: 14px; background: #fff; cursor: pointer; }
+  .hb-p-{{ sid }} .hb-offer.is-on { border: 2px solid var(--lime); }
+  .hb-p-{{ sid }} .hb-offer input { position: absolute; opacity: 0; pointer-events: none; }
+  .hb-p-{{ sid }} .hb-o-main { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 16px 14px 46px; }
+  .hb-p-{{ sid }} .hb-o-main::before { content: ""; position: absolute; top: 24px; left: 26px; width: 22px; height: 22px; transform: translate(-50%, -50%); border: 1.5px solid rgba(23,22,26,.25); border-radius: 50%; background: #fff; }
+  .hb-p-{{ sid }} .hb-offer.is-on .hb-o-main::before { border: 0; background: var(--ink); }
+  .hb-p-{{ sid }} .hb-offer.is-on .hb-o-main::after { content: ""; position: absolute; top: 23px; left: 26px; width: 5px; height: 10px; border: solid var(--lime); border-width: 0 2.5px 2.5px 0; transform: translate(-50%, -50%) rotate(45deg); }
+  .hb-p-{{ sid }} .hb-o-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 600 17px/1.25 Poppins, sans-serif; }
+  .hb-p-{{ sid }} .hb-o-cap { margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--mute); }
+  .hb-p-{{ sid }} .hb-benefit { padding: 3px 7px; border-radius: 6px; background: #f3f7d6; color: #4c5512; font: 800 10.5px/1.2 "DM Sans", sans-serif; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .hb-p-{{ sid }} .hb-o-price { text-align: right; line-height: 1.15; white-space: nowrap; color: var(--mute); }
+  .hb-p-{{ sid }} .hb-o-price strong { font: 700 21px/1.1 Poppins, sans-serif; letter-spacing: -.01em; color: var(--ink); }
+  .hb-p-{{ sid }} .hb-o-price small { font: 600 13px/1 Poppins, sans-serif; color: var(--mute); }
+  .hb-p-{{ sid }} .hb-each { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; color: var(--mute); }
+  .hb-p-{{ sid }} .hb-each b { color: var(--ink); font-weight: 700; }
+  .hb-p-{{ sid }} .hb-each s { margin-left: 4px; opacity: .7; }
+  .hb-p-{{ sid }} .hb-badge { position: absolute; top: 0; right: 14px; transform: translateY(-50%); z-index: 2; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; font: 500 11px/1.2 "DM Sans", sans-serif; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+  .hb-p-{{ sid }} .hb-badge b { font-weight: 800; }
+  .hb-p-{{ sid }} .hb-sizes { display: none; padding: 0 14px 14px; }
+  .hb-p-{{ sid }} .hb-offer.is-on .hb-sizes { display: block; }
+  .hb-p-{{ sid }} .hb-modes { display: inline-grid; grid-template-columns: auto auto; gap: 2px; margin-bottom: 8px; padding: 3px; border-radius: 999px; background: rgba(23,22,26,.07); }
+  .hb-p-{{ sid }} .hb-mode { min-height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 700; line-height: 1.1; }
+  .hb-p-{{ sid }} .hb-mode[aria-pressed="true"] { background: var(--lime); }
+  .hb-p-{{ sid }} .hb-rows { display: none; gap: 9px; }
+  .hb-p-{{ sid }} .hb-offer.is-mix .hb-rows { display: grid; }
+  .hb-p-{{ sid }} .hb-offer.is-mix .hb-pills--same { display: none; }
+  .hb-p-{{ sid }} .hb-rowl { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: rgba(23,22,26,.65); }
+  .hb-p-{{ sid }} .hb-pills { display: flex; overflow: hidden; border: 1.5px solid rgba(23,22,26,.2); border-radius: 12px; background: #fff; }
+  .hb-p-{{ sid }} .hb-pill { flex: 1 1 0; min-width: 0; height: 42px; padding: 0; border: 0; border-right: 1px solid rgba(23,22,26,.12); border-radius: 0; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: .02em; cursor: pointer; }
+  .hb-p-{{ sid }} .hb-rows .hb-pill { height: 36px; }
+  .hb-p-{{ sid }} .hb-pill:last-child { border-right: 0; }
+  .hb-p-{{ sid }} .hb-pill[aria-pressed="true"] { background: var(--lime); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .hb-p-{{ sid }} .hb-pill:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+  .hb-p-{{ sid }} .hb-msg { display: none; margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--coral); }
+  .hb-p-{{ sid }} .hb-need .hb-msg { display: block; }
+  .hb-p-{{ sid }} .hb-need .hb-pills { border-color: var(--coral); animation: hb-shake-{{ sid }} .38s ease-in-out; }
+  @keyframes hb-shake-{{ sid }} { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .hb-p-{{ sid }} .hb-gift { display: none; align-items: center; gap: 10px; margin: 0 14px 14px; padding: 8px 10px; border-radius: 12px; background: var(--soft); font-size: 11px; color: #121212; }
+  .hb-p-{{ sid }} .hb-offer.is-on .hb-gift { display: flex; }
+  .hb-p-{{ sid }} .hb-gift img, .hb-p-{{ sid }} .hb-gift svg { flex: none; width: 27px; height: 27px; border-radius: 4px; object-fit: cover; }
+  .hb-p-{{ sid }} .hb-gift span { flex: 1; letter-spacing: .02em; }
+  .hb-p-{{ sid }} .hb-gift b { font-weight: 800; letter-spacing: .04em; }
+
+  .hb-p-{{ sid }} .hb-atc-wrap { position: relative; margin-top: 14px; padding: 3px; }
+  .hb-p-{{ sid }} .hb-glow { position: absolute; inset: 0; border-radius: 15px; overflow: hidden; }
+  .hb-p-{{ sid }} .hb-glow::before { content: ""; position: absolute; top: 50%; left: 50%; width: 150%; aspect-ratio: 1; background: conic-gradient(#1f201e, #1f201e, #1f201e, #1f201e, #1f201e, var(--lime)); animation: hb-spin-{{ sid }} 2.5s linear infinite; }
+  @keyframes hb-spin-{{ sid }} { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .hb-p-{{ sid }} .hb-atc { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 12px 18px; border: 0; border-radius: 12px; background: {{ s.button_bg }}; color: {{ s.button_text_color }}; font: 700 17px/1.2 Poppins, sans-serif; letter-spacing: .06em; cursor: pointer; }
+  .hb-p-{{ sid }} .hb-atc[disabled] { opacity: .6; cursor: wait; }
+  .hb-p-{{ sid }} .hb-guar { display: block; margin: 10px 0 0; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--mute); text-align: center; }
+  .hb-p-{{ sid }} .hb-err { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--coral); text-align: center; }
+
+  .hb-p-{{ sid }} .hb-soc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 12px; }
+  .hb-p-{{ sid }} .hb-pill-s { display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px 4px 4px; border-radius: 999px; white-space: nowrap; color: #fff; font: 600 13px/1.2 Poppins, sans-serif; }
+  .hb-p-{{ sid }} .hb-pill-s--fb { background: linear-gradient(90deg, #1464db, #2e8bff); }
+  .hb-p-{{ sid }} .hb-pill-s--ig { background: linear-gradient(90deg, #7b3fe4, #d62976 55%, #fa7e1e); }
+  .hb-p-{{ sid }} .hb-pill-i { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+  .hb-p-{{ sid }} .hb-pill-i svg { width: 14px; height: 14px; }
+  .hb-p-{{ sid }} .hb-vgrid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 1.3 * 10px) / 2.3); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hb-p-{{ sid }} .hb-vgrid::-webkit-scrollbar { display: none; }
+  .hb-p-{{ sid }} .hb-vc { position: relative; scroll-snap-align: start; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #eff1f0; cursor: pointer; }
+  .hb-p-{{ sid }} .hb-vc > img, .hb-p-{{ sid }} .hb-vc > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hb-p-{{ sid }} .hb-vc > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .hb-p-{{ sid }} .hb-vc.is-live > video { opacity: 1; }
+  .hb-p-{{ sid }} .hb-vplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+  .hb-p-{{ sid }} .hb-vplay svg { width: 45%; height: 45%; margin-left: 6%; fill: var(--ink); }
+  .hb-p-{{ sid }} .hb-vc.is-live .hb-vplay { display: none; }
+  .hb-p-{{ sid }} .hb-vbar { position: relative; width: 45%; max-width: 200px; height: 4px; margin: 12px auto 0; border-radius: 999px; background: #e3e3e0; }
+  .hb-p-{{ sid }} .hb-vthumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 999px; background: #323031; transform-origin: left center; transform: scaleX(.3); }
+
+  .hb-p-{{ sid }} .hb-fb { margin-top: 18px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .hb-p-{{ sid }} .hb-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #e4e6eb; display: block; }
+  .hb-p-{{ sid }} .hb-bub { position: relative; display: inline-block; max-width: 100%; padding: 8px 12px 10px; border-radius: 18px; background: #f0f2f5; }
+  .hb-p-{{ sid }} .hb-bub b { display: block; margin: 0 0 2px; font-size: 13.5px; font-weight: 600; color: #050505; }
+  .hb-p-{{ sid }} .hb-bub span { display: block; font-size: 15px; line-height: 1.34; color: #050505; overflow-wrap: anywhere; }
+  .hb-p-{{ sid }} .hb-react { position: absolute; right: 4px; bottom: -11px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); font-size: 13px; line-height: 18px; color: #65676b; }
+  .hb-p-{{ sid }} .hb-act { display: flex; gap: 14px; margin: 5px 0 0 12px; font-size: 12.5px; font-weight: 700; color: #65676b; }
+  .hb-p-{{ sid }} .hb-act span:last-child { font-weight: 400; }
+
+  .hb-p-{{ sid }} .hb-acc { margin-top: 24px; display: grid; gap: 10px; }
+  .hb-p-{{ sid }} .hb-ai { background: #fff; border: 1px solid var(--line); border-radius: 18px; transition: border-color .2s ease, box-shadow .2s ease; }
+  .hb-p-{{ sid }} .hb-ai[open] { border-color: var(--ink); box-shadow: 0 0 0 .5px var(--ink), 0 8px 22px rgba(23,22,26,.07); }
+  .hb-p-{{ sid }} .hb-ai summary { display: grid; grid-template-columns: 1fr 30px; align-items: center; gap: 12px; min-height: 62px; padding: 14px 14px 14px 18px; list-style: none; cursor: pointer; }
+  .hb-p-{{ sid }} .hb-ai summary::-webkit-details-marker { display: none; }
+  .hb-p-{{ sid }} .hb-ai .hb-qt { font: 600 15.5px/1.3 Poppins, sans-serif; color: var(--ink); }
+  .hb-p-{{ sid }} .hb-tg { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); transition: background-color .2s ease; }
+  .hb-p-{{ sid }} .hb-tg svg { width: 16px; height: 16px; }
+  .hb-p-{{ sid }} .hb-tg .hb-v { transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
+  .hb-p-{{ sid }} .hb-ai[open] .hb-tg { background: var(--lime); }
+  .hb-p-{{ sid }} .hb-ai[open] .hb-tg .hb-v { transform: scaleY(0); }
+  .hb-p-{{ sid }} .hb-ac { padding: 0 18px 18px; font-size: 15px; line-height: 1.6; color: var(--mute); }
+
+  .hb-p-{{ sid }} .hb-gc { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+  .hb-p-{{ sid }} .hb-seal { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; height: 86px; border-radius: 50%; border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 100px var(--lime); }
+  .hb-p-{{ sid }} .hb-seal b { font: 800 30px/1 Poppins, sans-serif; }
+  .hb-p-{{ sid }} .hb-seal small { font: 700 9px/1 Poppins, sans-serif; letter-spacing: .12em; margin-top: 2px; }
+  .hb-p-{{ sid }} .hb-gc h3 { margin: 0 0 6px; font: 700 18px/1.25 Poppins, sans-serif; color: var(--ink); text-transform: none; }
+  .hb-p-{{ sid }} .hb-gc h3 mark { background: var(--lime); color: var(--ink); padding: 0 6px; border-radius: 2px; }
+  .hb-p-{{ sid }} .hb-gc p { font-size: 14px; line-height: 1.5; color: var(--mute); }
+
+  .hb-p-{{ sid }} dialog { width: min(440px, calc(100% - 24px)); max-height: 86vh; padding: 0; border: 0; border-radius: 16px; color: #323031; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .hb-p-{{ sid }} dialog::backdrop { background: rgba(0,0,0,.45); }
+  .hb-p-{{ sid }} .hb-dh { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .hb-p-{{ sid }} .hb-dh h3 { margin: 0; font: 800 17px/1.2 Poppins, sans-serif; text-transform: none; }
+  .hb-p-{{ sid }} .hb-dx { border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
+  .hb-p-{{ sid }} .hb-db { padding: 18px; font-size: 14px; line-height: 1.55; overflow-y: auto; }
+  .hb-p-{{ sid }} .hb-db img { display: block; width: 100%; height: auto; margin-top: 14px; }
+  .hb-p-{{ sid }} .hb-mf { display: flex; gap: 8px; margin-top: 6px; }
+  .hb-p-{{ sid }} .hb-mf input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1.5px solid rgba(23,22,26,.2); border-radius: 10px; font: inherit; font-size: 15px; }
+  .hb-p-{{ sid }} .hb-mf button { padding: 0 16px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
+
+  @media (min-width: 750px) {
+    .hb-p-{{ sid }} { padding: 24px 15px 40px; }
+    .hb-p-{{ sid }} .hb-grid { grid-template-columns: minmax(0, 1fr) 480px; column-gap: 60px; align-items: start; }
+    .hb-p-{{ sid }} .hb-gal { margin: 0; position: sticky; top: 24px; }
+    .hb-p-{{ sid }} .hb-slide { border-radius: 16px 16px 0 0; overflow: hidden; }
+    .hb-p-{{ sid }} .hb-promo { border-radius: 0 0 4px 4px; }
+    .hb-p-{{ sid }} .hb-thumbs { display: flex; padding: 10px 0 0; }
+    .hb-p-{{ sid }} .hb-thumb { width: 86px; height: 86px; }
+    .hb-p-{{ sid }} .hb-info { padding-top: 0; }
+    .hb-p-{{ sid }} h1 { font-size: 39px; line-height: 1.25; }
+    .hb-p-{{ sid }} .hb-bt { font-size: 15px; }
+    .hb-p-{{ sid }} .hb-vgrid { grid-auto-columns: calc((100% - 2 * 10px) / 3); }
+    .hb-p-{{ sid }} .hb-pill-s { font-size: 14px; }
+  }
+</style>
+
+<section class="hb-p-{{ sid }}" data-hb-product>
+  <div class="hb-grid">
+
+    <div class="hb-gal">
+      <ul class="hb-slides" data-hb-slides>
+        {%- for media in product.media -%}
+          <li class="hb-slide" id="hb-s-{{ sid }}-{{ forloop.index0 }}">
+            {%- if media.media_type == 'image' -%}
+              {{ media | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600, 900, 1200', sizes: '(min-width: 750px) 630px, 100vw', alt: media.alt }}
+            {%- elsif media.media_type == 'video' -%}
+              {{ media | video_tag: autoplay: false, loop: true, muted: true, controls: true, playsinline: true, preload: 'none', image_size: '1200x' }}
+            {%- else -%}
+              {{ media | media_tag }}
+            {%- endif -%}
+          </li>
+        {%- else -%}
+          <li class="hb-slide">{{ 'product-1' | placeholder_svg_tag }}</li>
+        {%- endfor -%}
+      </ul>
+      {%- if s.promo_text != blank -%}
+        <div class="hb-promo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>{{ s.promo_text | escape }}</span>{% if s.promo_badge != blank %}<b>{{ s.promo_badge | escape }}</b>{% endif %}</div>
+      {%- endif -%}
+      {%- if product.media.size > 1 -%}
+        <div class="hb-thumbs" data-hb-thumbs>
+          {%- for media in product.media -%}
+            <button type="button" class="hb-thumb" aria-label="{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="hb-info">
+      {%- if s.rating_text != blank -%}
+        <div class="hb-rating">
+          <span class="hb-sq" aria-hidden="true">{%- for i in (1..5) -%}<i><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></i>{%- endfor -%}</span>
+          <span>{{ s.rating_text | escape }}</span>
+          {%- if s.avatar_1 != blank or s.avatar_2 != blank or s.avatar_3 != blank -%}
+            <span class="hb-faces">
+              {%- if s.avatar_1 != blank -%}{{ s.avatar_1 | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+              {%- if s.avatar_2 != blank -%}{{ s.avatar_2 | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+              {%- if s.avatar_3 != blank -%}{{ s.avatar_3 | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+            </span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <h1>{{ s.title_prefix | escape }}{% if s.rotating_words != blank %} <span class="hb-rot" data-hb-rot>{%- assign words = s.rotating_words | split: ',' -%}{%- for w in words -%}<span class="hb-rot__w{% if forloop.first %} is-on{% endif %}">{{ w | strip | escape }}</span>{%- endfor -%}</span>{% endif %} {{ s.title_suffix | escape }}</h1>
+
+      {%- if benefits.size > 0 -%}
+        <div class="hb-ben">
+          {%- for block in benefits -%}
+            <div class="hb-card" {{ block.shopify_attributes }}>
+              <span class="hb-ico" aria-hidden="true">
+                {%- case block.settings.icon -%}
+                  {%- when 'expand' -%}<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                  {%- when 'down' -%}<svg viewBox="0 0 24 24"><path d="M3 8c3 0 3 5 6 5s3-5 6-5 3 3 6 3"/><path d="M3 18h18"/></svg>
+                  {%- when 'check' -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg>
+                  {%- when 'heart' -%}<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>
+                  {%- else -%}<svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+                {%- endcase -%}
+              </span>
+              <p class="hb-bt">{{ block.settings.text | escape }}{% if block.settings.text_italic != blank %} <em>{{ block.settings.text_italic | escape }}</em>{% endif %}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if size_opt and size_opt.values.size > 0 -%}
+      <div class="hb-pk" data-hb-picker>
+        <div class="hb-pk-top">
+          <span class="hb-pk-label">{{ s.size_label | escape }}</span>
+          {%- if s.show_band_cup -%}
+            <span class="hb-sys" role="group" aria-label="Sizing system"><button type="button" data-sys="us" aria-pressed="true">US</button><button type="button" data-sys="uk" aria-pressed="false">UK</button><button type="button" data-sys="au" aria-pressed="false">AU</button></span>
+          {%- endif -%}
+        </div>
+        <div class="hb-row"{% unless s.show_band_cup %} style="grid-template-columns: 1fr;"{% endunless %}>
+          {%- if s.show_band_cup -%}
+            <select class="is-empty" data-hb-band aria-label="Band"><option value="">Band</option>{%- for b in bands_us -%}<option value="{{ forloop.index0 }}">{{ b | strip }}</option>{%- endfor -%}</select>
+            <select class="is-empty" data-hb-cup aria-label="Cup"><option value="">Cup</option>{%- for c in cups_us -%}<option value="{{ forloop.index0 }}">{{ c | strip }}</option>{%- endfor -%}</select>
+            <span class="hb-eq">=</span>
+          {%- endif -%}
+          <select class="is-empty" data-hb-size aria-label="{{ size_opt.name | escape }}"><option value="">{{ size_opt.name | escape }}</option>{%- for v in size_opt.values -%}<option value="{{ v | escape }}">{{ v | escape }}</option>{%- endfor -%}</select>
+        </div>
+        <p class="hb-fit" data-hb-fit hidden></p>
+        <div class="hb-links">
+          {%- if s.guide_text != blank or s.guide_image != blank -%}<button type="button" data-hb-open="guide">{{ s.guide_link_label | escape }}</button>{%- endif -%}
+          {%- if s.show_measure -%}<span aria-hidden="true">•</span><button type="button" data-hb-open="measure">{{ s.measure_link_label | escape }}</button>{%- endif -%}
+        </div>
+        <ul class="hb-ticks">
+          {%- if s.tick_1 != blank -%}<li>{{ s.tick_1 | escape }}</li>{%- endif -%}
+          {%- if s.tick_2 != blank -%}<li>{{ s.tick_2 | escape }}</li>{%- endif -%}
+        </ul>
+      </div>
+      {%- endif -%}
+
+      {%- if s.divider_text != blank -%}<div class="hb-or"><a href="{{ s.divider_link | default: routes.all_products_collection_url }}">{{ s.divider_text | escape }}</a></div>{%- endif -%}
+
+      <form method="post" action="/cart/add" data-hb-form novalidate>
+        {%- if offers.size > 0 -%}
+          <div class="hb-offers" data-hb-offers>
+            {%- for block in offers -%}
+              {%- assign o = block.settings -%}
+              <label class="hb-offer{% if o.default_on %} is-on{% endif %}" data-qty="{{ o.quantity }}" data-gift="{{ o.free_gift }}" {{ block.shopify_attributes }}>
+                <input type="radio" name="hb-offer-{{ sid }}" value="{{ o.quantity }}"{% if o.default_on %} checked{% endif %}>
+                {%- if o.badge != blank -%}<span class="hb-badge">{{ o.badge | escape }}{% if o.badge_bold != blank %} · <b>{{ o.badge_bold | escape }}</b>{% endif %}</span>{%- endif -%}
+                <div class="hb-o-main">
+                  <div>
+                    <div class="hb-o-title">{{ o.title | escape }}{% if o.benefit != blank %}<span class="hb-benefit">{{ o.benefit | escape }}</span>{% endif %}</div>
+                    {%- if o.caption != blank -%}<div class="hb-o-cap">{{ o.caption | escape }}</div>{%- endif -%}
+                  </div>
+                  <div class="hb-o-price">
+                    <strong>{{ o.price_each | escape }}</strong>{% if o.price_unit != blank %}<small>{{ o.price_unit | escape }}</small>{% endif %}
+                    {%- if o.price_total != blank or o.price_compare != blank -%}<span class="hb-each">{% if o.price_total != blank %}<b>{{ o.price_total | escape }}</b> {{ o.total_word | escape }}{% endif %}{% if o.price_compare != blank %} <s>{{ o.price_compare | escape }}</s>{% endif %}</span>{%- endif -%}
+                  </div>
+                </div>
+                {%- if size_opt and size_opt.values.size > 0 -%}
+                <div class="hb-sizes" data-hb-sizes>
+                  {%- if o.quantity > 1 -%}
+                    <div class="hb-modes"><button type="button" class="hb-mode" data-mode="same" aria-pressed="true">Same sizes</button><button type="button" class="hb-mode" data-mode="mix" aria-pressed="false">Mix sizes</button></div>
+                  {%- endif -%}
+                  <div class="hb-pills hb-pills--same" data-same>
+                    {%- for v in size_opt.values -%}<button type="button" class="hb-pill" data-size="{{ v | escape }}" aria-pressed="false">{{ v | escape }}</button>{%- endfor -%}
+                  </div>
+                  {%- if o.quantity > 1 -%}
+                    <div class="hb-rows">
+                      {%- for n in (1..o.quantity) -%}
+                        <div data-row>
+                          <span class="hb-rowl">{{ s.band_word | escape }} {{ n }}</span>
+                          <div class="hb-pills">{%- for v in size_opt.values -%}<button type="button" class="hb-pill" data-size="{{ v | escape }}" aria-pressed="false">{{ v | escape }}</button>{%- endfor -%}</div>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                  <p class="hb-msg">{{ s.need_size_text | escape }}</p>
+                </div>
+                {%- endif -%}
+                {%- if o.free_gift and s.gift_text != blank -%}
+                  <div class="hb-gift">
+                    {%- if s.gift_product.featured_image != blank -%}{{ s.gift_product.featured_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
+                    <span><b>{{ s.gift_word | escape }}</b> {{ s.gift_text | escape }}</span><b>{{ s.gift_free_label | escape }}</b>
+                  </div>
+                {%- endif -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="hb-atc-wrap">
+          <span class="hb-glow" aria-hidden="true"></span>
+          <button type="submit" class="hb-atc" data-hb-atc>{{ s.button_label | escape }}</button>
+        </div>
+        {%- if s.guarantee_line != blank -%}<span class="hb-guar">{{ s.guarantee_line | escape }}</span>{%- endif -%}
+        <p class="hb-err" data-hb-err hidden></p>
+      </form>
+
+      {%- if s.pill_fb != blank or s.pill_ig != blank -%}
+        <div class="hb-soc">
+          {%- if s.pill_fb != blank -%}<span class="hb-pill-s hb-pill-s--fb"><span class="hb-pill-i"><svg viewBox="0 0 24 24"><path fill="#1464db" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.600V3.800c-.3 0-1.300-.1-2.400-.1-2.500 0-4.200 1.500-4.200 4.300v2.500H7.500v3.300h2.800V22h3.200z"/></svg></span>{{ s.pill_fb | escape }}</span>{%- endif -%}
+          {%- if s.pill_ig != blank -%}<span class="hb-pill-s hb-pill-s--ig"><span class="hb-pill-i"><svg viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/></svg></span>{{ s.pill_ig | escape }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if videos.size > 0 -%}
+        <div class="hb-vgrid" data-hb-vgrid>
+          {%- for block in videos -%}
+            <div class="hb-vc" data-hb-vc {{ block.shopify_attributes }}>
+              {%- if block.settings.poster != blank -%}{{ block.settings.poster | image_url: width: 400 | image_tag: loading: 'lazy', alt: '' }}{%- elsif block.settings.video == blank -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
+              {%- if block.settings.video != blank -%}
+                {{ block.settings.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'none', image_size: '400x' }}
+                <button type="button" class="hb-vplay" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="hb-vbar" data-hb-vbar><span class="hb-vthumb"></span></div>
+      {%- endif -%}
+
+      {%- if s.comment_text != blank -%}
+        <div class="hb-fb">
+          {%- if s.comment_avatar != blank -%}{{ s.comment_avatar | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', class: 'hb-av' }}{%- else -%}<span class="hb-av"></span>{%- endif -%}
+          <div>
+            <div class="hb-bub"><b>{{ s.comment_name | escape }}</b><span>{{ s.comment_text | escape }}</span>{% if s.comment_likes != blank %}<span class="hb-react">👍❤️ {{ s.comment_likes | escape }}</span>{% endif %}</div>
+            <div class="hb-act"><span>Like</span><span>Reply</span><span>{{ s.comment_time | escape }}</span></div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if accordions.size > 0 -%}
+        <div class="hb-acc">
+          {%- for block in accordions -%}
+            <details class="hb-ai" {{ block.shopify_attributes }}>
+              <summary><span class="hb-qt">{{ block.settings.title | escape }}</span><span class="hb-tg" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10"/><path class="hb-v" d="M8 3v10"/></svg></span></summary>
+              <div class="hb-ac">{{ block.settings.text | escape | newline_to_br }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if s.gc_title != blank -%}
+        <div class="hb-gc">
+          <span class="hb-seal" aria-hidden="true"><b>{{ s.gc_number | escape }}</b><small>{{ s.gc_unit | escape }}</small></span>
+          <div><h3>{{ s.gc_title | escape }}{% if s.gc_title_accent != blank %} <mark>{{ s.gc_title_accent | escape }}</mark>{% endif %}</h3><p>{{ s.gc_text | escape }}</p></div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <dialog data-hb-dialog="guide"><div class="hb-dh"><h3>{{ s.guide_link_label | escape }}</h3><button type="button" class="hb-dx" data-hb-close aria-label="Close">×</button></div><div class="hb-db">{{ s.guide_text | escape | newline_to_br }}{%- if s.guide_image != blank -%}{{ s.guide_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</div></dialog>
+  <dialog data-hb-dialog="measure"><div class="hb-dh"><h3>{{ s.measure_title | escape }}</h3><button type="button" class="hb-dx" data-hb-close aria-label="Close">×</button></div><div class="hb-db"><label for="hb-m-{{ sid }}" style="font-weight:700">{{ s.measure_label | escape }}</label><div class="hb-mf"><input id="hb-m-{{ sid }}" type="text" inputmode="decimal" data-hb-measure-input><button type="button" data-hb-measure-go>{{ s.measure_button | escape }}</button></div><p style="margin-top:10px" data-hb-measure-out>{{ s.measure_hint | escape }}</p></div></dialog>
+
+  <script type="application/json" data-hb-config>
+    {
+      "sizes": [{%- for v in size_opt.values -%}{{ v | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+      "variants": [{%- for v in product.variants -%}{ "id": {{ v.id }}, "size": {{ v.options[sidx] | json }}, "available": {{ v.available }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+      "gift": {% if gift_variant %}{{ gift_variant.id }}{% else %}0{% endif %},
+      "redirect": {{ s.after_add_url | default: '/cart' | json }},
+      "systems": {
+        "us": { "bands": {{ s.bands_us | json }}, "cups": {{ s.cups_us | json }} },
+        "uk": { "bands": {{ s.bands_uk | json }}, "cups": {{ s.cups_uk | json }} },
+        "au": { "bands": {{ s.bands_au | json }}, "cups": {{ s.cups_au | json }} }
+      },
+      "map": {{ s.size_map | json }},
+      "fitText": {{ s.fit_text | json }},
+      "bandFirst": {{ s.measure_first_band | default: 28 }}
+    }
+  </script>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('.hb-p-{{ sid }}');
+    if (!root) return;
+    var cfg = JSON.parse(root.querySelector('[data-hb-config]').textContent);
+    var $ = function (s, r) { return (r || root).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
+
+    /* gallery */
+    var slides = $('[data-hb-slides]'), thumbs = $$('.hb-thumb');
+    thumbs.forEach(function (t, i) { t.addEventListener('click', function () { var li = slides.children[i]; if (li) slides.scrollTo({ left: li.offsetLeft, behavior: 'smooth' }); }); });
+    if (slides) slides.addEventListener('scroll', function () { var i = Math.round(slides.scrollLeft / slides.clientWidth); thumbs.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }, { passive: true });
+
+    /* rotating word */
+    var rot = $('[data-hb-rot]');
+    if (rot) {
+      var ws = $$('.hb-rot__w', rot), cur = 0;
+      function fit() { rot.style.width = ws[cur].scrollWidth + 'px'; }
+      fit(); window.addEventListener('load', fit);
+      if (ws.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setInterval(function () {
+          var prev = ws[cur]; cur = (cur + 1) % ws.length;
+          prev.classList.remove('is-on'); prev.classList.add('is-out');
+          setTimeout(function () { prev.classList.remove('is-out'); }, 520);
+          ws[cur].classList.add('is-on'); fit();
+        }, 2200);
+      }
+    }
+
+    /* variants */
+    var byId = {}, bySize = {};
+    cfg.variants.forEach(function (v) { if (!(v.size in bySize) || (!bySize[v.size].available && v.available)) bySize[v.size] = v; });
+    var hasSizes = cfg.sizes.length > 0;
+    var topSize = $('[data-hb-size]'), fit = $('[data-hb-fit]');
+    var chosen = '';
+    function setEmpty(sel) { sel.classList.toggle('is-empty', !sel.value); }
+
+    /* size pills in offers */
+    function offers() { return $$('.hb-offer'); }
+    function activeOffer() { return offers().filter(function (o) { return o.classList.contains('is-on'); })[0]; }
+    function syncPills() {
+      offers().forEach(function (o) {
+        var same = $('[data-same]', o);
+        if (!same) return;
+        $$('.hb-pill', same).forEach(function (p) { p.setAttribute('aria-pressed', p.getAttribute('data-size') === chosen ? 'true' : 'false'); var v = bySize[p.getAttribute('data-size')]; p.disabled = !!(v && !v.available); });
+      });
+    }
+    function setChosen(size) { chosen = size || ''; if (topSize) { topSize.value = chosen; setEmpty(topSize); } syncPills(); root.classList.remove('hb-need'); offers().forEach(function (o) { o.classList.remove('hb-need'); }); }
+    if (topSize) topSize.addEventListener('change', function () { setChosen(topSize.value); });
+
+    offers().forEach(function (o) {
+      o.addEventListener('click', function (e) {
+        if (e.target.closest('.hb-sizes') ) return;
+        offers().forEach(function (x) { x.classList.remove('is-on'); var r = x.querySelector('input'); if (r) r.checked = false; });
+        o.classList.add('is-on'); var r = o.querySelector('input'); if (r) r.checked = true;
+        syncPills();
+      });
+      $$('.hb-mode', o).forEach(function (m) {
+        m.addEventListener('click', function () {
+          $$('.hb-mode', o).forEach(function (x) { x.setAttribute('aria-pressed', x === m ? 'true' : 'false'); });
+          o.classList.toggle('is-mix', m.getAttribute('data-mode') === 'mix');
+        });
+      });
+      var same = $('[data-same]', o);
+      if (same) $$('.hb-pill', same).forEach(function (p) { p.addEventListener('click', function () { setChosen(p.getAttribute('data-size')); }); });
+      $$('[data-row] .hb-pill', o).forEach(function (p) {
+        p.addEventListener('click', function () {
+          var row = p.closest('[data-row]');
+          $$('.hb-pill', row).forEach(function (x) { x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
+          row.setAttribute('data-chosen', p.getAttribute('data-size'));
+          o.classList.remove('hb-need');
+        });
+      });
+    });
+    syncPills();
+
+    /* band / cup finder */
+    var sys = 'us', bandSel = $('[data-hb-band]'), cupSel = $('[data-hb-cup]');
+    function list(k, t) { return (cfg.systems[sys][k] || '').split(',').map(function (x) { return x.trim(); }); }
+    function fillSelects() {
+      if (!bandSel || !cupSel) return;
+      var bv = bandSel.value, cv = cupSel.value;
+      bandSel.innerHTML = '<option value="">Band</option>' + list('bands').map(function (b, i) { return '<option value="' + i + '">' + b + '</option>'; }).join('');
+      cupSel.innerHTML = '<option value="">Cup</option>' + list('cups').map(function (b, i) { return '<option value="' + i + '">' + b + '</option>'; }).join('');
+      bandSel.value = bv; cupSel.value = cv; setEmpty(bandSel); setEmpty(cupSel);
+    }
+    function usIndexRange(str, arr) { /* "28-34" or "A-C" in US labels */
+      var p = str.split('-').map(function (x) { return x.trim(); });
+      var a = arr.indexOf(p[0]), b = arr.indexOf(p[p.length - 1]);
+      return a < 0 || b < 0 ? null : [Math.min(a, b), Math.max(a, b)];
+    }
+    function lookup() {
+      if (!bandSel || bandSel.value === '' || cupSel.value === '') { if (fit) fit.hidden = true; return; }
+      var bi = +bandSel.value, ci = +cupSel.value;
+      var usB = cfg.systems.us.bands.split(',').map(function (x) { return x.trim(); }), usC = cfg.systems.us.cups.split(',').map(function (x) { return x.trim(); });
+      var found = '';
+      (cfg.map || '').split('\n').forEach(function (line) {
+        if (found) return;
+        var m = line.split(':'); if (m.length < 2) return;
+        var size = m[0].trim();
+        m[1].split(';').forEach(function (rule) {
+          var parts = rule.trim().split(/\s+/); if (parts.length < 2) return;
+          var br = usIndexRange(parts[0], usB), cr = usIndexRange(parts[1], usC);
+          if (br && cr && bi >= br[0] && bi <= br[1] && ci >= cr[0] && ci <= cr[1]) found = size;
+        });
+      });
+      if (found && bySize[found]) { setChosen(found); if (fit) { fit.hidden = false; fit.textContent = (cfg.fitText || 'Your size: {size}').replace('{size}', found); } }
+      else if (fit) { fit.hidden = false; fit.textContent = 'Pick your size from the list.'; }
+    }
+    $$('.hb-sys button').forEach(function (b) { b.addEventListener('click', function () { sys = b.getAttribute('data-sys'); $$('.hb-sys button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); fillSelects(); }); });
+    [bandSel, cupSel].forEach(function (sel) { if (sel) sel.addEventListener('change', function () { setEmpty(sel); lookup(); }); });
+
+    /* dialogs */
+    $$('[data-hb-open]').forEach(function (b) { b.addEventListener('click', function () { var d = $('[data-hb-dialog="' + b.getAttribute('data-hb-open') + '"]'); if (d && d.showModal) d.showModal(); }); });
+    $$('[data-hb-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
+    $$('dialog').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
+    var mgo = $('[data-hb-measure-go]');
+    if (mgo) mgo.addEventListener('click', function () {
+      var v = parseFloat(($('[data-hb-measure-input]').value || '').replace(',', '.')), out = $('[data-hb-measure-out]');
+      if (!v || v < 20 || v > 60) { out.textContent = 'Enter a measurement in inches (20–60).'; return; }
+      var band = Math.round(v / 2) * 2, bands = cfg.systems.us.bands.split(',').map(function (x) { return x.trim(); }), i = bands.indexOf(String(band));
+      out.textContent = i < 0 ? 'Band ' + band + ' is outside our range.' : 'Your band: ' + band + '. Now pick your cup.';
+      if (i >= 0 && bandSel) { sys = 'us'; $$('.hb-sys button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-sys') === 'us' ? 'true' : 'false'); }); fillSelects(); bandSel.value = String(i); setEmpty(bandSel); lookup(); }
+    });
+
+    /* add to cart */
+    var form = $('[data-hb-form]'), btn = $('[data-hb-atc]'), err = $('[data-hb-err]');
+    function fail(o) { if (o) { o.classList.remove('hb-need'); void o.offsetWidth; o.classList.add('hb-need'); } }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); err.hidden = true;
+      var o = activeOffer(), qty = o ? parseInt(o.getAttribute('data-qty'), 10) || 1 : 1, items = {}, add = function (size, n) { var v = bySize[size]; if (!v) return false; items[v.id] = (items[v.id] || 0) + n; return true; };
+      if (!hasSizes) { var only = cfg.variants[0]; if (only) items[only.id] = qty; }
+      else if (o && o.classList.contains('is-mix')) {
+        var rows = $$('[data-row]', o), ok = true;
+        rows.forEach(function (r) { var s = r.getAttribute('data-chosen'); if (!s || !add(s, 1)) ok = false; });
+        if (!ok) { fail(o); return; }
+      } else {
+        if (!chosen || !add(chosen, qty)) { fail(o || form); root.classList.add('hb-need'); return; }
+      }
+      var payload = Object.keys(items).map(function (id) { return { id: +id, quantity: items[id] }; });
+      if (o && o.getAttribute('data-gift') === 'true' && cfg.gift) payload.push({ id: cfg.gift, quantity: 1 });
+      btn.disabled = true;
+      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: payload }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message || 'Error'); return j; }); })
+        .then(function () { window.location.href = cfg.redirect; })
+        .catch(function (ex) { btn.disabled = false; err.hidden = false; err.textContent = ex.message; });
+    });
+
+    /* videos */
+    var grid = $('[data-hb-vgrid]'), bar = $('[data-hb-vbar]'), th = $('.hb-vthumb');
+    if (grid && bar) {
+      var upd = function () { var max = grid.scrollWidth - grid.clientWidth; if (max <= 2) { bar.style.display = 'none'; return; } bar.style.display = 'block'; var r = grid.clientWidth / grid.scrollWidth; th.style.transform = 'scaleX(' + r + ')'; th.style.left = ((grid.scrollLeft / max) * (1 - r) * 100) + '%'; };
+      grid.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+      var cards = $$('[data-hb-vc]');
+      cards.forEach(function (c) { var v = c.querySelector('video'); if (!v) return; c.addEventListener('click', function () { if (c.classList.contains('is-live')) { if (v.paused) v.play(); else v.pause(); return; } cards.forEach(function (x) { var xv = x.querySelector('video'); if (xv && x !== c) { xv.pause(); x.classList.remove('is-live'); } }); v.muted = false; v.play(); c.classList.add('is-live'); }); });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "HB Product",
+  "settings": [
+    { "type": "header", "content": "Gallery" },
+    { "type": "text", "id": "promo_text", "label": "Promo bar text (under the image)", "default": "Christmas Sale" },
+    { "type": "text", "id": "promo_badge", "label": "Promo bar badge", "default": "-00%" },
+    { "type": "color", "id": "promo_bg", "label": "Promo bar color", "default": "#c8221c" },
+    { "type": "header", "content": "Rating and title" },
+    { "type": "text", "id": "rating_text", "label": "Rating line", "default": "4.7/5 by 2.6K+ Active Women" },
+    { "type": "image_picker", "id": "avatar_1", "label": "Avatar 1" },
+    { "type": "image_picker", "id": "avatar_2", "label": "Avatar 2" },
+    { "type": "image_picker", "id": "avatar_3", "label": "Avatar 3" },
+    { "type": "text", "id": "title_prefix", "label": "Title (start)", "default": "Unbounced." },
+    { "type": "text", "id": "rotating_words", "label": "Rotating words (comma-separated)", "default": "Run, Workout, Pilates, Yoga, Lift, Ride, HIIT, HYROX, Live, & More" },
+    { "type": "text", "id": "title_suffix", "label": "Title (end)", "default": "Without Bounce." },
+    { "type": "header", "content": "Size picker" },
+    { "type": "range", "id": "size_option_index", "label": "Which product option is the size (1, 2 or 3)", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "type": "text", "id": "size_label", "label": "Label", "default": "Your bra size" },
+    { "type": "checkbox", "id": "show_band_cup", "label": "Show Band / Cup finder", "default": true },
+    { "type": "text", "id": "bands_us", "label": "US bands (comma-separated)", "default": "28,30,32,34,36,38,40,42,44,46" },
+    { "type": "text", "id": "cups_us", "label": "US cups (comma-separated)", "default": "A,B,C,D,DD,DDD/E,F,G,H,I,J,K" },
+    { "type": "text", "id": "bands_uk", "label": "UK bands (same count as US)", "default": "28,30,32,34,36,38,40,42,44,46" },
+    { "type": "text", "id": "cups_uk", "label": "UK cups (same count as US)", "default": "A,B,C,D,DD,E,F,FF,G,GG,H,HH" },
+    { "type": "text", "id": "bands_au", "label": "AU bands (same count as US)", "default": "8,10,12,14,16,18,20,22,24,26" },
+    { "type": "text", "id": "cups_au", "label": "AU cups (same count as US)", "default": "A,B,C,D,DD,E,F,FF,G,GG,H,HH" },
+    { "type": "textarea", "id": "size_map", "label": "Size map (US labels). One line per size: SIZE: band-range cup-range; another rule", "default": "XS: 28-32 A-B\nS: 28-34 C-D; 34-36 A-B\nM: 30-36 DD-F\nL: 34-40 F-H\nXL: 38-42 H-J\nXXL: 42-46 I-K" },
+    { "type": "text", "id": "fit_text", "label": "Result text ({size} = size)", "default": "Your size: {size}" },
+    { "type": "text", "id": "guide_link_label", "label": "Size guide link", "default": "Size guide" },
+    { "type": "textarea", "id": "guide_text", "label": "Size guide text", "default": "Add your size guide text here." },
+    { "type": "image_picker", "id": "guide_image", "label": "Size guide image" },
+    { "type": "checkbox", "id": "show_measure", "label": "Show the 'measure your underband' link", "default": true },
+    { "type": "text", "id": "measure_link_label", "label": "Measure link", "default": "Not sure? Measure your underband" },
+    { "type": "text", "id": "measure_title", "label": "Measure window title", "default": "Find my size" },
+    { "type": "text", "id": "measure_label", "label": "Measure field label", "default": "Your underband measurement" },
+    { "type": "text", "id": "measure_button", "label": "Measure button", "default": "Get my size" },
+    { "type": "text", "id": "measure_hint", "label": "Measure hint", "default": "Measure snugly right under your bust, in inches." },
+    { "type": "text", "id": "measure_first_band", "label": "(unused) first band", "default": "28" },
+    { "type": "text", "id": "tick_1", "label": "Check line 1", "default": "Wrong size? We swap it free" },
+    { "type": "text", "id": "tick_2", "label": "Check line 2", "default": "Lose weight later? Your next size is on us!" },
+    { "type": "text", "id": "divider_text", "label": "Divider link text", "default": "Back to Gym Essentials" },
+    { "type": "url", "id": "divider_link", "label": "Divider link" },
+    { "type": "header", "content": "Offers" },
+    { "type": "text", "id": "band_word", "label": "Word before the band number (mix sizes)", "default": "Band" },
+    { "type": "text", "id": "need_size_text", "label": "'Choose size' message", "default": "Choose your size first" },
+    { "type": "product", "id": "gift_product", "label": "Free gift product (added with the gift offer)" },
+    { "type": "text", "id": "gift_word", "label": "Gift row: first word", "default": "Free" },
+    { "type": "text", "id": "gift_text", "label": "Gift row: text", "default": "Gift product name" },
+    { "type": "text", "id": "gift_free_label", "label": "Gift row: right label", "default": "FREE" },
+    { "type": "header", "content": "Add to cart" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to Cart & Save" },
+    { "type": "text", "id": "guarantee_line", "label": "Line under the button", "default": "↪ 60-day free exchanges and returns" },
+    { "type": "text", "id": "after_add_url", "label": "Go to after adding", "default": "/cart" },
+    { "type": "header", "content": "Social proof" },
+    { "type": "text", "id": "pill_fb", "label": "Facebook pill", "default": "Over 0M Views" },
+    { "type": "text", "id": "pill_ig", "label": "Instagram pill", "default": "Over 0M Views" },
+    { "type": "image_picker", "id": "comment_avatar", "label": "Comment: avatar" },
+    { "type": "text", "id": "comment_name", "label": "Comment: name", "default": "First Last" },
+    { "type": "textarea", "id": "comment_text", "label": "Comment: text", "default": "Placeholder customer comment." },
+    { "type": "text", "id": "comment_likes", "label": "Comment: reactions count", "default": "0" },
+    { "type": "text", "id": "comment_time", "label": "Comment: time", "default": "27d" },
+    { "type": "header", "content": "Guarantee card" },
+    { "type": "text", "id": "gc_number", "label": "Seal number", "default": "60" },
+    { "type": "text", "id": "gc_unit", "label": "Seal word", "default": "DAYS" },
+    { "type": "text", "id": "gc_title", "label": "Title", "default": "Try It Risk-Free for" },
+    { "type": "text", "id": "gc_title_accent", "label": "Highlighted part", "default": "60 Days" },
+    { "type": "textarea", "id": "gc_text", "label": "Text", "default": "Placeholder guarantee text." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Accent (lime)", "default": "#d1e357" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#1f201e" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit row",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "down", "options": [
+          { "value": "down", "label": "Arrow down" }, { "value": "expand", "label": "Band" }, { "value": "check", "label": "Check" }, { "value": "heart", "label": "Heart" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Benefit" },
+        { "type": "text", "id": "text_italic", "label": "Italic text after (optional)" }
+      ]
+    },
+    {
+      "type": "offer",
+      "name": "Offer card",
+      "settings": [
+        { "type": "range", "id": "quantity", "label": "Quantity added to cart", "min": 1, "max": 6, "step": 1, "default": 1 },
+        { "type": "checkbox", "id": "default_on", "label": "Selected by default", "default": false },
+        { "type": "checkbox", "id": "free_gift", "label": "Include the free gift", "default": false },
+        { "type": "text", "id": "title", "label": "Title", "default": "1 band" },
+        { "type": "text", "id": "caption", "label": "Description" },
+        { "type": "text", "id": "benefit", "label": "Green label next to the title (optional)" },
+        { "type": "text", "id": "badge", "label": "Black badge on top (optional)" },
+        { "type": "text", "id": "badge_bold", "label": "Bold part of the badge" },
+        { "type": "text", "id": "price_each", "label": "Main price", "default": "$00" },
+        { "type": "text", "id": "price_unit", "label": "After the price (e.g. /band)" },
+        { "type": "text", "id": "price_total", "label": "Total price" },
+        { "type": "text", "id": "total_word", "label": "Word after the total", "default": "total" },
+        { "type": "text", "id": "price_compare", "label": "Crossed-out price" }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video (Shopify-hosted, 9:16)" },
+        { "type": "image_picker", "id": "poster", "label": "Cover image (optional)" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Text." }
+      ]
+    }
+  ]
+}
+{% endschema %}
