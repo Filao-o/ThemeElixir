@@ -260,6 +260,7 @@
         "card_1": {
           "type": "card",
           "settings": {
+            "image_1": "shopify://shop_images/053_ub-proof-lilith-j_6a1f5e6e-594a-4e04-9115-b789fa459a6c.jpg",
             "tag": "",
             "quote": "Citation provisoire 1.",
             "name": "Prénom N.",
@@ -269,6 +270,7 @@
         "card_2": {
           "type": "card",
           "settings": {
+            "image_1": "shopify://shop_images/054_ub-proof-shola-o.jpg",
             "tag": "",
             "quote": "Citation provisoire 2.",
             "name": "Prénom N.",
@@ -278,6 +280,7 @@
         "card_3": {
           "type": "card",
           "settings": {
+            "image_1": "shopify://shop_images/055_ub-proof-carla-k.jpg",
             "tag": "",
             "quote": "Citation provisoire 3.",
             "name": "Prénom N.",
@@ -287,6 +290,7 @@
         "card_4": {
           "type": "card",
           "settings": {
+            "image_1": "shopify://shop_images/056_ub-proof-kaila-r.jpg",
             "tag": "",
             "quote": "Citation provisoire 4.",
             "name": "Prénom N.",
@@ -296,6 +300,8 @@
         "card_5": {
           "type": "card",
           "settings": {
+            "image_1": "shopify://shop_images/057_ub-proof-courtney-c-1f.jpg",
+            "image_2": "shopify://shop_images/058_ub-proof-courtney-c-2f.jpg",
             "tag": "",
             "quote": "Citation provisoire 5.",
             "name": "Prénom N.",
