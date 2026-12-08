@@ -1,6 +1,6 @@
 /*
  * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated (HB homepage).
+ * IMPORTANT: The contents of this file are auto-generated.
  *
  * This file may be updated by the Shopify admin theme editor
  * or related systems. Please exercise caution as any changes
@@ -15,23 +15,33 @@
         "title": "Watch the bounce",
         "title_accent": "stop.",
         "subtitle": "Same woman. Same jump. One band over her top.",
+        "title_size": 60,
+        "title_size_mobile": 37,
+        "video": "shopify://files/videos/ub-home-bounce-test.mp4",
         "tag_left": "Without the band",
         "tag_right": "With NoBounce",
+        "media_ratio": "87/72",
+        "media_radius": 18,
         "button_label": "Shop NoBounce",
-        "rating_text": "4.7/5 · 60-day fit guarantee"
+        "button_link": "",
+        "rating_text": "4.7/5 · 60-day fit guarantee",
+        "button_radius": 10,
+        "bg_color": "#111112",
+        "text_color": "#ffffff",
+        "muted_color": "#FFFFFF",
+        "accent_color": "#d1e357",
+        "accent_text_color": "#000000",
+        "button_bg": "#d1e357",
+        "button_text_color": "#17161a",
+        "star_color": "#f5b301",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "padding_top_mobile": 22,
+        "padding_bottom_mobile": 26
       }
     },
     "hb_wall_01": {
       "type": "hb-review-wall",
-      "settings": {
-        "quote": "Citation provisoire —",
-        "quote_highlight": "partie surlignée.",
-        "quote_author": "Prénom N. · détail",
-        "eyebrow": "Their words, not ours",
-        "title": "The run is",
-        "title_accent": "back.",
-        "rating_text": "4.7/5 from [X] customers"
-      },
       "blocks": {
         "review_1": {
           "type": "review",
@@ -95,22 +105,81 @@
         "review_4",
         "review_5",
         "review_6"
-      ]
+      ],
+      "settings": {
+        "quote": "“I hadn’t run outside in four years. Did three miles on Saturday and",
+        "quote_highlight": "didn’t think about my chest once.",
+        "quote_author": "Bonnie D. · 34G",
+        "eyebrow": "Their words, not ours",
+        "title": "The run is",
+        "title_accent": "back.",
+        "rating_text": "4.7/5 from 3,425 customers",
+        "button_label": "Read all reviews",
+        "button_link": "",
+        "bg_color": "#ffffff",
+        "quote_bg_color": "#f8f7f6",
+        "card_bg_color": "#ffffff",
+        "text_color": "#17161a",
+        "accent_color": "#d1e357",
+        "accent_text_color": "#17161a",
+        "eyebrow_color": "#f25f5c",
+        "star_color": "#f5b301"
+      }
+    },
+    "hb_steps_01": {
+      "type": "hb-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ub-home-step-1.webp",
+            "title": "Clasp it over your bra",
+            "text": "Hooks like a bra. Any bra, tank or tee."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ub-home-step-2.webp",
+            "title": "Top band holds",
+            "text": "It sits across the top of your bust and stretches to your cup."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/ub-home-step-3.webp",
+            "title": "Bottom band locks",
+            "text": "Anchored to your ribs, so nothing moves and nothing digs in."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "eyebrow": "The short version",
+        "title": "So what is it?",
+        "title_accent": "One band.",
+        "step_label": "Step",
+        "bg_color": "#ffffff",
+        "card_color": "#f8f7f6",
+        "text_color": "#17161a",
+        "muted_color": "#6b6b68",
+        "accent_color": "#d1e357",
+        "accent_text_color": "#17161a",
+        "eyebrow_color": "#f25f5c"
+      }
     },
     "hb_chart_01": {
       "type": "hb-bounce-chart",
-      "settings": {
-        "eyebrow": "The test",
-        "title_accent": "95%",
-        "title": "of the bounce, gone.",
-        "lead": "Texte provisoire : ce que comparent les barres.",
-        "fine_print": "Note provisoire : méthode du test."
-      },
       "blocks": {
         "bar_1": {
           "type": "bar",
           "settings": {
-            "label": "Brand A",
+            "label": "Enell",
             "value": 60,
             "highlight": false
           }
@@ -118,7 +187,7 @@
         "bar_2": {
           "type": "bar",
           "settings": {
-            "label": "Brand B",
+            "label": "Boobuddy",
             "value": 65,
             "highlight": false
           }
@@ -126,7 +195,7 @@
         "bar_3": {
           "type": "bar",
           "settings": {
-            "label": "Brand C",
+            "label": "Brooks",
             "value": 71,
             "highlight": false
           }
@@ -134,7 +203,7 @@
         "bar_4": {
           "type": "bar",
           "settings": {
-            "label": "Brand D",
+            "label": "Panache",
             "value": 75,
             "highlight": false
           }
@@ -142,7 +211,7 @@
         "bar_5": {
           "type": "bar",
           "settings": {
-            "label": "Brand E",
+            "label": "SheFit",
             "value": 82,
             "highlight": false
           }
@@ -150,7 +219,7 @@
         "bar_6": {
           "type": "bar",
           "settings": {
-            "label": "NoBounce",
+            "label": "NoBounceSwear",
             "value": 95,
             "highlight": true
           }
@@ -163,14 +232,28 @@
         "bar_4",
         "bar_5",
         "bar_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "The test",
+        "title_accent": "95%",
+        "title": "of the bounce, gone.",
+        "lead": "Vertical bounce stopped, against the five bras women try first.",
+        "fine_print": "Note provisoire : méthode du test.",
+        "unit": "%",
+        "chart_max": 122,
+        "chart_height": 260,
+        "chart_height_mobile": 190,
+        "bg_color": "#111112",
+        "text_color": "#ffffff",
+        "muted_color": "#a9a9a6",
+        "accent_color": "#d1e357",
+        "accent_text_color": "#17161a",
+        "bar_color": "#3a3a3c",
+        "eyebrow_color": "#d1e357"
+      }
     },
     "hb_offer_01": {
       "type": "hb-offer",
-      "settings": {
-        "eyebrow": "Christmas Sale",
-        "title": "Get your run back."
-      },
       "blocks": {
         "tier_1": {
           "type": "tier",
@@ -179,7 +262,9 @@
             "subtitle": "Description provisoire",
             "price": "$00",
             "price_note": "a band · $00",
-            "popular": true
+            "link": "",
+            "popular": true,
+            "badge": "Most popular"
           }
         },
         "tier_2": {
@@ -189,7 +274,9 @@
             "subtitle": "Description provisoire",
             "price": "$00",
             "price_note": "a band · $00",
-            "popular": false
+            "link": "",
+            "popular": false,
+            "badge": "Most popular"
           }
         },
         "tier_3": {
@@ -199,7 +286,9 @@
             "subtitle": "Description provisoire",
             "price": "$00",
             "price_note": "",
-            "popular": false
+            "link": "",
+            "popular": false,
+            "badge": "Most popular"
           }
         }
       },
@@ -207,95 +296,73 @@
         "tier_1",
         "tier_2",
         "tier_3"
-      ]
-    },
-    "hb_steps_01": {
-      "type": "hb-steps",
+      ],
       "settings": {
-        "eyebrow": "The short version",
-        "title": "So what is it?",
-        "title_accent": "One band.",
-        "step_label": "Step"
-      },
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_itw8c4itw8c4itw8.png",
-            "title": "Titre étape 1 (provisoire)",
-            "text": "Description étape 1 (provisoire)."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_69ukvd69ukvd69uk.jpg",
-            "title": "Titre étape 2 (provisoire)",
-            "text": "Description étape 2 (provisoire)."
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_7cse2j7cse2j7cse.jpg",
-            "title": "Titre étape 3 (provisoire)",
-            "text": "Description étape 3 (provisoire)."
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
-      ]
+        "eyebrow": "Christmas Sale",
+        "title": "Get your run back.",
+        "button_label": "Choose your size",
+        "button_link": "",
+        "note": "Wrong size? We swap it free · 60 days",
+        "button_radius": 10,
+        "bg_color": "#f8f7f6",
+        "text_color": "#17161a",
+        "accent_color": "#d1e357",
+        "tint_color": "#fbfdea",
+        "button_bg": "#17161a",
+        "button_text_color": "#ffffff",
+        "eyebrow_color": "#f25f5c"
+      }
     },
     "hb_guarantee_01": {
       "type": "hb-guarantee",
       "settings": {
         "title": "Sixty days to decide.",
         "text": "Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.",
-        "button_label": "Shop NoBounce"
+        "button_label": "Shop NoBounce",
+        "button_link": "",
+        "bg_color": "#f4f6f5",
+        "text_color": "#50514f",
+        "muted_color": "#5f605e",
+        "button_bg": "#50514f",
+        "button_text_color": "#f4f6f5"
       }
     },
     "hb_faq_01": {
       "type": "hb-faq",
-      "settings": {
-        "title": "Pre-Run Questions"
-      },
       "blocks": {
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "Question 1 (provisoire)",
-            "answer": "Réponse 1 (provisoire)."
+            "question": "Will this work with my bra?",
+            "answer": "Yes. NoBounceSwear is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control."
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "Question 2 (provisoire)",
-            "answer": "Réponse 2 (provisoire)."
+            "question": "How do I know what size to get?",
+            "answer": "Sizes are based on your underband, measured snugly right under the bust. That is the only number you need.\n\nThe top band runs stretchier than the bottom, so a single band size covers a wide span of cups — A through H across the size run. Check the chart for your underband, and if you are between sizes, size down."
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Question 3 (provisoire)",
-            "answer": "Réponse 3 (provisoire)."
+            "question": "How do you put it on?",
+            "answer": "Very Easy, Super Comfortable:\n\n1. Wear any bra or top you already own. Your favorite sports bra, crop top, tank — whatever you're comfortable in.\n\n2. Wrap the band over it. The band crosses your chest diagonally, locking each side independently for multi-directional hold.\n\n3. Move without thinking about it. Run, jump, burpee, box — your body moves, your chest doesn't."
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "Question 4 (provisoire)",
-            "answer": "Réponse 4 (provisoire)."
+            "question": "Can I exchange if it doesn't fit?",
+            "answer": "60 days. Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.\n\nWrong size is an easy exchange — tell us what you need instead and we'll swap it."
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "Question 5 (provisoire)",
-            "answer": "Réponse 5 (provisoire)."
+            "question": "Will it ride up mid-workout?",
+            "answer": "No. The hook-and-eye closure locks tension into the band — once it's set, it stays. The bottom band sits flush under the bust line and the top anchors high on the chest. Neither has anywhere to migrate."
           }
         }
       },
@@ -305,7 +372,14 @@
         "question_3",
         "question_4",
         "question_5"
-      ]
+      ],
+      "settings": {
+        "title": "Pre-Run Questions",
+        "bg_color": "#f9f9f9",
+        "card_color": "#fcfcfc",
+        "text_color": "#2e2a39",
+        "border_color": "#dedede"
+      }
     }
   },
   "order": [
