@@ -362,6 +362,7 @@
       "settings": {
         "title": "The pain stops. You don't.",
         "lede": "Texte d'introduction provisoire.",
+        "video": "shopify://files/videos/106_467ff6715d0b42be8d65e4013aad2d54.HD-1080p-7.2Mbps-101172915.mp4",
         "button_label": "Get started",
         "button_link": "",
         "bg_color": "#323031",
@@ -374,19 +375,27 @@
       "blocks": {
         "video_1": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/107_c10ede31fb0e417dab9d2bb222f79b0d.HD-1080p-4.8Mbps-97036890.mp4"
+          }
         },
         "video_2": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/108_6838a7f84a444f308d007f54ac26addb.HD-1080p-7.2Mbps-98390843.mp4"
+          }
         },
         "video_3": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/109_6b731aab144f4b89b962fc262bb1af25.HD-1080p-7.2Mbps-96152917.mp4"
+          }
         },
         "video_4": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/110_86fcc50f64f64013b3f2f82a55b96f6b.HD-1080p-7.2Mbps-98393323.mp4"
+          }
         }
       },
       "block_order": [
@@ -445,6 +454,7 @@
         "title_after": "didn't",
         "text": "Texte provisoire.",
         "text_bold": "Texte en gras provisoire.",
+        "image": "shopify://shop_images/exec-6c1d36c5-c8a5-415d-bf4b-4b101cc51d9c.webp",
         "bg_color": "#ffffff",
         "panel_color": "#faf6ea",
         "text_color": "#50514f",
@@ -456,15 +466,21 @@
       "blocks": {
         "slide_1": {
           "type": "slide",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/zeoob.com_fdsc9pjnts_photo.webp"
+          }
         },
         "slide_2": {
           "type": "slide",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-05-08_at_3.37.00_PM.webp"
+          }
         },
         "slide_3": {
           "type": "slide",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/zeoob.com_5czhf9eq3k_photo.webp"
+          }
         }
       },
       "block_order": [
@@ -598,19 +614,27 @@
       "blocks": {
         "video_1": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/115_2cb3508880e84734999a47779fa0a98f.HD-1080p-7.2Mbps-101176839.mp4"
+          }
         },
         "video_2": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/116_f949a0b2c10f4fbb85b2b5ef562e1fd9.HD-1080p-7.2Mbps-98392229.mp4"
+          }
         },
         "video_3": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/117_21708c5314da4042a31155f47c59d367.HD-1080p-7.2Mbps-98392235.mp4"
+          }
         },
         "video_4": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/118_eca4c8f7c28649a0959613e3cc472c8a.HD-1080p-7.2Mbps-98392116.mp4"
+          }
         }
       },
       "block_order": [
