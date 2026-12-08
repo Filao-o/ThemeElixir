@@ -120,21 +120,63 @@
           "type": "accordion",
           "settings": {
             "title": "What It Is",
-            "text": "Big boobs are painful when you try to move them.\n\nThis stops them moving. It isn't a sports bra. It's one band you wear over the bra you already own.\n\nOver the bra you own\n\nSports bra, everyday bra or a tank.\n\nHeld from above and below\n\nNothing crushing your ribs.\n\nOff your shoulders\n\nThe weight sits at your ribcage.\n\nAny workout\n\nRunning, HIIT, riding, the jumping bits."
+            "text": "",
+            "rich_title": "Big boobs are painful when you try to move them.",
+            "rich_intro": "This stops them moving. It isn't a sports bra. It's one band you wear over the bra you already own.",
+            "item_1_icon": "garment",
+            "item_1_title": "Over the bra you own",
+            "item_1_text": "Sports bra, everyday bra or a tank.",
+            "item_2_icon": "clamp",
+            "item_2_title": "Held from above and below",
+            "item_2_text": "Nothing crushing your ribs.",
+            "item_3_icon": "shoulder",
+            "item_3_title": "Off your shoulders",
+            "item_3_text": "The weight sits at your ribcage.",
+            "item_4_icon": "figure",
+            "item_4_title": "Any workout",
+            "item_4_text": "Running, HIIT, riding, the jumping bits."
           }
         },
         "acc_2": {
           "type": "accordion",
           "settings": {
             "title": "How It Works",
-            "text": "Two anchors, no squeeze.\n\nThe top band sits on your upper bust, the bottom band under it. Both close around your ribs.\n\n1. Your bra on\n\nAny bra or top you already wear.\n\n2. Band over it\n\nTop band on your upper bust, bottom band under it.\n\n3. Set the hooks\n\nTighter for impact, looser for the mat.\n\n4. Go\n\nRun, jump, box. Your chest stays put."
+            "text": "",
+            "rich_title": "Two anchors, no squeeze.",
+            "rich_intro": "The top band sits on your upper bust, the bottom band under it. Both close around your ribs.",
+            "item_1_icon": "bra",
+            "item_1_title": "1. Your bra on",
+            "item_1_text": "Any bra or top you already wear.",
+            "item_2_icon": "band",
+            "item_2_title": "2. Band over it",
+            "item_2_text": "Top band on your upper bust, bottom band under it.",
+            "item_3_icon": "hooks",
+            "item_3_title": "3. Set the hooks",
+            "item_3_text": "Tighter for impact, looser for the mat.",
+            "item_4_icon": "runner",
+            "item_4_title": "4. Go",
+            "item_4_text": "Run, jump, box. Your chest stays put."
           }
         },
         "acc_3": {
           "type": "accordion",
           "settings": {
             "title": "Shipping",
-            "text": "Free tracked shipping over $50.\n\nBelow that, standard shipping is $4.95.\n\nShips in 24 hours\n\nTracking link by email.\n\nUS\n\nArrives in 4 to 7 days.\n\nEverywhere else\n\nArrives in 7 to 11 days.\n\nFree size swap\n\nWrong size, or lose weight later? Your next size is on us."
+            "text": "",
+            "rich_title": "Free tracked shipping over $50.",
+            "rich_intro": "Below that, standard shipping is $4.95.",
+            "item_1_icon": "clock",
+            "item_1_title": "Ships in 24 hours",
+            "item_1_text": "Tracking link by email.",
+            "item_2_icon": "truck",
+            "item_2_title": "US",
+            "item_2_text": "Arrives in 4 to 7 days.",
+            "item_3_icon": "globe",
+            "item_3_title": "Everywhere else",
+            "item_3_text": "Arrives in 7 to 11 days.",
+            "item_4_icon": "swap",
+            "item_4_title": "Free size swap",
+            "item_4_text": "Wrong size, or lose weight later? Your next size is on us."
           }
         }
       },
@@ -665,7 +707,20 @@
           "type": "question",
           "settings": {
             "question": "How do you put it on?",
-            "answer": "1. Your bra on\n\nAny bra or top you already wear.\n\n2. Band over it\n\nTop band on your upper bust, bottom band under it.\n\n3. Set the hooks\n\nTighter for impact, looser for the mat.\n\n4. Go\n\nRun, jump, box. Your chest stays put."
+            "answer": "",
+            "rich_title": "Very easy, super comfortable.",
+            "item_1_icon": "bra",
+            "item_1_title": "1. Your bra on",
+            "item_1_text": "Any bra or top you already wear.",
+            "item_2_icon": "band",
+            "item_2_title": "2. Band over it",
+            "item_2_text": "Top band on your upper bust, bottom band under it.",
+            "item_3_icon": "hooks",
+            "item_3_title": "3. Set the hooks",
+            "item_3_text": "Tighter for impact, looser for the mat.",
+            "item_4_icon": "runner",
+            "item_4_title": "4. Go",
+            "item_4_text": "Run, jump, box. Your chest stays put."
           }
         },
         "q_3": {
@@ -686,7 +741,7 @@
           "type": "question",
           "settings": {
             "question": "Can I wear it while pregnant or breastfeeding?",
-            "answer": "Réponse 5 (provisoYes. Many customers wear Unbounced through pregnancy and nursing — it layers over a nursing bra without interfering with access, and the adjustable closure adapts as the body changes. Especially useful for nursing women returning to higher-impact movement.ire)."
+            "answer": "Yes. Many customers wear Unbounced through pregnancy and nursing — it layers over a nursing bra without interfering with access, and the adjustable closure adapts as the body changes. Especially useful for nursing women returning to higher-impact movement.ire)."
           }
         },
         "q_6": {
