@@ -1,38 +1,40 @@
 {%- liquid
   assign s = section.settings
   assign sid = section.id
+  assign title_c = s.title_color | default: s.text_color
 -%}
 {% render 'hb-fonts' %}
 <style>
-  .hb-fg-{{ sid }} {
+  /*hbfont*/ .hb-fg-{{ sid }}.hb-fg-{{ sid }} * { font-family: inherit !important; }
+  .hb-fg-{{ sid }} { --title: {{ title_c }}; font-family: "DM Sans", sans-serif; font-weight: 400;
     --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --accent: {{ s.accent_color }}; --line: #e4e8e6;
     background: var(--bg); color: var(--fg); padding: 40px 16px 44px; font-family: "DM Sans", sans-serif; overflow-anchor: none;
   }
-  .hb-fg-{{ sid }} *, .hb-fg-{{ sid }} *::before, .hb-fg-{{ sid }} *::after { box-sizing: border-box; }
-  .hb-fg-{{ sid }} .hb-wrap { max-width: 720px; margin: 0 auto; }
-  .hb-fg-{{ sid }} h2 { margin: 0 0 22px; text-align: center; font: 600 28px/1.15 Poppins, sans-serif; letter-spacing: -.01em; color: var(--fg); text-transform: none; }
-  .hb-fg-{{ sid }} h2 mark { background: var(--accent); color: var(--fg); padding: 0 6px; border-radius: 2px; font-weight: 700; }
-  .hb-fg-{{ sid }} .hb-item { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin: 0 0 10px; transition: border-color .2s ease, box-shadow .2s ease; }
-  .hb-fg-{{ sid }} .hb-item:last-child { margin-bottom: 0; }
-  .hb-fg-{{ sid }} .hb-item[open] { border-color: var(--fg); box-shadow: 0 0 0 .5px var(--fg), 0 8px 22px rgba(23,22,26,.07); }
-  .hb-fg-{{ sid }} summary { display: grid; grid-template-columns: 1fr 30px; align-items: center; gap: 12px; min-height: 62px; padding: 14px 14px 14px 18px; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .hb-fg-{{ sid }} summary::-webkit-details-marker { display: none; }
-  .hb-fg-{{ sid }} .hb-qt { display: block; font: 600 15.5px/1.3 Poppins, sans-serif; letter-spacing: 0; color: var(--fg); }
-  .hb-fg-{{ sid }} .hb-tg { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); color: var(--fg); transition: background-color .2s ease; }
-  .hb-fg-{{ sid }} .hb-tg svg { display: block; width: 16px; height: 16px; }
-  .hb-fg-{{ sid }} .hb-tg .hb-v { transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
-  .hb-fg-{{ sid }} .hb-item[open] .hb-tg { background: var(--accent); }
-  .hb-fg-{{ sid }} .hb-item[open] .hb-tg .hb-v { transform: scaleY(0); }
-  .hb-fg-{{ sid }} .hb-a { padding: 0 18px 18px; font: 400 15px/1.6 "DM Sans", sans-serif; color: #50514f; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} *, .hb-fg-{{ sid }}.hb-fg-{{ sid }} *::before, .hb-fg-{{ sid }}.hb-fg-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-wrap { max-width: 720px; margin: 0 auto; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} h2 { margin: 0 0 22px; text-align: center; font: 600 28px/1.15 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: -.01em; color: var(--title); text-transform: none; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} h2 mark { background: var(--accent); color: var(--fg); padding: 0 6px; border-radius: 2px; font-weight: 700; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-item { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin: 0 0 10px; transition: border-color .2s ease, box-shadow .2s ease; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-item:last-child { margin-bottom: 0; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-item[open] { border-color: var(--fg); box-shadow: 0 0 0 .5px var(--fg), 0 8px 22px rgba(23,22,26,.07); }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} summary { display: grid; grid-template-columns: 1fr 30px; align-items: center; gap: 12px; min-height: 62px; padding: 14px 14px 14px 18px; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} summary::-webkit-details-marker { display: none; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-qt { display: block; font: 600 15.5px/1.3 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: 0; color: var(--fg); }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-tg { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); color: var(--fg); transition: background-color .2s ease; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-tg svg { display: block; width: 16px; height: 16px; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-tg .hb-v { transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-item[open] .hb-tg { background: var(--accent); }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-item[open] .hb-tg .hb-v { transform: scaleY(0); }
+  .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-a { padding: 0 18px 18px; font: 400 15px/1.6 "DM Sans", sans-serif; font-family: "DM Sans", sans-serif !important; color: #50514f; }
   @media (min-width: 750px) {
     .hb-fg-{{ sid }} { padding: 64px 24px 72px; }
-    .hb-fg-{{ sid }} .hb-wrap { max-width: 1080px; }
-    .hb-fg-{{ sid }} .hb-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; align-items: start; }
-    .hb-fg-{{ sid }} .hb-item { margin: 0; }
-    .hb-fg-{{ sid }} h2 { font-size: 34px; margin-bottom: 28px; }
-    .hb-fg-{{ sid }} summary { padding: 16px 18px 16px 22px; }
-    .hb-fg-{{ sid }} .hb-qt { font-size: 16.5px; }
-    .hb-fg-{{ sid }} .hb-a { padding: 0 22px 22px; }
+    .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-wrap { max-width: 1080px; }
+    .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; align-items: start; }
+    .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-item { margin: 0; }
+    .hb-fg-{{ sid }}.hb-fg-{{ sid }} h2 { font-size: 34px; margin-bottom: 28px;  color: var(--title);}
+    .hb-fg-{{ sid }}.hb-fg-{{ sid }} summary { padding: 16px 18px 16px 22px; }
+    .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-qt { font-size: 16.5px; }
+    .hb-fg-{{ sid }}.hb-fg-{{ sid }} .hb-a { padding: 0 22px 22px; }
   }
 </style>
 
@@ -43,7 +45,7 @@
       {%- for block in section.blocks -%}
         <details class="hb-item" {{ block.shopify_attributes }}>
           <summary><span class="hb-qt">{{ block.settings.question | escape }}</span><span class="hb-tg" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10"/><path class="hb-v" d="M8 3v10"/></svg></span></summary>
-          <div class="hb-a">{{ block.settings.answer | escape | newline_to_br }}</div>
+          <div class="hb-a">{% if block.settings.answer != blank %}{{ block.settings.answer | escape | newline_to_br }}{% endif %}{% render 'hb-rich', st: block.settings %}</div>
         </details>
       {%- endfor -%}
     </div>
@@ -58,6 +60,7 @@
     { "type": "text", "id": "title_accent", "label": "Highlighted word", "default": "Questions" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#f4f6f5" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#17161a" },
+    { "type": "color", "id": "title_color", "label": "Title color (empty = text color)" },
     { "type": "color", "id": "accent_color", "label": "Accent (highlight, open icon)", "default": "#d1e357" }
   ],
   "blocks": [
@@ -66,7 +69,22 @@
       "name": "Question",
       "settings": [
         { "type": "text", "id": "question", "label": "Question", "default": "Question" },
-        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Answer." }
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Answer." },
+        { "type": "header", "content": "Rich answer (optional)" },
+        { "type": "text", "id": "rich_title", "label": "Rich answer: bold title" },
+        { "type": "textarea", "id": "rich_intro", "label": "Rich answer: intro text" },
+        { "type": "select", "id": "item_1_icon", "label": "Item 1: icon", "default": "check", "options": [{ "value": "check", "label": "Check" }, { "value": "garment", "label": "Top" }, { "value": "clamp", "label": "Held above and below" }, { "value": "shoulder", "label": "Off the shoulder" }, { "value": "figure", "label": "Person" }, { "value": "bra", "label": "Bra" }, { "value": "band", "label": "Band" }, { "value": "hooks", "label": "Hooks" }, { "value": "runner", "label": "Runner" }, { "value": "clock", "label": "Clock" }, { "value": "truck", "label": "Truck" }, { "value": "globe", "label": "Globe" }, { "value": "swap", "label": "Swap arrows" }, { "value": "none", "label": "No icon" }] },
+        { "type": "text", "id": "item_1_title", "label": "Item 1: title" },
+        { "type": "textarea", "id": "item_1_text", "label": "Item 1: text" },
+        { "type": "select", "id": "item_2_icon", "label": "Item 2: icon", "default": "check", "options": [{ "value": "check", "label": "Check" }, { "value": "garment", "label": "Top" }, { "value": "clamp", "label": "Held above and below" }, { "value": "shoulder", "label": "Off the shoulder" }, { "value": "figure", "label": "Person" }, { "value": "bra", "label": "Bra" }, { "value": "band", "label": "Band" }, { "value": "hooks", "label": "Hooks" }, { "value": "runner", "label": "Runner" }, { "value": "clock", "label": "Clock" }, { "value": "truck", "label": "Truck" }, { "value": "globe", "label": "Globe" }, { "value": "swap", "label": "Swap arrows" }, { "value": "none", "label": "No icon" }] },
+        { "type": "text", "id": "item_2_title", "label": "Item 2: title" },
+        { "type": "textarea", "id": "item_2_text", "label": "Item 2: text" },
+        { "type": "select", "id": "item_3_icon", "label": "Item 3: icon", "default": "check", "options": [{ "value": "check", "label": "Check" }, { "value": "garment", "label": "Top" }, { "value": "clamp", "label": "Held above and below" }, { "value": "shoulder", "label": "Off the shoulder" }, { "value": "figure", "label": "Person" }, { "value": "bra", "label": "Bra" }, { "value": "band", "label": "Band" }, { "value": "hooks", "label": "Hooks" }, { "value": "runner", "label": "Runner" }, { "value": "clock", "label": "Clock" }, { "value": "truck", "label": "Truck" }, { "value": "globe", "label": "Globe" }, { "value": "swap", "label": "Swap arrows" }, { "value": "none", "label": "No icon" }] },
+        { "type": "text", "id": "item_3_title", "label": "Item 3: title" },
+        { "type": "textarea", "id": "item_3_text", "label": "Item 3: text" },
+        { "type": "select", "id": "item_4_icon", "label": "Item 4: icon", "default": "check", "options": [{ "value": "check", "label": "Check" }, { "value": "garment", "label": "Top" }, { "value": "clamp", "label": "Held above and below" }, { "value": "shoulder", "label": "Off the shoulder" }, { "value": "figure", "label": "Person" }, { "value": "bra", "label": "Bra" }, { "value": "band", "label": "Band" }, { "value": "hooks", "label": "Hooks" }, { "value": "runner", "label": "Runner" }, { "value": "clock", "label": "Clock" }, { "value": "truck", "label": "Truck" }, { "value": "globe", "label": "Globe" }, { "value": "swap", "label": "Swap arrows" }, { "value": "none", "label": "No icon" }] },
+        { "type": "text", "id": "item_4_title", "label": "Item 4: title" },
+        { "type": "textarea", "id": "item_4_text", "label": "Item 4: text" }
       ]
     }
   ],

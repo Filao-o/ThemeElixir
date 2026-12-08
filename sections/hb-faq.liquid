@@ -1,27 +1,29 @@
 {%- liquid
   assign s = section.settings
   assign sid = section.id
+  assign title_c = s.title_color | default: s.text_color
 -%}
 {% render 'hb-fonts' %}
 <style>
-  .hb-faq-{{ sid }} {
+  /*hbfont*/ .hb-faq-{{ sid }}.hb-faq-{{ sid }} * { font-family: inherit !important; }
+  .hb-faq-{{ sid }} { --title: {{ title_c }}; font-family: "DM Sans", sans-serif; font-weight: 400;
     --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --line: {{ s.border_color }}; --card: {{ s.card_color }};
     background: var(--bg); color: var(--fg); padding: 27px 0; font-family: "DM Sans", sans-serif;
   }
-  .hb-faq-{{ sid }} *, .hb-faq-{{ sid }} *::before, .hb-faq-{{ sid }} *::after { box-sizing: border-box; }
-  .hb-faq-{{ sid }} .hb-in { max-width: 734px; margin: 0 auto; padding: 0 20px; }
-  .hb-faq-{{ sid }} h2 { margin: 0 0 20px; text-align: center; font-family: Poppins, sans-serif; font-weight: 400; font-size: 26px; line-height: 32px; letter-spacing: .52px; color: var(--fg); text-transform: none; }
-  .hb-faq-{{ sid }} details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
-  .hb-faq-{{ sid }} summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11.5px 16px; font-family: Poppins, sans-serif; font-size: 15px; line-height: 20px; letter-spacing: .9px; color: var(--fg); }
-  .hb-faq-{{ sid }} summary::-webkit-details-marker { display: none; }
-  .hb-faq-{{ sid }} summary::after { content: ""; flex: none; width: 9px; height: 9px; opacity: .7; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; }
-  .hb-faq-{{ sid }} details[open] summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
-  .hb-faq-{{ sid }} .hb-a { padding: 0 16px 16px; font-family: "DM Sans", sans-serif; font-size: 15px; line-height: 27px; color: var(--fg); opacity: .9; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} *, .hb-faq-{{ sid }}.hb-faq-{{ sid }} *::before, .hb-faq-{{ sid }}.hb-faq-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} .hb-in { max-width: 734px; margin: 0 auto; padding: 0 20px; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} h2 { margin: 0 0 20px; text-align: center; font-family: Poppins, sans-serif; font-family: Poppins, sans-serif !important; font-weight: 400; font-size: 26px; line-height: 32px; letter-spacing: .52px; color: var(--title); text-transform: none; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11.5px 16px; font-family: Poppins, sans-serif; font-family: Poppins, sans-serif !important; font-size: 14.3px; line-height: 17.6px; letter-spacing: .52px; color: var(--fg); }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} summary::-webkit-details-marker { display: none; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} summary::after { content: ""; flex: none; width: 9px; height: 9px; opacity: .7; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} details[open] summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
+  .hb-faq-{{ sid }}.hb-faq-{{ sid }} .hb-a { padding: 0 16px 16px; font-family: "DM Sans", sans-serif; font-size: 15px; letter-spacing: .9px; line-height: 27px; color: var(--fg); opacity: .9; }
   @media (min-width: 750px) {
     .hb-faq-{{ sid }} { padding: 36px 0; }
-    .hb-faq-{{ sid }} h2 { font-size: 31.2px; line-height: 38.4px; margin-bottom: 30px; }
-    .hb-faq-{{ sid }} summary { font-size: 16px; letter-spacing: .96px; }
-    .hb-faq-{{ sid }} .hb-a { font-size: 16px; line-height: 28.8px; }
+    .hb-faq-{{ sid }}.hb-faq-{{ sid }} h2 { font-size: 31.2px; line-height: 38.4px; margin-bottom: 30px;  color: var(--title);}
+    .hb-faq-{{ sid }}.hb-faq-{{ sid }} summary { font-size: 14.3px; letter-spacing: .52px; }
+    .hb-faq-{{ sid }}.hb-faq-{{ sid }} .hb-a { font-size: 16px; line-height: 28.8px; letter-spacing: .96px; }
   }
 </style>
 
@@ -46,6 +48,7 @@
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#f9f9f9" },
     { "type": "color", "id": "card_color", "label": "Question background", "default": "#fcfcfc" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#2e2a39" },
+    { "type": "color", "id": "title_color", "label": "Title color (empty = text color)" },
     { "type": "color", "id": "border_color", "label": "Border", "default": "#dedede" }
   ],
   "blocks": [

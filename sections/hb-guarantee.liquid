@@ -1,6 +1,7 @@
 {%- liquid
   assign s = section.settings
   assign sid = section.id
+  assign title_c = s.title_color | default: s.text_color
   assign btn_link = s.button_link
   if btn_link == blank
     assign btn_link = routes.all_products_collection_url
@@ -8,19 +9,20 @@
 -%}
 {% render 'hb-fonts' %}
 <style>
-  .hb-guar-{{ sid }} {
+  /*hbfont*/ .hb-guar-{{ sid }}.hb-guar-{{ sid }} * { font-family: inherit !important; }
+  .hb-guar-{{ sid }} { --title: {{ title_c }}; font-family: "DM Sans", sans-serif; font-weight: 400;
     --bg: {{ s.bg_color }}; --fg: {{ s.text_color }}; --muted: {{ s.muted_color }};
     --btn-bg: {{ s.button_bg }}; --btn-fg: {{ s.button_text_color }};
     background: var(--bg); color: var(--fg); padding: 36px 15px 40px; text-align: center;
   }
-  .hb-guar-{{ sid }} *, .hb-guar-{{ sid }} *::before, .hb-guar-{{ sid }} *::after { box-sizing: border-box; }
-  .hb-guar-{{ sid }} .hb-in { max-width: 1400px; margin: 0 auto; }
-  .hb-guar-{{ sid }} h2 { margin: 0 0 15px; font-family: Poppins, sans-serif; font-weight: 400; font-size: 29.25px; line-height: 36px; letter-spacing: .52px; color: var(--fg); text-transform: none; }
-  .hb-guar-{{ sid }} p { margin: 0 auto; max-width: 760px; font-family: "DM Sans", sans-serif; font-size: 14px; line-height: 1.7; letter-spacing: .6px; color: var(--muted); }
-  .hb-guar-{{ sid }} .hb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 49px; min-width: 124px; margin-top: 20px; padding: 0 30px; border-radius: 8px; background: var(--btn-bg); color: var(--btn-fg); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .8px; text-transform: none; text-decoration: none; }
+  .hb-guar-{{ sid }}.hb-guar-{{ sid }} *, .hb-guar-{{ sid }}.hb-guar-{{ sid }} *::before, .hb-guar-{{ sid }}.hb-guar-{{ sid }} *::after { box-sizing: border-box; }
+  .hb-guar-{{ sid }}.hb-guar-{{ sid }} .hb-in { max-width: 1400px; margin: 0 auto; }
+  .hb-guar-{{ sid }}.hb-guar-{{ sid }} h2 { margin: 0 0 15px; font-family: Poppins, sans-serif; font-family: Poppins, sans-serif !important; font-weight: 400; font-size: 29.25px; line-height: 36px; letter-spacing: .52px; color: var(--title); text-transform: none; }
+  .hb-guar-{{ sid }}.hb-guar-{{ sid }} p { margin: 0 auto; max-width: 760px; font-family: "DM Sans", sans-serif; font-size: 14px; line-height: 1.7; letter-spacing: .9px; color: var(--muted); }
+  .hb-guar-{{ sid }}.hb-guar-{{ sid }} .hb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 49px; min-width: 124px; margin-top: 20px; padding: 0 30px; border-radius: 8px; background: var(--btn-bg); color: var(--btn-fg); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .8px; text-transform: none; text-decoration: none; }
   @media (min-width: 750px) {
     .hb-guar-{{ sid }} { padding: 48px 50px 54px; }
-    .hb-guar-{{ sid }} h2 { font-size: 39px; line-height: 48px; }
+    .hb-guar-{{ sid }}.hb-guar-{{ sid }} h2 { font-size: 39px; line-height: 48px;  color: var(--title);}
   }
 </style>
 
@@ -43,6 +45,7 @@
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#f4f6f5" },
     { "type": "color", "id": "text_color", "label": "Title", "default": "#50514f" },
+    { "type": "color", "id": "title_color", "label": "Title color (empty = text color)" },
     { "type": "color", "id": "muted_color", "label": "Text", "default": "#5f605e" },
     { "type": "color", "id": "button_bg", "label": "Button background", "default": "#50514f" },
     { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#f4f6f5" }
