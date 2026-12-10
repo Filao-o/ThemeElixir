@@ -181,6 +181,22 @@
             "item_4_title": "Free size swap",
             "item_4_text": "Wrong size, or lose weight later? Your next size is on us."
           }
+        },
+        "vid_4": {
+          "type": "video",
+          "settings": {}
+        },
+        "vid_5": {
+          "type": "video",
+          "settings": {}
+        },
+        "vid_6": {
+          "type": "video",
+          "settings": {}
+        },
+        "vid_7": {
+          "type": "video",
+          "settings": {}
         }
       },
       "block_order": [
@@ -194,6 +210,10 @@
         "vid_1",
         "vid_2",
         "vid_3",
+        "vid_4",
+        "vid_5",
+        "vid_6",
+        "vid_7",
         "acc_1",
         "acc_2",
         "acc_3"
@@ -203,7 +223,7 @@
         "promo_badge": "-00%",
         "promo_bg": "#c8221c",
         "rating_text": "4.7/5 by 2.6K+ Active Women",
-        "title_prefix": "Unbounced.",
+        "title_prefix": "NoBounce.",
         "rotating_words": "Run, Workout, Pilates, Yoga, Lift, Ride, HIIT, HYROX, Live, & More",
         "title_suffix": "Without Bounce.",
         "size_option_index": 1,
@@ -251,11 +271,12 @@
         "gc_title": "Try It Risk-Free for",
         "gc_title_accent": "60 Days",
         "gc_text": "Run in it for two full months. Wrong size? Free exchange. Doesn't hold? Send it back for a refund.",
-        "title_color": "",
+        "title_color": "#17161a",
         "bg_color": "#ffffff",
         "accent_color": "#d1e357",
         "button_bg": "#1f201e",
-        "button_text_color": "#ffffff"
+        "button_text_color": "#ffffff",
+        "title_word_color": "#17161a"
       }
     },
     "sticky_add_to_cart_NJqgUd": {
