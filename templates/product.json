@@ -101,19 +101,22 @@
         "vid_1": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/2f8facbee4164b04ba6bd2a2e95e006a.HD-1080p-4.8Mbps-101177128 (1).mp4"
+            "video": "shopify://files/videos/2f8facbee4164b04ba6bd2a2e95e006a.HD-1080p-4.8Mbps-101177128 (1).mp4",
+            "poster": "shopify://shop_images/1210-Couverture.jpg"
           }
         },
         "vid_2": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/d43490ef42564df3938912698c079518.HD-1080p-7.2Mbps-97156570.mp4"
+            "video": "shopify://files/videos/d43490ef42564df3938912698c079518.HD-1080p-7.2Mbps-97156570.mp4",
+            "poster": "shopify://shop_images/1210_1_-Couverture.jpg"
           }
         },
         "vid_3": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/831af883edc04f5280ab10ab6adad913.HD-1080p-7.2Mbps-97036804.mp4"
+            "video": "shopify://files/videos/831af883edc04f5280ab10ab6adad913.HD-1080p-7.2Mbps-97036804.mp4",
+            "poster": "shopify://shop_images/1210_2_-Couverture.jpg"
           }
         },
         "acc_1": {
@@ -247,6 +250,7 @@
         "gc_title": "Try It Risk-Free for",
         "gc_title_accent": "60 Days",
         "gc_text": "Run in it for two full months. Wrong size? Free exchange. Doesn't hold? Send it back for a refund.",
+        "title_color": "",
         "bg_color": "#ffffff",
         "accent_color": "#d1e357",
         "button_bg": "#1f201e",
@@ -364,6 +368,7 @@
         "subtitle": "",
         "bg_color": "#ffffff",
         "text_color": "#17161a",
+        "title_color": "",
         "accent_color": "#d1e357",
         "border_color": "#17161a"
       }
@@ -407,6 +412,7 @@
         "video": "shopify://files/videos/106_467ff6715d0b42be8d65e4013aad2d54.HD-1080p-7.2Mbps-101172915.mp4",
         "button_label": "Get started",
         "button_link": "",
+        "title_color": "",
         "bg_color": "#323031",
         "accent_color": "#d1e357",
         "accent_text_color": "#17161a"
@@ -451,6 +457,7 @@
         "title_accent": "real runs",
         "bg_color": "#ffffff",
         "text_color": "#323031",
+        "title_color": "",
         "accent_color": "#d1e357"
       }
     },
@@ -500,6 +507,7 @@
         "bg_color": "#ffffff",
         "panel_color": "#faf6ea",
         "text_color": "#50514f",
+        "title_color": "",
         "accent_color": "#d1e357"
       }
     },
@@ -535,7 +543,8 @@
         "title_accent": "Again",
         "image_radius": 0,
         "bg_color": "#ffffff",
-        "text_color": "#50514f"
+        "text_color": "#50514f",
+        "title_color": ""
       }
     },
     "hb_compare_01": {
@@ -647,6 +656,7 @@
         "button_link": "",
         "bg_color": "#ffffff",
         "text_color": "#082a1e",
+        "title_color": "",
         "accent_color": "#d1e357",
         "highlight_color": "#323031"
       }
@@ -690,6 +700,7 @@
         "title_accent": "they say",
         "bg_color": "#ffffff",
         "text_color": "#323031",
+        "title_color": "",
         "accent_color": "#d1e357"
       }
     },
@@ -700,7 +711,21 @@
           "type": "question",
           "settings": {
             "question": "Returns & Exchanges?",
-            "answer": "Wear it. Run in it. Sweat in it. If it doesn't hold the way we said it would we will refund you no questions asked! Wrong size, we will make it right."
+            "answer": "Wear it. Run in it. Sweat in it. If it doesn't hold the way we said it would we will refund you no questions asked! Wrong size, we will make it right.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_2": {
@@ -709,6 +734,7 @@
             "question": "How do you put it on?",
             "answer": "",
             "rich_title": "Very easy, super comfortable.",
+            "rich_intro": "",
             "item_1_icon": "bra",
             "item_1_title": "1. Your bra on",
             "item_1_text": "Any bra or top you already wear.",
@@ -727,56 +753,168 @@
           "type": "question",
           "settings": {
             "question": "Can I exchange if it doesn't fit?",
-            "answer": "60 days. Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.\n\nWrong size? Swap it free. Pick your new size on our Free Size Swap page within 60 days and we'll send it completely free. Keep the one you have. Nothing to send back.\n\nLose weight later? Your next size down is on us, up to 6 months after you order."
+            "answer": "60 days. Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.\n\nWrong size? Swap it free. Pick your new size on our Free Size Swap page within 60 days and we'll send it completely free. Keep the one you have. Nothing to send back.\n\nLose weight later? Your next size down is on us, up to 6 months after you order.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Does it help prevent sagging?",
-            "answer": "Repeated high-impact bounce stretches the Cooper's ligaments — the connective tissue that holds breast shape — and that stretching is what most women experience as sagging over time.\n\nBy locking down bounce in every direction, Unbounced reduces the strain those ligaments take during workouts, helping protect long-term shape and structure."
+            "answer": "Repeated high-impact bounce stretches the Cooper's ligaments — the connective tissue that holds breast shape — and that stretching is what most women experience as sagging over time.\n\nBy locking down bounce in every direction, Unbounced reduces the strain those ligaments take during workouts, helping protect long-term shape and structure.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "Can I wear it while pregnant or breastfeeding?",
-            "answer": "Yes. Many customers wear Unbounced through pregnancy and nursing — it layers over a nursing bra without interfering with access, and the adjustable closure adapts as the body changes. Especially useful for nursing women returning to higher-impact movement.ire)."
+            "answer": "Yes. Many customers wear Unbounced through pregnancy and nursing — it layers over a nursing bra without interfering with access, and the adjustable closure adapts as the body changes. Especially useful for nursing women returning to higher-impact movement.ire).",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "Will this work with my bra?",
-            "answer": "Yes. Unbounced is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control."
+            "answer": "Yes. Unbounced is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "How do I know what size to get?",
-            "answer": "Sizes are based on your underband, measured snugly right under the bust. That is the only number you need.\n\nThe top band runs stretchier than the bottom, so a single band size covers a wide span of cups — A through H across the size run. Check the chart for your underband, and if you are between sizes, size down."
+            "answer": "Sizes are based on your underband, measured snugly right under the bust. That is the only number you need.\n\nThe top band runs stretchier than the bottom, so a single band size covers a wide span of cups — A through H across the size run. Check the chart for your underband, and if you are between sizes, size down.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "Will it ride up mid-workout?",
-            "answer": "No. The hook-and-eye closure locks tension into the band — once it's set, it stays. The bottom band sits flush under the bust line and the top anchors high on the chest. Neither has anywhere to migrate."
+            "answer": "No. The hook-and-eye closure locks tension into the band — once it's set, it stays. The bottom band sits flush under the bust line and the top anchors high on the chest. Neither has anywhere to migrate.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_9": {
           "type": "question",
           "settings": {
             "question": "Does it work for yoga and low-impact too?",
-            "answer": "Yes. The adjustable closure lets you dial down the tension for stretching, flow, and floor work. Same hold, less compression."
+            "answer": "Yes. The adjustable closure lets you dial down the tension for stretching, flow, and floor work. Same hold, less compression.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_10": {
           "type": "question",
           "settings": {
             "question": "How do I wash it?",
-            "answer": "Machine washable. Hang dry to preserve the elastic — skip the dryer."
+            "answer": "Machine washable. Hang dry to preserve the elastic — skip the dryer.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         }
       },
@@ -797,6 +935,7 @@
         "title_accent": "Questions",
         "bg_color": "#f4f6f5",
         "text_color": "#17161a",
+        "title_color": "",
         "accent_color": "#d1e357"
       }
     },
