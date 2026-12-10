@@ -23,7 +23,7 @@
   .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-in { max-width: 1100px; margin: 0 auto; }
   .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-hf { font-family: Poppins, sans-serif; font-family: Poppins, sans-serif !important; }
   .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-eyebrow { font-weight: 700; font-size: 11.5px; line-height: 1.3; letter-spacing: 1.4px; text-transform: uppercase; color: var(--eyebrow); margin: 0 0 8px; }
-  .hb-chart-{{ sid }}.hb-chart-{{ sid }} h2 { margin: 0; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.2px; color: var(--title); text-transform: none; }
+  .hb-chart-{{ sid }}.hb-chart-{{ sid }} h2 { margin: 0; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.2px; color: var(--title) !important; text-transform: none; }
   .hb-chart-{{ sid }}.hb-chart-{{ sid }} h2 em { font-style: italic; font-weight: 700; background: var(--accent); color: var(--ink); padding: 0 6px; border-radius: 4px; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-lead { color: var(--muted); margin-top: 8px; }
   .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; align-items: end; height: {{ s.chart_height_mobile }}px; margin-top: 22px; }
@@ -38,7 +38,7 @@
   @media (min-width: 750px) {
     .hb-chart-{{ sid }} { padding: 56px 32px; }
     .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-in { max-width: 760px; }
-    .hb-chart-{{ sid }}.hb-chart-{{ sid }} h2 { font-size: 38px;  color: var(--title);}
+    .hb-chart-{{ sid }}.hb-chart-{{ sid }} h2 { font-size: 38px;  color: var(--title) !important;}
     .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-bars { height: {{ s.chart_height }}px; gap: 16px; }
     .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-labels { gap: 16px; font-size: 13px; }
     .hb-chart-{{ sid }}.hb-chart-{{ sid }} .hb-bar b { font-size: 18px; }

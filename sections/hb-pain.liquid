@@ -24,7 +24,7 @@
   .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-media > img, .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-media > video, .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-media > svg { grid-area: 1 / 1; width: 100%; height: 100%; display: block; z-index: 0; object-fit: cover; object-position: 50% 65%; }
   .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-media::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 60%; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0)); pointer-events: none; }
   .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-over { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: 20px; }
-  .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-h { margin: 0; color: var(--title); font: 800 36px/1.14 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: -.03em; text-wrap: balance; text-transform: none; }
+  .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-h { margin: 0; color: var(--title) !important; font: 800 36px/1.14 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: -.03em; text-wrap: balance; text-transform: none; }
   .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-play { position: absolute; z-index: 3; width: 68px; height: 68px; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 6px 26px rgba(0,0,0,.34); transition: transform .15s ease; }
   .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-play:hover { transform: scale(1.06); }
   .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-play svg { width: 42%; height: 42%; margin-left: 8%; display: block; fill: currentColor; }
@@ -42,7 +42,7 @@
   @media (min-width: 750px) {
     .hb-pain-{{ sid }} { padding: 56px 24px; }
     .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-wrap { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: 44px; align-items: center; }
-    .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-h { font-size: 34px; line-height: 1.05;  color: var(--title);}
+    .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-h { font-size: 34px; line-height: 1.05;  color: var(--title) !important;}
     .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-media { max-height: none; }
     .hb-pain-{{ sid }}.hb-pain-{{ sid }} .hb-cta { display: inline-block; width: auto; }
   }
