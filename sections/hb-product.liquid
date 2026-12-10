@@ -2,7 +2,19 @@
 {%- liquid
   assign s = section.settings
   assign sid = section.id
-  assign title_c = s.title_color | default: '#50514f'
+  assign title_c = '#17161a'
+  if s.title_color != blank and s.title_color.alpha > 0
+    assign title_c = s.title_color
+  endif
+  assign word_c = '#17161a'
+  if s.title_word_color != blank and s.title_word_color.alpha > 0
+    assign word_c = s.title_word_color
+  endif
+  assign hl_c = '#d1e357'
+  if s.title_highlight_color != blank and s.title_highlight_color.alpha > 0
+    assign hl_c = s.title_highlight_color
+  endif
+  assign hl_h = s.title_highlight_height | default: 32
   assign sidx = s.size_option_index | minus: 1
   assign size_opt = product.options_with_values[sidx]
   assign offers = section.blocks | where: 'type', 'offer'
@@ -16,7 +28,7 @@
 {% render 'hb-fonts' %}
 <style>
   /*hbfont*/ .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-fb, .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-fb * { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important; } .hb-p-{{ sid }}.hb-p-{{ sid }} * { font-family: inherit !important; }
-  .hb-p-{{ sid }} { --title: {{ title_c }}; font-family: "DM Sans", sans-serif; font-weight: 400; letter-spacing: .9px;
+  .hb-p-{{ sid }} { --title: {{ title_c }}; --wordc: {{ word_c }}; --hl: {{ hl_c }}; --hlh: {{ hl_h }}%; font-family: "DM Sans", sans-serif; font-weight: 400; letter-spacing: .9px;
     --ink: #17161a; --lime: {{ s.accent_color }}; --coral: #f25f5c; --mute: #50514f; --line: #e4e8e6; --soft: #f4f6f5;
     color: var(--ink); background: {{ s.bg_color }}; font-family: "DM Sans", sans-serif; font-size: 15px; line-height: 1.45; padding: 0 15px 24px;
   }
@@ -52,8 +64,8 @@
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-faces img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -7px; background: #ddd; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-faces img:first-child { margin-left: 0; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} h1 { margin: 10px 0 0; font: 400 30px/1.25 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: .5px; color: var(--title); text-transform: none; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot { display: inline-grid; overflow: hidden; vertical-align: bottom; transition: width .42s cubic-bezier(.2,.8,.2,1); color: var(--ink); }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot__w { grid-area: 1 / 1; justify-self: start; white-space: nowrap; font-weight: 800; opacity: 0; transform: translateY(115%); background-image: linear-gradient(to top, var(--lime) 32%, transparent 32%); padding: 0 4px; margin: 0 -4px; transition: transform .5s cubic-bezier(.3,.9,.2,1), opacity .38s ease; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot { display: inline-grid; overflow: hidden; vertical-align: bottom; transition: width .42s cubic-bezier(.2,.8,.2,1); color: var(--wordc); }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot__w { grid-area: 1 / 1; justify-self: start; white-space: nowrap; font-weight: 800; opacity: 0; transform: translateY(115%); color: var(--wordc); background-image: linear-gradient(to top, var(--hl) var(--hlh), transparent var(--hlh)); padding: 0 4px; margin: 0 -4px; transition: transform .5s cubic-bezier(.3,.9,.2,1), opacity .38s ease; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot__w.is-on { transform: translateY(0); opacity: 1; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot__w.is-out { transform: translateY(-115%); opacity: 0; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-ben { display: grid; gap: 12px; margin-top: 16px; }
@@ -619,6 +631,9 @@
     { "type": "text", "id": "title_prefix", "label": "Title (start)", "default": "Unbounced." },
     { "type": "text", "id": "rotating_words", "label": "Rotating words (comma-separated)", "default": "Run, Workout, Pilates, Yoga, Lift, Ride, HIIT, HYROX, Live, & More" },
     { "type": "text", "id": "title_suffix", "label": "Title (end)", "default": "Without Bounce." },
+    { "type": "color", "id": "title_word_color", "label": "Rotating word color", "default": "#17161a" },
+    { "type": "color", "id": "title_highlight_color", "label": "Rotating word highlight color", "default": "#d1e357" },
+    { "type": "range", "id": "title_highlight_height", "label": "Highlight height (from the bottom)", "min": 10, "max": 70, "step": 2, "default": 32, "unit": "%" },
     { "type": "header", "content": "Size picker" },
     { "type": "range", "id": "size_option_index", "label": "Which product option is the size (1, 2 or 3)", "min": 1, "max": 3, "step": 1, "default": 1 },
     { "type": "text", "id": "size_label", "label": "Label", "default": "Your bra size" },

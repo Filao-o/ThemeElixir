@@ -1,7 +1,10 @@
 {%- liquid
   assign s = section.settings
   assign sid = section.id
-  assign title_c = s.title_color | default: s.text_color
+  assign title_c = s.text_color
+  if s.title_color != blank and s.title_color.alpha > 0
+    assign title_c = s.title_color
+  endif
   assign btn_link = s.button_link
   if btn_link == blank
     assign btn_link = routes.all_products_collection_url
