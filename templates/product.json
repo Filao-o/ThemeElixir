@@ -98,6 +98,18 @@
             "price_compare": "$00"
           }
         },
+        "vid_4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/eb292bd5b3844b2eb94bea1334173269.HD-1080p-7.2Mbps-97009360.mp4"
+          }
+        },
+        "vid_5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/b9bbba9ce2844eb896a38577569fa426.HD-1080p-7.2Mbps-96154224.mp4"
+          }
+        },
         "vid_1": {
           "type": "video",
           "settings": {
@@ -117,6 +129,18 @@
           "settings": {
             "video": "shopify://files/videos/831af883edc04f5280ab10ab6adad913.HD-1080p-7.2Mbps-97036804.mp4",
             "poster": "shopify://shop_images/1210_2_-Couverture.jpg"
+          }
+        },
+        "vid_7": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/2f8facbee4164b04ba6bd2a2e95e006a.HD-1080p-4.8Mbps-101177128.mp4"
+          }
+        },
+        "video_MNRpVU": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/105_0a7a907977fb48e88601815bc7a33f01.HD-1080p-7.2Mbps-95723828.mp4"
           }
         },
         "acc_1": {
@@ -181,22 +205,6 @@
             "item_4_title": "Free size swap",
             "item_4_text": "Wrong size, or lose weight later? Your next size is on us."
           }
-        },
-        "vid_4": {
-          "type": "video",
-          "settings": {}
-        },
-        "vid_5": {
-          "type": "video",
-          "settings": {}
-        },
-        "vid_6": {
-          "type": "video",
-          "settings": {}
-        },
-        "vid_7": {
-          "type": "video",
-          "settings": {}
         }
       },
       "block_order": [
@@ -207,13 +215,13 @@
         "off_1",
         "off_2",
         "off_3",
+        "vid_4",
+        "vid_5",
         "vid_1",
         "vid_2",
         "vid_3",
-        "vid_4",
-        "vid_5",
-        "vid_6",
         "vid_7",
+        "video_MNRpVU",
         "acc_1",
         "acc_2",
         "acc_3"
@@ -226,6 +234,9 @@
         "title_prefix": "NoBounce.",
         "rotating_words": "Run, Workout, Pilates, Yoga, Lift, Ride, HIIT, HYROX, Live, & More",
         "title_suffix": "Without Bounce.",
+        "title_word_color": "#17161a",
+        "title_highlight_color": "#d1e357",
+        "title_highlight_height": 32,
         "size_option_index": 1,
         "size_label": "Your bra size",
         "show_band_cup": true,
@@ -275,8 +286,7 @@
         "bg_color": "#ffffff",
         "accent_color": "#d1e357",
         "button_bg": "#1f201e",
-        "button_text_color": "#ffffff",
-        "title_word_color": "#17161a"
+        "button_text_color": "#ffffff"
       }
     },
     "sticky_add_to_cart_NJqgUd": {
