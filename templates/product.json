@@ -267,8 +267,8 @@
         "button_label": "Add to Cart & Save",
         "guarantee_line": "↪ 60-day free exchanges and returns",
         "after_add_url": "/cart",
-        "pill_fb": "Over 0M Views",
-        "pill_ig": "Over 0M Views",
+        "pill_fb": "Over 87M Views",
+        "pill_ig": "Over 169M Views",
         "comment_avatar": "shopify://shop_images/ub-cmt-kristen-w.avif",
         "comment_name": "Lana Jacob",
         "comment_text": "I ordered this a few weeks ago and very sturdy material. I went on a run yesterday (put in a 5k) and i intentionally wore a bra that I was familiar will hold fine in the beginning but the run will make it have no support about halfway through. So I added this and man!! It was a huge difference. I even took it off within my last mile just to test how my run would be without it and I had to put it back on to finish my run cause I needed the support back. It’s a solid product and works for me really well! I’m a 40DDD girlie and I got the large.",
@@ -610,85 +610,85 @@
         "col_1": {
           "type": "column",
           "settings": {
-            "name": "Ours",
+            "name": "NoBounceWear",
             "active": true
           }
         },
         "col_2": {
           "type": "column",
           "settings": {
-            "name": "Concurrent A",
+            "name": "High-impact bra",
             "active": false
           }
         },
         "col_3": {
           "type": "column",
           "settings": {
-            "name": "Concurrent B",
+            "name": "Boobuddy",
             "active": false
           }
         },
         "col_4": {
           "type": "column",
           "settings": {
-            "name": "Concurrent C",
+            "name": "SheFit",
             "active": false
           }
         },
         "row_1": {
           "type": "row",
           "settings": {
-            "label": "Critère 1",
+            "label": "Holds from top and bottom",
             "values": "yes, no, no, no"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "label": "Critère 2",
+            "label": "No rib compression",
             "values": "yes, no, no, no"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "label": "Critère 3",
+            "label": "Weight off your shoulders",
             "values": "yes, no, yes, no"
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "label": "Critère 4",
-            "values": "yes, yes, no, yes"
+            "label": "Wears over the bra you own",
+            "values": "yes, no, yes, no"
           }
         },
         "row_5": {
           "type": "row",
           "settings": {
-            "label": "Critère 5",
-            "values": "yes, yes, yes, no"
+            "label": "Adjustable tension",
+            "values": "yes, no, yes, yes"
           }
         },
         "row_6": {
           "type": "row",
           "settings": {
-            "label": "Critère 6",
-            "values": "yes, no, yes, yes"
+            "label": "Built for fuller busts",
+            "values": "yes, yes, no, yes"
           }
         },
         "row_7": {
           "type": "row",
           "settings": {
-            "label": "Critère 7",
+            "label": "No chafing",
             "values": "yes, yes, no, no"
           }
         },
         "row_8": {
           "type": "row",
           "settings": {
-            "label": "Prix",
-            "values": "$00, $00, $00, $00"
+            "label": "Cost",
+            "values": "$00, $68-90, $40 , $75+"
           }
         }
       },
@@ -1010,6 +1010,30 @@
         "star_color": "#00b67a"
       }
     },
+    "hb_reviews_01": {
+      "type": "hb-reviews",
+      "settings": {
+        "script_url": "https://script.google.com/macros/s/AKfycbzdPTgoEnXK0HLfIS0rU390wASVyg6BXd7FmzeWs3Che223IdkrJzkpv0bO10vE78e_fA/exec",
+        "per_page": 12,
+        "reviews_label": "Reviews",
+        "write_label": "Write a review",
+        "more_label": "Load more reviews",
+        "verified_label": "Verified",
+        "reply_label": "NoBounce replied:",
+        "empty_text": "Be the first to leave a review.",
+        "form_title": "Write a review",
+        "form_intro": "Tell us how it fits and how it feels. Photos are welcome.",
+        "submit_label": "Submit review",
+        "thanks_text": "Thank you! Your review will appear once we have approved it.",
+        "bg_color": "#ffffff",
+        "card_bg": "#ffffff",
+        "text_color": "#50514f",
+        "highlight_color": "#fdf3d0",
+        "star_color": "#f6b800",
+        "button_bg": "#17161a",
+        "button_text": "#ffffff"
+      }
+    },
     "reviews_UB04": {
       "type": "amazon-styled-reviews",
       "settings": {
@@ -1083,12 +1107,6 @@
         "divider_color": "#767676",
         "action_button_padding": "4px 0",
         "divider_spacing": 6
-      }
-    },
-    "hb_reviews_01": {
-      "type": "hb-reviews",
-      "settings": {
-        "script_url": "https://script.google.com/macros/s/AKfycbzdPTgoEnXK0HLfIS0rU390wASVyg6BXd7FmzeWs3Che223IdkrJzkpv0bO10vE78e_fA/exec"
       }
     }
   },
