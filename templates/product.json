@@ -473,13 +473,41 @@
           "settings": {
             "video": "shopify://files/videos/110_86fcc50f64f64013b3f2f82a55b96f6b.HD-1080p-7.2Mbps-98393323.mp4"
           }
+        },
+        "video_Mj3xVc": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/111_e86fda5211ea400099ebebaa6435a3be.HD-1080p-7.2Mbps-96153834.mp4"
+          }
+        },
+        "video_ffGJbc": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/112_0e8581e717c24267a516e0a3067af5f2.HD-1080p-7.2Mbps-101176701.mp4"
+          }
+        },
+        "video_ixcHEd": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/113_45e73ff52bef4904a658a657133344e7.HD-1080p-7.2Mbps-96154038.mp4"
+          }
+        },
+        "video_U8gFWD": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/114_13df9f5f517a47bb8ad71c1a66921b1e.HD-1080p-7.2Mbps-96151144.mp4"
+          }
         }
       },
       "block_order": [
         "video_1",
         "video_2",
         "video_3",
-        "video_4"
+        "video_4",
+        "video_Mj3xVc",
+        "video_ffGJbc",
+        "video_ixcHEd",
+        "video_U8gFWD"
       ],
       "settings": {
         "title": "Real women,",
