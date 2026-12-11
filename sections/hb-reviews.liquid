@@ -231,7 +231,7 @@
       if (!d || !d.reviews) return;
       try { localStorage.setItem('hb-rv-' + url, JSON.stringify(d)); } catch (e) {}
       load(d.reviews);
-    }).catch(function () { if (!all.length) emptyEl.hidden = false; });
+    }).catch(function (err) { if (window.console) console.error('[hb-reviews] load failed', err); if (!all.length) emptyEl.hidden = false; });
   } else if (design) {
     demoEl.hidden = false;
     load([
@@ -295,13 +295,16 @@
     var files = Array.prototype.slice.call(f.photos.files || [], 0, 3);
     Promise.all(files.map(shrink)).then(function (photos) {
       var body = JSON.stringify({ name: f.name.value, email: f.email.value, order: f.order.value, item: f.item.value, text: f.text.value, stars: rating, website: f.website.value, photos: photos });
-      return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body });
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'rejected'); });
     }).then(function () {
       $('[data-form-wrap]').hidden = true;
       var t = $('[data-thanks-box]'); t.textContent = root.getAttribute('data-thanks') || 'Thank you! Your review will appear once it is approved.'; t.hidden = false;
       form.reset(); rating = 5; drawPick();
-    }).catch(function () {
-      btn.disabled = false; msg.className = 'hb-msg err'; msg.textContent = 'Something went wrong. Please try again.';
+    }).catch(function (err) {
+      if (window.console) console.error('[hb-reviews] submit failed', err);
+      btn.disabled = false; msg.className = 'hb-msg err'; msg.textContent = (err && err.message === 'limit') ? 'Too many reviews sent from this email today. Please try again tomorrow.' : 'We could not confirm that your review was received. Please try again.';
     });
   });
 })();
