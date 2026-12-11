@@ -1087,7 +1087,9 @@
     },
     "hb_reviews_01": {
       "type": "hb-reviews",
-      "settings": {}
+      "settings": {
+        "script_url": "https://script.google.com/macros/s/AKfycbzdPTgoEnXK0HLfIS0rU390wASVyg6BXd7FmzeWs3Che223IdkrJzkpv0bO10vE78e_fA/exec"
+      }
     }
   },
   "order": [
