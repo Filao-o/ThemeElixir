@@ -40,9 +40,9 @@
 
   /* ---------- gallery ---------- */
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gal { margin: 0 -15px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0; padding: 0; list-style: none; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0; padding: 0 15px; gap: 8px; scroll-padding-left: 15px; list-style: none; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slides::-webkit-scrollbar { display: none; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; background: #eee; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slide { flex: 0 0 82%; scroll-snap-align: start; position: relative; background: #eee; border-radius: 12px; overflow: hidden; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slide img, .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slide video, .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slide svg { display: block; width: 100%; height: auto; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; height: 50px; background: {{ s.promo_bg }}; color: #fff; font: 800 15px/1 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: 1.4px; text-transform: uppercase; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-promo span:first-child { display: flex; align-items: center; gap: 8px; }
@@ -214,7 +214,8 @@
     .hb-p-{{ sid }} { padding: 24px 15px 40px; letter-spacing: .96px; }
     .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-grid { grid-template-columns: minmax(0, 1fr) 480px; column-gap: 60px; align-items: start; }
     .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gal { margin: 0; position: sticky; top: 24px; }
-    .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slide { border-radius: 16px 16px 0 0; overflow: hidden; }
+    .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slides { padding: 0; gap: 0; scroll-padding-left: 0; }
+    .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-slide { flex: 0 0 100%; border-radius: 16px 16px 0 0; overflow: hidden; }
     .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-promo { border-radius: 0 0 4px 4px; }
     .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-thumbs { display: flex; padding: 10px 0 0; }
     .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-thumb { width: 86px; height: 86px; }
@@ -473,7 +474,7 @@
     /* gallery */
     var slides = $('[data-hb-slides]'), thumbs = $$('.hb-thumb');
     thumbs.forEach(function (t, i) { t.addEventListener('click', function () { var li = slides.children[i]; if (li) slides.scrollTo({ left: li.offsetLeft, behavior: 'smooth' }); }); });
-    if (slides) slides.addEventListener('scroll', function () { var i = Math.round(slides.scrollLeft / slides.clientWidth); thumbs.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }, { passive: true });
+    if (slides) slides.addEventListener('scroll', function () { var i = 0, best = 1e9; Array.prototype.forEach.call(slides.children, function (c, k) { var d = Math.abs(c.offsetLeft - slides.offsetLeft - slides.scrollLeft - (parseFloat(getComputedStyle(slides).scrollPaddingLeft) || 0)); if (d < best) { best = d; i = k; } }); thumbs.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }, { passive: true });
 
     /* rotating word */
     var rot = $('[data-hb-rot]');
