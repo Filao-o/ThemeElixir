@@ -1084,6 +1084,10 @@
         "action_button_padding": "4px 0",
         "divider_spacing": 6
       }
+    },
+    "hb_reviews_01": {
+      "type": "hb-reviews",
+      "settings": {}
     }
   },
   "order": [
@@ -1098,6 +1102,7 @@
     "hb_videos_02",
     "hb_faq_grid_01",
     "hb_score_01",
+    "hb_reviews_01",
     "reviews_UB04"
   ]
 }
