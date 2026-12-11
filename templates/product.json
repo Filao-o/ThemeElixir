@@ -113,22 +113,19 @@
         "vid_1": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/2f8facbee4164b04ba6bd2a2e95e006a.HD-1080p-4.8Mbps-101177128 (1).mp4",
-            "poster": "shopify://shop_images/1210-Couverture.jpg"
+            "video": "shopify://files/videos/2f8facbee4164b04ba6bd2a2e95e006a.HD-1080p-4.8Mbps-101177128 (1).mp4"
           }
         },
         "vid_2": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/d43490ef42564df3938912698c079518.HD-1080p-7.2Mbps-97156570.mp4",
-            "poster": "shopify://shop_images/1210_1_-Couverture.jpg"
+            "video": "shopify://files/videos/d43490ef42564df3938912698c079518.HD-1080p-7.2Mbps-97156570.mp4"
           }
         },
         "vid_3": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/831af883edc04f5280ab10ab6adad913.HD-1080p-7.2Mbps-97036804.mp4",
-            "poster": "shopify://shop_images/1210_2_-Couverture.jpg"
+            "video": "shopify://files/videos/831af883edc04f5280ab10ab6adad913.HD-1080p-7.2Mbps-97036804.mp4"
           }
         },
         "vid_7": {
