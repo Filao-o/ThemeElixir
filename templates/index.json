@@ -28,7 +28,8 @@
         "button_radius": 10,
         "bg_color": "#111112",
         "text_color": "#ffffff",
-        "muted_color": "#FFFFFF",
+        "title_color": "",
+        "muted_color": "#ffffff",
         "accent_color": "#d1e357",
         "accent_text_color": "#000000",
         "button_bg": "#d1e357",
@@ -46,24 +47,37 @@
         "review_1": {
           "type": "review",
           "settings": {
+            "image": "shopify://shop_images/review-kaila-r.avif",
             "ratio": "4/5",
-            "text": "Avis provisoire 1 — à remplacer.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "text": "...It supports you under and above, but it doesn’t yank on your shoulders or your neck.",
+            "name": "Kaila R. · 36DDD",
+            "detail": "· 36DDD"
           }
         },
         "review_2": {
           "type": "review",
           "settings": {
+            "image": "shopify://shop_images/B_052txFW_mid.jpg",
             "ratio": "4/5",
             "text": "Avis provisoire 2 — à remplacer.",
             "name": "Prénom N.",
             "detail": "détail"
           }
         },
+        "review_fQ7irV": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/9j0Z2Wvv-_mid.jpg",
+            "ratio": "4/5",
+            "text": "Placeholder review text.",
+            "name": "First name L.",
+            "detail": "detail"
+          }
+        },
         "review_3": {
           "type": "review",
           "settings": {
+            "video": "shopify://files/videos/d43490ef42564df3938912698c079518.HD-1080p-7.2Mbps-97156570_7d18f74c-da5a-46e9-8195-d7c9a8b93a97.mp4",
             "ratio": "3/4",
             "text": "Avis provisoire 3 — à remplacer.",
             "name": "Prénom N.",
@@ -73,6 +87,7 @@
         "review_4": {
           "type": "review",
           "settings": {
+            "image": "shopify://shop_images/review-justine-r.jxl",
             "ratio": "1/1",
             "text": "Avis provisoire 4 — à remplacer.",
             "name": "Prénom N.",
@@ -87,24 +102,15 @@
             "name": "Prénom N.",
             "detail": "détail"
           }
-        },
-        "review_6": {
-          "type": "review",
-          "settings": {
-            "ratio": "1/1",
-            "text": "Avis provisoire 6 — à remplacer.",
-            "name": "Prénom N.",
-            "detail": "détail"
-          }
         }
       },
       "block_order": [
         "review_1",
         "review_2",
+        "review_fQ7irV",
         "review_3",
         "review_4",
-        "review_5",
-        "review_6"
+        "review_5"
       ],
       "settings": {
         "quote": "“I hadn’t run outside in four years. Did three miles on Saturday and",
@@ -120,6 +126,7 @@
         "quote_bg_color": "#f8f7f6",
         "card_bg_color": "#ffffff",
         "text_color": "#17161a",
+        "title_color": "",
         "accent_color": "#d1e357",
         "accent_text_color": "#17161a",
         "eyebrow_color": "#f25f5c",
@@ -167,6 +174,7 @@
         "bg_color": "#ffffff",
         "card_color": "#f8f7f6",
         "text_color": "#17161a",
+        "title_color": "",
         "muted_color": "#6b6b68",
         "accent_color": "#d1e357",
         "accent_text_color": "#17161a",
@@ -245,6 +253,7 @@
         "chart_height_mobile": 190,
         "bg_color": "#111112",
         "text_color": "#ffffff",
+        "title_color": "",
         "muted_color": "#a9a9a6",
         "accent_color": "#d1e357",
         "accent_text_color": "#17161a",
@@ -306,6 +315,7 @@
         "button_radius": 10,
         "bg_color": "#f8f7f6",
         "text_color": "#17161a",
+        "title_color": "",
         "accent_color": "#d1e357",
         "tint_color": "#fbfdea",
         "button_bg": "#17161a",
@@ -322,6 +332,7 @@
         "button_link": "",
         "bg_color": "#f4f6f5",
         "text_color": "#50514f",
+        "title_color": "",
         "muted_color": "#5f605e",
         "button_bg": "#50514f",
         "button_text_color": "#f4f6f5"
@@ -378,6 +389,7 @@
         "bg_color": "#f9f9f9",
         "card_color": "#fcfcfc",
         "text_color": "#2e2a39",
+        "title_color": "",
         "border_color": "#dedede"
       }
     }
