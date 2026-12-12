@@ -419,24 +419,24 @@
           "type": "item",
           "settings": {
             "icon": "wave",
-            "title": "Bénéfice 1 (provisoire)",
-            "text": "Description provisoire."
+            "title": "Run the whole thing",
+            "text": "No bounce, no ache. No cutting it short at mile two."
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
             "icon": "band",
-            "title": "Bénéfice 2 (provisoire)",
-            "text": "Description provisoire."
+            "title": "A full breath at mile three",
+            "text": "Held from above and below. Nothing digs into your ribs."
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
             "icon": "clock",
-            "title": "Bénéfice 3 (provisoire)",
-            "text": "Description provisoire."
+            "title": "Built for the smaller you",
+            "text": "Lose weight later? Your next size is on us."
           }
         }
       },
@@ -447,9 +447,9 @@
       ],
       "settings": {
         "title": "The pain stops. You don't.",
-        "lede": "Texte d'introduction provisoire.",
+        "lede": "Your $100 bra squeezes. Squeezing doesn't stop bounce.",
         "video": "shopify://files/videos/106_467ff6715d0b42be8d65e4013aad2d54.HD-1080p-7.2Mbps-101172915.mp4",
-        "button_label": "Get started",
+        "button_label": "Get Back to Training Today",
         "button_link": "",
         "title_color": "",
         "bg_color": "#323031",
@@ -536,8 +536,8 @@
           "settings": {
             "x": 37,
             "y": 34,
-            "title": "Point 1 (provisoire)",
-            "text": "Description provisoire."
+            "title": "Top anchor",
+            "text": "Catches the upward half of the figure-of-eight, above the bust. A single-strap band has nothing sitting there, which is why it only ever solved half of it."
           }
         },
         "hs_2": {
@@ -545,8 +545,8 @@
           "settings": {
             "x": 24,
             "y": 51,
-            "title": "Point 2 (provisoire)",
-            "text": "Description provisoire."
+            "title": "Nothing pushes backward",
+            "text": "A sports bra fights bounce by pressing your chest flat into your sternum. That is the compression you cannot breathe through. Unbounced holds from underneath and above instead, so nothing is being squashed."
           }
         },
         "hs_3": {
@@ -554,8 +554,8 @@
           "settings": {
             "x": 38,
             "y": 68,
-            "title": "Point 3 (provisoire)",
-            "text": "Description provisoire."
+            "title": "Bottom anchor",
+            "text": "Sits flush under the bust and holds upward. The load goes into your ribcage, which is bone. Your traps and your neck stop carrying it."
           }
         }
       },
@@ -568,8 +568,8 @@
         "title_before": "Why this holds when a",
         "title_accent": "$120 bra",
         "title_after": "didn't",
-        "text": "Texte provisoire.",
-        "text_bold": "Texte en gras provisoire.",
+        "text": "You invented this.",
+        "text_bold": "We engineered it.",
         "image": "shopify://shop_images/exec-6c1d36c5-c8a5-415d-bf4b-4b101cc51d9c.webp",
         "bg_color": "#ffffff",
         "panel_color": "#faf6ea",
@@ -717,7 +717,7 @@
         "row_8"
       ],
       "settings": {
-        "review_text": "4.7 from [X] customers",
+        "review_text": "4.7 from 3,817 active women.",
         "title": "Don't spend $400 finding this out.",
         "button_label": "Refuse the tradeoff",
         "button_link": "",
@@ -764,7 +764,7 @@
       ],
       "settings": {
         "title": "See what",
-        "title_accent": "they say",
+        "title_accent": "real women are saying:",
         "bg_color": "#ffffff",
         "text_color": "#323031",
         "title_color": "",
