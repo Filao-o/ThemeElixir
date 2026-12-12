@@ -476,6 +476,7 @@
       },
       "map": {{ s.size_map | json }},
       "fitText": {{ s.fit_text | json }},
+      "fitUpText": {{ s.fit_up_text | json }},
       "bandFirst": {{ s.measure_first_band | default: 28 }}
     }
   </script>
@@ -575,19 +576,26 @@
       if (!bandSel || bandSel.value === '' || cupSel.value === '') { if (fit) fit.hidden = true; return; }
       var bi = +bandSel.value, ci = +cupSel.value;
       var usB = cfg.systems.us.bands.split(',').map(function (x) { return x.trim(); }), usC = cfg.systems.us.cups.split(',').map(function (x) { return x.trim(); });
-      var found = '';
+      var rules = [];
       (cfg.map || '').split('\n').forEach(function (line) {
-        if (found) return;
         var m = line.split(':'); if (m.length < 2) return;
-        var size = m[0].trim();
-        m[1].split(';').forEach(function (rule) {
-          var parts = rule.trim().split(/\s+/); if (parts.length < 2) return;
-          var br = usIndexRange(parts[0], usB), cr = usIndexRange(parts[1], usC);
-          if (br && cr && bi >= br[0] && bi <= br[1] && ci >= cr[0] && ci <= cr[1]) found = size;
-        });
+        var parts = m[1].trim().split(/\s+/); if (parts.length < 2) return;
+        var br = usIndexRange(parts[0], usB), cr = usIndexRange(parts[1], usC);
+        if (br && cr) rules.push({ size: m[0].trim(), br: br, cr: cr });
       });
-      if (found && bySize[found]) { setChosen(found); if (fit) { fit.hidden = false; fit.textContent = (cfg.fitText || 'Your size: {size}').replace('{size}', found); } }
-      else if (fit) { fit.hidden = false; fit.textContent = 'Pick your size from the list.'; }
+      var idx = -1;
+      rules.forEach(function (r, k) { if (idx < 0 && bi >= r.br[0] && bi <= r.br[1]) idx = k; });
+      var found = '', msg = '', cupName = usC[ci];
+      if (idx >= 0) {
+        var r = rules[idx];
+        if (ci > r.cr[1] && rules[idx + 1]) { found = rules[idx + 1].size; msg = cfg.fitUpText; }
+        else { found = r.size; msg = cfg.fitText; }
+        msg = (msg || 'Size {size}').replace(/\{size\}/g, found).replace(/\{from\}/g, r.size).replace(/\{cup\}/g, cupName);
+      }
+      if (found && bySize[found]) {
+        setChosen(found);
+        if (fit) { fit.hidden = false; fit.innerHTML = msg.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+      } else if (fit) { fit.hidden = false; fit.textContent = 'Pick your size from the list.'; }
     }
     $$('.hb-sys button').forEach(function (b) { b.addEventListener('click', function () { sys = b.getAttribute('data-sys'); $$('.hb-sys button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); fillSelects(); }); });
     [bandSel, cupSel].forEach(function (sel) { if (sel) sel.addEventListener('change', function () { setEmpty(sel); lookup(); }); });
@@ -662,14 +670,15 @@
     { "type": "range", "id": "size_option_index", "label": "Which product option is the size (1, 2 or 3)", "min": 1, "max": 3, "step": 1, "default": 1 },
     { "type": "text", "id": "size_label", "label": "Label", "default": "Your bra size" },
     { "type": "checkbox", "id": "show_band_cup", "label": "Show Band / Cup finder", "default": true },
-    { "type": "text", "id": "bands_us", "label": "US bands (comma-separated)", "default": "28,30,32,34,36,38,40,42,44,46" },
+    { "type": "text", "id": "bands_us", "label": "US bands (comma-separated)", "default": "28,30,32,34,36,38,40,42,44" },
     { "type": "text", "id": "cups_us", "label": "US cups (comma-separated)", "default": "A,B,C,D,DD,DDD/E,F,G,H,I,J,K" },
     { "type": "text", "id": "bands_uk", "label": "UK bands (same count as US)", "default": "28,30,32,34,36,38,40,42,44,46" },
     { "type": "text", "id": "cups_uk", "label": "UK cups (same count as US)", "default": "A,B,C,D,DD,E,F,FF,G,GG,H,HH" },
     { "type": "text", "id": "bands_au", "label": "AU bands (same count as US)", "default": "8,10,12,14,16,18,20,22,24,26" },
     { "type": "text", "id": "cups_au", "label": "AU cups (same count as US)", "default": "A,B,C,D,DD,E,F,FF,G,GG,H,HH" },
     { "type": "textarea", "id": "size_map", "label": "Size map (US labels)", "info": "One line per size: SIZE: 28-32 A-B; 34-36 C-D", "default": "XS: 28-32 A-B\nS: 28-34 C-D; 34-36 A-B\nM: 30-36 DD-F\nL: 34-40 F-H\nXL: 38-42 H-J\nXXL: 42-46 I-K" },
-    { "type": "text", "id": "fit_text", "label": "Result text ({size} = size)", "default": "Your size: {size}" },
+    { "type": "text", "id": "fit_text", "label": "Result text ({size}, {cup}; **bold**)", "default": "**Size {size}.** **Adaptive Cup System** fits your cup." },
+    { "type": "text", "id": "fit_up_text", "label": "Result text when the cup is past the range ({size}, {from}, {cup}; **bold**)", "default": "**Size {size}.** Your {cup} cup is past {from}'s range, so we went up one size. **Adaptive Cup System** fits your cup." },
     { "type": "text", "id": "guide_link_label", "label": "Size guide link", "default": "Size guide" },
     { "type": "textarea", "id": "guide_text", "label": "Size guide text", "default": "Add your size guide text here." },
     { "type": "image_picker", "id": "guide_image", "label": "Size guide image" },
