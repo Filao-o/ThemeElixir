@@ -80,7 +80,7 @@
             "price_total": "$69",
             "total_word": "total",
             "price_compare": "$78",
-            "footer_text": "<b>$9 more gets you extra bands and the liner.</b>",
+            "footer_text": "$9 more gets you extra bands and the liner.",
             "footer_style": "green"
           }
         },
@@ -100,7 +100,7 @@
             "price_total": "",
             "total_word": "total",
             "price_compare": "$59",
-            "footer_text": "",
+            "footer_text": "Free shipping on orders over $50",
             "footer_style": "grey"
           }
         },
