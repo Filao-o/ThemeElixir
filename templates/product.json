@@ -51,15 +51,15 @@
             "default_on": true,
             "free_gift": true,
             "title": "4 bands + free liner",
-            "caption": "Description provisoire de l'offre.",
+            "caption": "One per bra, one in the gym bag, one in the wash.",
             "benefit": "",
             "badge": "Christmas sale",
             "badge_bold": "BUY 2 GET 4",
-            "price_each": "$00.00",
+            "price_each": "$19.50",
             "price_unit": "/band",
-            "price_total": "$00",
+            "price_total": "$78",
             "total_word": "total",
-            "price_compare": "$00"
+            "price_compare": "$156"
           }
         },
         "off_2": {
@@ -70,14 +70,14 @@
             "free_gift": false,
             "title": "2 bands",
             "caption": "",
-            "benefit": "Save $0 + free shipping",
+            "benefit": "Save $9 + free shipping",
             "badge": "",
             "badge_bold": "",
-            "price_each": "$00.00",
+            "price_each": "$34.50",
             "price_unit": "/band",
-            "price_total": "$00",
+            "price_total": "$69",
             "total_word": "total",
-            "price_compare": "$00"
+            "price_compare": "$78"
           }
         },
         "off_3": {
@@ -91,11 +91,11 @@
             "benefit": "Try it on one run",
             "badge": "",
             "badge_bold": "",
-            "price_each": "$00",
+            "price_each": "$39",
             "price_unit": "",
             "price_total": "",
             "total_word": "total",
-            "price_compare": "$00"
+            "price_compare": "$59"
           }
         },
         "vid_4": {
