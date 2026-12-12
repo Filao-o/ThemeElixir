@@ -20,16 +20,16 @@
             "heading": "Quick links",
             "link_1_text": "Track Your Order",
             "link_1_url": "/account/login",
-            "link_2_text": "Free Size Swap",
-            "link_2_url": "/pages/exchanges-returns",
+            "link_2_text": "",
+            "link_2_url": "",
             "link_3_text": "Contact",
             "link_3_url": "/pages/contact",
-            "link_4_text": "Sizing",
-            "link_4_url": "/pages/sizing",
-            "link_5_text": "Creators",
-            "link_5_url": "/pages/creators",
-            "link_6_text": "Blogs",
-            "link_6_url": "/blogs/news"
+            "link_4_text": "",
+            "link_4_url": "",
+            "link_5_text": "",
+            "link_5_url": "",
+            "link_6_text": "",
+            "link_6_url": ""
           }
         },
         "col_2": {
@@ -52,8 +52,8 @@
           "type": "column",
           "settings": {
             "heading": "Company",
-            "link_1_text": "Creators",
-            "link_1_url": "/pages/creators",
+            "link_1_text": "",
+            "link_1_url": "",
             "link_2_text": "Get in Touch",
             "link_2_url": "/pages/contact"
           }

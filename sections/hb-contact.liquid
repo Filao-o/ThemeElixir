@@ -1,0 +1,185 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+  assign ink = '#17161a'
+  if s.title_color != blank and s.title_color.alpha > 0
+    assign ink = s.title_color
+  endif
+  assign tx = '#50514f'
+  if s.text_color != blank and s.text_color.alpha > 0
+    assign tx = s.text_color
+  endif
+  assign accent = '#f25f5c'
+  if s.accent_color != blank and s.accent_color.alpha > 0
+    assign accent = s.accent_color
+  endif
+  assign card = '#f3f4f3'
+  if s.card_bg != blank and s.card_bg.alpha > 0
+    assign card = s.card_bg
+  endif
+  assign btn = '#323031'
+  if s.button_bg != blank and s.button_bg.alpha > 0
+    assign btn = s.button_bg
+  endif
+  assign glow = '#d1e357'
+  if s.glow_color != blank and s.glow_color.alpha > 0
+    assign glow = s.glow_color
+  endif
+-%}
+{% render 'hb-fonts' %}
+<style>
+  /*hbfont*/ .hb-ct-{{ sid }}.hb-ct-{{ sid }} * { font-family: inherit !important; }
+  .hb-ct-{{ sid }} { --ink: {{ ink }}; --tx: {{ tx }}; --ac: {{ accent }}; --card: {{ card }}; --btn: {{ btn }}; background: #fff radial-gradient(ellipse 60% 340px at 50% 0, color-mix(in srgb, {{ glow }} 22%, transparent), transparent 70%) no-repeat; color: {{ tx }}; font-family: "DM Sans", sans-serif; font-weight: 400; letter-spacing: .6px; padding: 44px 0 56px; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-in { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-eb { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; font-size: 11px; line-height: 1; letter-spacing: 2.2px; text-transform: uppercase; color: var(--ac) !important; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-eb::before, .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-eb::after { content: ""; width: 26px; height: 1px; background: var(--ac); }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} h1.hb-t { margin: 0; text-align: center; font: 700 44px/1.08 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: -.5px; color: var(--ink) !important; text-transform: none; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} h1.hb-t em { font-style: italic; color: var(--ac) !important; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-sub { max-width: 430px; margin: 16px auto 34px; text-align: center; font-size: 14px; line-height: 1.65; color: var(--tx); }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-info .hb-lbl, .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-lbl { margin: 0 0 8px; font-size: 10px; line-height: 1.2; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ac) !important; font-weight: 500; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-info p:not(.hb-lbl) { margin: 0 0 22px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-info .hb-sep { height: 1px; background: #e6e6e3; margin: 0 0 22px; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-soc a { margin-right: 14px; font-size: 14px; color: var(--ink) !important; text-decoration: none; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-soc a:hover { text-decoration: underline; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form { background: var(--card); border-radius: 20px; padding: 24px 20px 26px; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form h2 { margin: 0 0 20px; font: 700 20px/1.2 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: .2px; color: var(--ink) !important; text-transform: none; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form label { display: block; margin: 0 0 14px; font-size: 10px; line-height: 1.2; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink); font-weight: 500; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form input, .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 12px 14px; border: 1px solid #e3e5e3; border-radius: 10px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.4; letter-spacing: .3px; font-weight: 400; text-transform: none; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form textarea { min-height: 120px; resize: vertical; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form input:focus, .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-send { appearance: none; cursor: pointer; border: 0; border-radius: 999px; padding: 14px 24px; background: var(--btn) !important; color: #fff !important; font-size: 11px; line-height: 1.2; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 700; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-ok { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: #fff; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-er { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: #c8221c; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-gl { margin: 46px 0 14px; text-align: center; font-size: 10px; line-height: 1.2; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); font-weight: 500; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-faq { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: start; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} details { background: var(--card); border-radius: 10px; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; font: 600 12px/1.35 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: .4px; color: var(--ink); }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} summary::-webkit-details-marker { display: none; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} summary::after { content: "+"; flex: none; font: 400 20px/1 Poppins, sans-serif; color: var(--ink); }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} details[open] summary::after { content: "\2212"; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-a { padding: 0 16px 15px; font-size: 14px; line-height: 1.65; color: var(--tx); }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-a p { margin: 0 0 .8em; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-a > :last-child { margin-bottom: 0; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-a ul, .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-a ol { margin: 0 0 .8em; padding-left: 1.3em; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-a a { color: var(--ink) !important; text-decoration: underline; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-a * { color: inherit; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-todo { font-style: italic; color: #8a8b89; }
+  @media (min-width: 750px) {
+    .hb-ct-{{ sid }} { padding: 64px 0 80px; }
+    .hb-ct-{{ sid }}.hb-ct-{{ sid }} h1.hb-t { font-size: 60px; }
+    .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-sub { font-size: 15px; margin-bottom: 48px; }
+    .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-grid { grid-template-columns: 5fr 7fr; gap: 36px; }
+    .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-form { padding: 28px 28px 32px; }
+    .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-faq { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+    .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-gl { margin-top: 64px; }
+    .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-info { padding-top: 6px; }
+  }
+</style>
+
+<section class="hb-ct-{{ sid }}">
+  <div class="hb-in">
+    {%- if s.eyebrow != blank -%}<p class="hb-eb">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    <h1 class="hb-t">{{ s.title | escape }}{% if s.title_accent != blank %} <em>{{ s.title_accent | escape }}</em>{% endif %}</h1>
+    {%- if s.subtitle != blank -%}<p class="hb-sub">{{ s.subtitle | escape }}</p>{%- endif -%}
+
+    <div class="hb-grid">
+      <div class="hb-info">
+        {%- if s.response_text != blank -%}
+          <p class="hb-lbl">{{ s.response_title | escape }}</p>
+          <p>{{ s.response_text | escape }}</p>
+          <div class="hb-sep"></div>
+        {%- endif -%}
+        {%- if s.facebook_url != blank or s.instagram_url != blank -%}
+          <p class="hb-lbl">{{ s.follow_title | escape }}</p>
+          <p class="hb-soc">
+            {%- if s.facebook_url != blank -%}<a href="{{ s.facebook_url }}" target="_blank" rel="noopener">Facebook</a>{%- endif -%}
+            {%- if s.instagram_url != blank -%}<a href="{{ s.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+
+      <div class="hb-form">
+        <h2>{{ s.form_title | escape }}</h2>
+        {%- form 'contact', id: 'ContactForm', novalidate: 'novalidate' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="hb-ok" role="status">{{ s.success_text | escape }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p class="hb-er" role="alert">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+          <label>Name<input type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+          <label>Email *<input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+          <label>Phone (optional)<input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></label>
+          <label>Message *<textarea name="contact[body]" required>{{ form.body }}</textarea></label>
+          <button type="submit" class="hb-send disable-global-button-styling">{{ s.button_label | escape }}</button>
+        {%- endform -%}
+      </div>
+    </div>
+
+    {%- assign groups = 'general,shipping' | split: ',' -%}
+    {%- for g in groups -%}
+      {%- capture rows -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.group == g -%}
+            {%- if block.settings.answer != blank or request.design_mode -%}
+              <details {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question | escape }}</summary>
+                <div class="hb-a">{% if block.settings.answer != blank %}{{ block.settings.answer }}{% else %}<p class="hb-todo">(Add an answer in the theme editor. This question stays hidden on the store until it has one.)</p>{% endif %}</div>
+              </details>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if rows contains '<details' -%}
+        <p class="hb-gl">{% if g == 'general' %}{{ s.group_general | escape }}{% else %}{{ s.group_shipping | escape }}{% endif %}</p>
+        <div class="hb-faq">{{ rows }}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HB Contact",
+  "settings": [
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Contact" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Let's" },
+    { "type": "text", "id": "title_accent", "label": "Title accent (italic, colored)", "default": "talk." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Questions about an order, a size, or whether this will work for you? Your answer might already be in the FAQ below. Otherwise, drop us a line." },
+    { "type": "header", "content": "Side info" },
+    { "type": "text", "id": "response_title", "label": "Response time title", "default": "Response time" },
+    { "type": "textarea", "id": "response_text", "label": "Response time text", "info": "Make sure this matches what you can really promise.", "default": "We reply within 24 hours, Monday to Friday. Use the form and we will come straight back to you." },
+    { "type": "text", "id": "follow_title", "label": "Social title", "default": "Follow along" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook link" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram link" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "form_title", "label": "Form title", "default": "Send us a message" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Send message" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "Thanks! Your message has been sent. We will get back to you soon." },
+    { "type": "header", "content": "FAQ titles" },
+    { "type": "text", "id": "group_general", "label": "General group title", "default": "General" },
+    { "type": "text", "id": "group_shipping", "label": "Shipping group title", "default": "Shipping and returns" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "title_color", "label": "Titles", "default": "#17161a" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#50514f" },
+    { "type": "color", "id": "accent_color", "label": "Accent (labels, italic word)", "default": "#f25f5c" },
+    { "type": "color", "id": "card_bg", "label": "Cards (form and questions)", "default": "#f3f4f3" },
+    { "type": "color", "id": "button_bg", "label": "Button", "default": "#323031" },
+    { "type": "color", "id": "glow_color", "label": "Soft glow at the top", "default": "#d1e357" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "select", "id": "group", "label": "Group", "options": [{ "value": "general", "label": "General" }, { "value": "shipping", "label": "Shipping and returns" }], "default": "general" },
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "HB Contact" }]
+}
+{% endschema %}
