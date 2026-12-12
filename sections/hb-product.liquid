@@ -385,7 +385,7 @@
                 {%- endif -%}
                 {%- if o.free_gift and s.gift_text != blank or o.free_gift and o.gift_rich != blank -%}
                   <div class="hb-gift">
-                    {%- if s.gift_product.featured_image != blank -%}{{ s.gift_product.featured_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
+                    {%- if s.gift_image != blank -%}{{ s.gift_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- elsif s.gift_product.featured_image != blank -%}{{ s.gift_product.featured_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
                     {%- if o.gift_rich != blank -%}<div class="hb-gift-t">{{ o.gift_rich }}</div>{%- else -%}<span><b>{{ s.gift_word | escape }}</b> {{ s.gift_text | escape }}</span>{%- endif -%}<b>{{ s.gift_free_label | escape }}</b>
                   </div>
                 {%- endif -%}
@@ -687,6 +687,7 @@
     { "type": "header", "content": "Offers" },
     { "type": "text", "id": "band_word", "label": "Word before the band number (mix sizes)", "default": "Band" },
     { "type": "text", "id": "need_size_text", "label": "'Choose size' message", "default": "Choose your size first" },
+    { "type": "image_picker", "id": "gift_image", "label": "Free gift image (optional, otherwise the gift product image)" },
     { "type": "product", "id": "gift_product", "label": "Free gift product (added with the gift offer)" },
     { "type": "text", "id": "gift_word", "label": "Gift row: first word", "default": "Free" },
     { "type": "text", "id": "gift_text", "label": "Gift row: text", "default": "Gift product name" },
