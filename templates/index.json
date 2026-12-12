@@ -50,8 +50,8 @@
             "image": "shopify://shop_images/review-kaila-r.avif",
             "ratio": "4/5",
             "text": "...It supports you under and above, but it doesn’t yank on your shoulders or your neck.",
-            "name": "Kaila R. · 36DDD",
-            "detail": "· 36DDD"
+            "name": "Kaila R.",
+            "detail": ""
           }
         },
         "review_2": {
@@ -59,9 +59,9 @@
           "settings": {
             "image": "shopify://shop_images/B_052txFW_mid.jpg",
             "ratio": "4/5",
-            "text": "Avis provisoire 2 — à remplacer.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "text": "...it holds everything in place without crushing my ribs or digging in.",
+            "name": "Carla K.",
+            "detail": "Pilates"
           }
         },
         "review_fQ7irV": {
@@ -69,9 +69,9 @@
           "settings": {
             "image": "shopify://shop_images/9j0Z2Wvv-_mid.jpg",
             "ratio": "4/5",
-            "text": "Placeholder review text.",
-            "name": "First name L.",
-            "detail": "detail"
+            "text": "...it holds you from the top, which makes a big difference.",
+            "name": "Ellie E",
+            "detail": ""
           }
         },
         "review_3": {
@@ -79,9 +79,9 @@
           "settings": {
             "video": "shopify://files/videos/d43490ef42564df3938912698c079518.HD-1080p-7.2Mbps-97156570_7d18f74c-da5a-46e9-8195-d7c9a8b93a97.mp4",
             "ratio": "3/4",
-            "text": "Avis provisoire 3 — à remplacer.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "text": "“I was sceptical.”",
+            "name": "Shola O.",
+            "detail": ""
           }
         },
         "review_4": {
@@ -89,18 +89,18 @@
           "settings": {
             "image": "shopify://shop_images/review-justine-r.jxl",
             "ratio": "1/1",
-            "text": "Avis provisoire 4 — à remplacer.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "text": "...Nobounce now allows me to run comfortably.",
+            "name": "Justine R",
+            "detail": ""
           }
         },
         "review_5": {
           "type": "review",
           "settings": {
             "ratio": "3/4",
-            "text": "Avis provisoire 5 — à remplacer.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "text": "I gifted one to my best friend, who is just like me. 60, rides horses, and big busted. She too, loves it!",
+            "name": "Dena A.",
+            "detail": "rides horses"
           }
         }
       },
