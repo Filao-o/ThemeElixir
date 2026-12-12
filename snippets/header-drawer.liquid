@@ -8,7 +8,10 @@
 {% render 'hb-fonts' %}
 <style>
   /* NoBounce: readable drawer (white panel, dark text) whatever the theme colors are */
-  #menu-drawer.menu-drawer, #menu-drawer.gradient, #menu-drawer .menu-drawer__submenu { background: #ffffff !important; background-image: none !important; }
+  #menu-drawer { --color-drawer: 255, 255, 255; --color-drawer-text: 23, 22, 26; --global-section-accent-1-color: #ececea; }
+  #menu-drawer.menu-drawer, #menu-drawer.gradient, #menu-drawer .menu-drawer__submenu, #menu-drawer .menu-drawer__navigation, #menu-drawer .menu-drawer__navigation-container, #menu-drawer .menu-drawer__inner-container, #menu-drawer .menu-drawer__inner-submenu { background: #ffffff !important; background-image: none !important; }
+  #menu-drawer .menu-drawer__menu li { border-bottom: 1px solid #ececea !important; }
+  #menu-drawer .menu-drawer__menu-item { border-bottom: 0 !important; }
   #menu-drawer, #menu-drawer .menu-drawer__menu-item, #menu-drawer .menu-drawer__menu-item--active, #menu-drawer .menu-drawer__close-button,
   #menu-drawer .menu-drawer__utility-links a, #menu-drawer .menu-drawer__account, #menu-drawer .list-social__link { color: #17161a !important; font-family: "DM Sans", sans-serif !important; }
   #menu-drawer .menu-drawer__menu-item { font-size: 17px; font-weight: 500; letter-spacing: .5px; padding: 16px 20px; text-transform: none; border-bottom: 1px solid #ececea; }
