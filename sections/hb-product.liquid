@@ -17,6 +17,9 @@
   assign hl_h = s.title_highlight_height | default: 32
   assign sidx = s.size_option_index | minus: 1
   assign size_opt = product.options_with_values[sidx]
+  if size_opt.values.size == 1 and size_opt.values.first == 'Default Title'
+    assign size_opt = nil
+  endif
   assign offers = section.blocks | where: 'type', 'offer'
   assign benefits = section.blocks | where: 'type', 'benefit'
   assign videos = section.blocks | where: 'type', 'video'
