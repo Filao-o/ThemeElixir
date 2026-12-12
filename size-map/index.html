@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbounced – Size Map (Band × Cup × Pays)</title>
+<meta name="claude:search" content="Interactive bra size conversion map for the Unbounced product: band sizes and cup letters across US, UK, AU/NZ, EU, FR/ES, plus a band + cup lookup and a full matrix giving the resulting XS to XXL size. Looks like a clean sizing chart with a calculator, similar to a size index table.">
+<style>
+:root{--bg:#faf8f5;--ink:#1d1b1a;--mut:#6f6a66;--line:#e6e0da;--card:#fff;--acc:#c2410c;
+--xs:#fde8e1;--s:#fcefd0;--m:#e2f1d9;--l:#d7ecf3;--xl:#e3dcf4;--xxl:#f4d9e8;--na:#f1efed}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 10px}
+p.sub{color:var(--mut);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.tag{display:inline-block;min-width:44px;padding:2px 8px;border-radius:999px;font-weight:600;font-size:13px}
+.XS{background:var(--xs)}.S{background:var(--s)}.M{background:var(--m)}.L{background:var(--l)}.XL{background:var(--xl)}.XXL{background:var(--xxl)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.result{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--na);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.result .big{font-size:34px;font-weight:700;padding:2px 18px;border-radius:12px}
+.matrix td{padding:0}.matrix td.c{width:58px;height:38px;font-weight:600;font-size:13px}
+.matrix td.na{background:var(--na);color:#b3aca6;font-weight:400}
+.matrix th.rowh{background:#fff;position:sticky;left:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;flex-wrap:wrap}
+.seg button{border:0;background:#fff;padding:7px 14px;font:inherit;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.leg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Unbounced – Size Map</h1>
+<p class="sub">Band (par pays) × Cup (par pays) → taille Unbounced. Base : guide officiel du shop (XS–XXL, mesure sous-poitrine en pouces, cups US).</p>
+
+<h2>1. Calculateur : Band + Cup = Taille</h2>
+<div class="card">
+  <div class="calc">
+    <div><label>Pays / système</label><select id="sys"></select></div>
+    <div><label>Band</label><select id="band"></select></div>
+    <div><label>Cup</label><select id="cup"></select></div>
+  </div>
+  <div class="result" id="res"></div>
+</div>
+
+<h2>2. Index des bands par pays</h2>
+<div class="card"><table id="bandTbl"></table>
+<p class="note">US/UK : le chiffre = le tour sous-poitrine en pouces (arrondi au pair). AU/NZ = taille de vêtement (8, 10, 12…). EU = cm, FR/ES = cm + 15, IT = numéro de taille.</p></div>
+
+<h2>3. Index des cups par pays</h2>
+<div class="card"><table id="cupTbl"></table>
+<p class="note">Les lettres suivent la même progression d'un pays à l'autre, seul le nom change (ex. UK « E » = US « DDD/E » = EU « F »). AU/NZ suit le système UK. Le guide du shop couvre les cups US B → J.</p></div>
+
+<h2>4. Matrice complète : Band × Cup → Taille</h2>
+<div class="card">
+  <div class="seg" id="mseg"></div>
+  <div class="leg" id="leg"></div>
+  <table class="matrix" id="mx"></table>
+  <p class="note">Cases grises = combinaison hors plage du guide (cup trop petit ou trop grand pour ce band). En cas d'entre-deux, le shop conseille de prendre la taille en dessous.</p>
+</div>
+
+<h2>5. Règles du shop (source)</h2>
+<div class="card"><table id="rules"></table></div>
+</main>
+<script>
+// ---------- DATA ----------
+const SIZES=[ // taille, sous-poitrine in, cm, cups US pos min..max (1=A)
+ {n:'XS',in:'27–28',cm:'69–71',lo:2,hi:6,bands:[28]},
+ {n:'S', in:'29–30',cm:'74–76',lo:2,hi:8,bands:[30]},
+ {n:'M', in:'31–33',cm:'79–84',lo:3,hi:8,bands:[32]},
+ {n:'L', in:'34–36',cm:'86–91',lo:3,hi:9,bands:[34,36]},
+ {n:'XL',in:'37–40',cm:'94–102',lo:4,hi:11,bands:[38,40]},
+ {n:'XXL',in:'41–44',cm:'104–112',lo:4,hi:11,bands:[42,44]}];
+const BANDS=[28,30,32,34,36,38,40,42,44];
+const bandMap={ // US/UK -> others
+ 28:{AU:8, EU:60,FR:75, IT:1},30:{AU:10,EU:65,FR:80, IT:2},32:{AU:12,EU:70,FR:85, IT:3},
+ 34:{AU:14,EU:75,FR:90, IT:4},36:{AU:16,EU:80,FR:95, IT:5},38:{AU:18,EU:85,FR:100,IT:6},
+ 40:{AU:20,EU:90,FR:105,IT:7},42:{AU:22,EU:95,FR:110,IT:8},44:{AU:24,EU:100,FR:115,IT:9}};
+const CUPS={ // index = position (A=1)
+ US:['A','B','C','D','DD','DDD/E','F','G','H','I','J','K'],
+ UK:['A','B','C','D','DD','E','F','FF','G','GG','H','HH'],
+ AU:['A','B','C','D','DD','E','F','FF','G','GG','H','HH'],
+ EU:['A','B','C','D','E','F','G','H','I','J','K','L']};
+CUPS.FR=CUPS.EU;
+const SYS={US:'🇺🇸 États-Unis',UK:'🇬🇧 Royaume-Uni',AU:'🇦🇺 Australie / NZ',EU:'🇪🇺 Europe',FR:'🇫🇷 France / Espagne'};
+const bandLabel=(sys,b)=>sys==='US'||sys==='UK'?b:bandMap[b][sys];
+function sizeFor(b,pos){ // b = band US/UK, pos = 1..12
+ const s=SIZES.find(s=>s.bands.includes(b));
+ return pos>=s.lo&&pos<=s.hi?s.n:null;}
+function why(b,pos){const s=SIZES.find(s=>s.bands.includes(b));
+ return pos<s.lo?'cup trop petit pour ce band (hors plage du guide)':'cup trop grand pour ce band (hors plage du guide)';}
+const $=id=>document.getElementById(id);
+const tag=n=>`<span class="tag ${n}">${n}</span>`;
+
+// ---------- CALCULATOR ----------
+Object.entries(SYS).forEach(([k,v])=>$('sys').add(new Option(v,k)));
+function fillSel(){
+ const sys=$('sys').value, pb=$('band').value, pc=$('cup').value;
+ $('band').innerHTML='';BANDS.forEach(b=>$('band').add(new Option(bandLabel(sys,b),b)));
+ $('cup').innerHTML='';CUPS[sys].forEach((c,i)=>$('cup').add(new Option(c,i+1)));
+ if(pb)$('band').value=pb; if(pc)$('cup').value=pc; calc();}
+function calc(){
+ const sys=$('sys').value,b=+$('band').value,pos=+$('cup').value,r=sizeFor(b,pos),r$=$('res');
+ const us=CUPS.US[pos-1],uk=CUPS.UK[pos-1],eu=CUPS.EU[pos-1];
+ const eq=`US ${b}${us} · UK ${b}${uk} · AU ${bandMap[b].AU}${uk} · EU ${bandMap[b].EU}${eu} · FR/ES ${bandMap[b].FR}${eu}`;
+ r$.innerHTML=r?`<span class="big ${r}">${r}</span><div><b>Taille Unbounced : ${r}</b><br><span class="note">Équivalences : ${eq}</span></div>`
+  :`<span class="big" style="background:#e5e1dd">—</span><div><b>Pas de taille recommandée</b><br><span class="note">${why(b,pos)}<br>Équivalences : ${eq}</span></div>`;}
+$('sys').onchange=()=>{$('band').value='';$('cup').value='';fillSel()};
+$('band').onchange=calc;$('cup').onchange=calc;
+$('sys').value='US';fillSel();$('band').value=34;$('cup').value=4;calc();
+
+// ---------- BAND TABLE ----------
+$('bandTbl').innerHTML='<tr><th>US / UK</th><th>AU / NZ</th><th>EU</th><th>FR / ES</th><th>IT</th><th>Sous-poitrine</th><th>Taille</th></tr>'+
+ BANDS.map(b=>{const s=SIZES.find(s=>s.bands.includes(b));
+ return `<tr><td><b>${b}</b></td><td>${bandMap[b].AU}</td><td>${bandMap[b].EU}</td><td>${bandMap[b].FR}</td><td>${bandMap[b].IT}</td><td>${s.in} in / ${s.cm} cm</td><td>${tag(s.n)}</td></tr>`}).join('');
+
+// ---------- CUP TABLE ----------
+$('cupTbl').innerHTML='<tr><th>#</th><th>US</th><th>UK</th><th>AU / NZ</th><th>EU</th><th>FR / ES</th><th>Tailles disponibles</th></tr>'+
+ CUPS.US.map((u,i)=>{const p=i+1,ok=SIZES.filter(s=>p>=s.lo&&p<=s.hi).map(s=>tag(s.n)).join(' ')||'<span class="note">hors plage</span>';
+ return `<tr><td>${p}</td><td><b>${u}</b></td><td>${CUPS.UK[i]}</td><td>${CUPS.AU[i]}</td><td>${CUPS.EU[i]}</td><td>${CUPS.FR[i]}</td><td>${ok}</td></tr>`}).join('');
+
+// ---------- MATRIX ----------
+let msys='US';
+$('mseg').innerHTML=Object.keys(SYS).map(k=>`<button data-k="${k}">${k==='AU'?'AU/NZ':k==='FR'?'FR/ES':k}</button>`).join('');
+$('leg').innerHTML=SIZES.map(s=>tag(s.n)).join('');
+function mx(){
+ [...$('mseg').children].forEach(b=>b.classList.toggle('on',b.dataset.k===msys));
+ let h=`<tr><th>Band ↓ / Cup →</th>`+CUPS[msys].map(c=>`<th>${c}</th>`).join('')+'</tr>';
+ BANDS.forEach(b=>{h+=`<tr><th class="rowh">${bandLabel(msys,b)}</th>`;
+  CUPS[msys].forEach((c,i)=>{const r=sizeFor(b,i+1);h+=r?`<td class="c ${r}">${r}</td>`:`<td class="c na">·</td>`});h+='</tr>'});
+ $('mx').innerHTML=h;}
+$('mseg').onclick=e=>{if(e.target.dataset.k){msys=e.target.dataset.k;mx()}};mx();
+
+// ---------- RULES ----------
+$('rules').innerHTML='<tr><th>Taille</th><th>Sous-poitrine (in)</th><th>(cm)</th><th>Bands US/UK</th><th>Cups US</th><th>Cups UK</th></tr>'+
+ SIZES.map(s=>`<tr><td>${tag(s.n)}</td><td>${s.in}</td><td>${s.cm}</td><td>${s.bands.join(' / ')}</td><td>${CUPS.US[s.lo-1]}–${CUPS.US[s.hi-1]}</td><td>${CUPS.UK[s.lo-1]}–${CUPS.UK[s.hi-1]}</td></tr>`).join('');
+</script>
+</body>
+</html>
