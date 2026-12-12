@@ -61,6 +61,7 @@
             "total_word": "total",
             "price_compare": "$156",
             "footer_text": "",
+            "gift_rich": "",
             "footer_style": "grey"
           }
         },
@@ -81,6 +82,7 @@
             "total_word": "total",
             "price_compare": "$78",
             "footer_text": "<p>$9 more gets you extra bands and the liner.</p>",
+            "gift_rich": "",
             "footer_style": "green"
           }
         },
@@ -101,6 +103,7 @@
             "total_word": "total",
             "price_compare": "$59",
             "footer_text": "<p>Free shipping on orders over $50</p>",
+            "gift_rich": "",
             "footer_style": "grey"
           }
         },
@@ -286,6 +289,7 @@
         "gc_title_accent": "60 Days",
         "gc_text": "Run in it for two full months. Wrong size? Free exchange. Doesn't hold? Send it back for a refund.",
         "title_color": "#17161a",
+        "offer_title_color": "#121212",
         "bg_color": "#ffffff",
         "accent_color": "#d1e357",
         "button_bg": "#1f201e",
@@ -1020,7 +1024,7 @@
       "type": "hb-reviews",
       "settings": {
         "script_url": "https://script.google.com/macros/s/AKfycbzdPTgoEnXK0HLfIS0rU390wASVyg6BXd7FmzeWs3Che223IdkrJzkpv0bO10vE78e_fA/exec",
-        "per_page": 12,
+        "per_page": 28,
         "reviews_label": "Reviews",
         "write_label": "Write a review",
         "more_label": "Load more reviews",
