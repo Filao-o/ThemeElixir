@@ -61,7 +61,7 @@
             "total_word": "total",
             "price_compare": "$156",
             "footer_text": "",
-            "gift_rich": "",
+            "gift_rich": "<p><strong>Free </strong>&nbsp;NoBounceSwear Sweat Bra Liner - 10 PACK</p>",
             "footer_style": "grey"
           }
         },
@@ -254,7 +254,6 @@
         "cups_au": "A,B,C,D,DD,E,F,FF,G,GG,H,HH",
         "size_map": "XS: 28 B-DDD/E\nS: 30 B-G\nM: 32 C-G\nL: 34-36 C-H\nXL: 38-40 D-J\nXXL: 42-44 D-J",
         "fit_text": "**Size {size}.** **Adaptive Cup System** fits your cup.",
-        "fit_up_text": "**Size {size}.** Your {cup} cup is past {from}'s range, so we went up one size. **Adaptive Cup System** fits your cup.",
         "guide_link_label": "Size guide",
         "guide_text": "Add your size guide text here.",
         "show_measure": true,
