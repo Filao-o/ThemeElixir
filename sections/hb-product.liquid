@@ -135,6 +135,10 @@
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-need .hb-msg { display: block; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-need .hb-pills { border-color: var(--coral); animation: hb-shake-{{ sid }} .38s ease-in-out; }
   @keyframes hb-shake-{{ sid }} { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-foot { display: none; margin: 0; padding: 12px 14px; border-radius: 0 0 12px 12px; background: var(--soft); font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #121212; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-foot--green { background: color-mix(in srgb, var(--lime) 28%, #fff); }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-offer.is-on .hb-foot { display: block; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-sizes + .hb-foot { margin-top: 0; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gift { display: none; align-items: center; gap: 10px; margin: 0 14px 14px; padding: 8px 10px; border-radius: 12px; background: var(--soft); font-size: 11px; color: #121212; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-offer.is-on .hb-gift { display: flex; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gift img, .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gift svg { flex: none; width: 27px; height: 27px; border-radius: 4px; object-fit: cover; }
@@ -365,6 +369,9 @@
                   {%- endif -%}
                   <p class="hb-msg">{{ s.need_size_text | escape }}</p>
                 </div>
+                {%- endif -%}
+                {%- if o.footer_text != blank -%}
+                  <div class="hb-foot hb-foot--{{ o.footer_style }}">{{ o.footer_text | escape }}</div>
                 {%- endif -%}
                 {%- if o.free_gift and s.gift_text != blank -%}
                   <div class="hb-gift">
@@ -727,7 +734,9 @@
         { "type": "text", "id": "price_unit", "label": "After the price (e.g. /band)" },
         { "type": "text", "id": "price_total", "label": "Total price" },
         { "type": "text", "id": "total_word", "label": "Word after the total", "default": "total" },
-        { "type": "text", "id": "price_compare", "label": "Crossed-out price" }
+        { "type": "text", "id": "price_compare", "label": "Crossed-out price" },
+        { "type": "text", "id": "footer_text", "label": "Bottom bar text (optional)" },
+        { "type": "select", "id": "footer_style", "label": "Bottom bar style", "default": "grey", "options": [ { "value": "grey", "label": "Grey" }, { "value": "green", "label": "Green" } ] }
       ]
     },
     {
