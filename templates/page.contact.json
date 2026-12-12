@@ -9,22 +9,149 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hb-page",
-      "settings": {}
-    },
-    "form": {
-      "type": "contact-form",
+    "hb_contact_01": {
+      "type": "hb-contact",
+      "blocks": {
+        "q_1": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "Will this work with my bra?",
+            "answer": "<p>Yes. NoBounce is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control.</p>"
+          }
+        },
+        "q_2": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "How do you put it on?",
+            "answer": "<p>Very easy, super comfortable.</p><ol><li><strong>Your bra on.</strong> Any bra or top you already wear.</li><li><strong>Band over it.</strong> Top band on your upper bust, bottom band under it.</li><li><strong>Set the hooks.</strong> Tighter for impact, looser for the mat.</li><li><strong>Go.</strong> Run, jump, box. Your chest stays put.</li></ol>"
+          }
+        },
+        "q_3": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "How do I know what size to get?",
+            "answer": "<p>Sizes are based on your underband, measured snugly right under the bust. That is the only number you need.</p><p>The top band runs stretchier than the bottom, so a single band size covers a wide span of cups — A through H across the size run. Check the chart for your underband, and if you are between sizes, size down.</p>"
+          }
+        },
+        "q_4": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "Can I exchange if it doesn't fit?",
+            "answer": "<p>60 days. Wear it, run in it, sweat in it. If it doesn't hold, send it back and we'll refund you. Tags on or off.</p><p>Wrong size? Swap it free. Pick your new size on our Free Size Swap page within 60 days and we'll send it completely free. Keep the one you have. Nothing to send back.</p><p>Lose weight later? Your next size down is on us, up to 6 months after you order.</p>"
+          }
+        },
+        "q_5": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "Will it ride up mid-workout?",
+            "answer": "<p>No. The hook-and-eye closure locks tension into the band — once it's set, it stays. The bottom band sits flush under the bust line and the top anchors high on the chest. Neither has anywhere to migrate.</p>"
+          }
+        },
+        "q_6": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "Does it help prevent sagging?",
+            "answer": "<p>Repeated high-impact bounce stretches the Cooper's ligaments — the connective tissue that holds breast shape — and that stretching is what most women experience as sagging over time.</p><p>By locking down bounce in every direction, NoBounce reduces the strain those ligaments take during workouts, helping protect long-term shape and structure.</p>"
+          }
+        },
+        "q_7": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "Does it work for yoga and low-impact too?",
+            "answer": "<p>Yes. The adjustable closure lets you dial down the tension for stretching, flow, and floor work. Same hold, less compression.</p>"
+          }
+        },
+        "q_8": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "Can I wear it while pregnant or breastfeeding?",
+            "answer": "<p>Yes. Many customers wear NoBounce through pregnancy and nursing — it layers over a nursing bra without interfering with access, and the adjustable closure adapts as the body changes. Especially useful for nursing women returning to higher-impact movement.</p>"
+          }
+        },
+        "q_9": {
+          "type": "faq",
+          "settings": {
+            "group": "general",
+            "question": "How do I wash it?",
+            "answer": "<p>Machine washable. Hang dry to preserve the elastic — skip the dryer.</p>"
+          }
+        },
+        "q_10": {
+          "type": "faq",
+          "settings": {
+            "group": "shipping",
+            "question": "Where do you ship?"
+          }
+        },
+        "q_11": {
+          "type": "faq",
+          "settings": {
+            "group": "shipping",
+            "question": "How long does delivery take?"
+          }
+        },
+        "q_12": {
+          "type": "faq",
+          "settings": {
+            "group": "shipping",
+            "question": "How do I track my order?"
+          }
+        },
+        "q_13": {
+          "type": "faq",
+          "settings": {
+            "group": "shipping",
+            "question": "Can I exchange for a different size?",
+            "answer": "<p>Wrong size? Swap it free. Pick your new size on our Free Size Swap page within 60 days and we'll send it completely free. Keep the one you have. Nothing to send back.</p><p>Lose weight later? Your next size down is on us, up to 6 months after you order.</p>"
+          }
+        },
+        "q_14": {
+          "type": "faq",
+          "settings": {
+            "group": "shipping",
+            "question": "How do I start a return?"
+          }
+        },
+        "q_15": {
+          "type": "faq",
+          "settings": {
+            "group": "shipping",
+            "question": "Do I have to pay customs or duties?"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8",
+        "q_9",
+        "q_10",
+        "q_11",
+        "q_12",
+        "q_13",
+        "q_14",
+        "q_15"
+      ],
       "settings": {
-        "heading": "",
-        "heading_size": "h1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "facebook_url": "https://www.facebook.com/",
+        "instagram_url": "https://www.instagram.com/"
       }
     }
   },
   "order": [
-    "main",
-    "form"
+    "hb_contact_01"
   ]
 }
